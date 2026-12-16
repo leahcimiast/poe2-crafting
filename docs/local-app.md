@@ -16,7 +16,7 @@ The default address is [127.0.0.1 on port 8876](http://127.0.0.1:8876/). The lau
 2. Check the variant, inherited restrictions, affix sides and flags. The parser understands English and Traditional Chinese headers. Localized names and effects have partial coverage. English advanced text is the most reliable input. Paste again with full headers if a line is unresolved.
 3. Lock modifiers you must keep. These locks are planning preferences. They do not change the game. Inspect **Crafting rules** for affected modifiers, prerequisites and links. An eligible action passes the implemented checks. Review means more information or a judgement call is required. Blocked includes risk to a keeper.
 4. Under **Modifier pool**, choose a grade and filter eligible or excluded rows. **Highest per stat** groups eligible ordinary rows by affix side, families and stat wording with numbers removed. It retains all ties at the highest eligible modifier level per pattern. This grouping is approximate. An imported T1 label, modifier level and a perfect value within its range are different things.
-5. Click a row to see its families, tags and weight, then preview a possible addition. Use **Undo edit** to revert. Adding a line is hypothetical. **Special mods** separates other sources. Recording an observed special line only edits the item state. It does not simulate an Essence removal or Well offer.
+5. Click a row to see its families, tags and weight, then preview a possible addition or set a target for [automatic route planning](route-planner.md). Use **Undo edit** to revert. Adding a line is hypothetical. **Special mods** separates other sources. Recording an observed special line only edits the item state. It does not simulate an Essence removal or Well offer.
 6. Choose **Save locally** to keep a snapshot. The last 30 saves are available through **Saved items** in this browser on the same host and port. Reopening uses the current checks. Reimport after a catalogue change.
 
 ### What the numbers mean
@@ -41,9 +41,11 @@ The [shipped snapshot](../planner/data/catalog.json.gz) is labelled PoE 2 1.0, 1
 
 - [Rules](../planner/rules.py) include rarity changes, [variable slot limits](https://poe2db.tw/us/Changes_to_Allowed_Modifier_Count), family blocking, grade checks, removal candidates and protected lines. Omen, Essence, Forge, desecration, catalyst, socket and finishing actions have varying levels of support. Some return review instructions only. Pending and revealed Well states are separate.
 - Unique items, currency, gems, encounters, cosmetics and exceptional variants have dedicated inspection paths. Disabled and unresolved records withhold ordinary craft recommendations. The Misc Map Items source was unavailable. Tier 16 Waystones, Grasping Mail and other uncertain profiles remain unresolved. Counts overlap across group views.
-- The web app handles text import and manual inspection. Automatic strategy search, budget optimization, live pricing, OCR and game automation are outside this implementation. The separate [skill calculator](../poe2-crafting/references/planning.md) evaluates supplied route trees.
+- The web app handles text import, manual inspection, [bounded route search and exchange pricing](route-planner.md). Screenshot OCR, automatic shopping, sale valuation of individual rares and game automation are outside this implementation. The separate [skill calculator](../poe2-crafting/references/planning.md) evaluates supplied route trees.
 
 ### Privacy and artwork
+
+Opening **Routes** in live mode or requesting prices from the workbench asks the local server for a [poe.ninja](https://poe.ninja/docs/api) economy snapshot. Only public league and exchange requests go upstream. The server caches the public responses under the ignored `reports/market-cache` folder. Price edits, budgets and stock remain in this tab unless explicitly exported as part of a comparison.
 
 The Python service listens only on loopback. It keeps no clipboard, account, inventory, search or save log. Browser saves remain in local storage. Calculations and item data work offline. The browser requests original artwork from `cdn.poe2db.tw/image/` or `web.poecdn.com/gen/image/` with no referrer. Those hosts see the requested asset and normal network metadata. Choose **Hide online images** in the footer to disable image requests on subsequent visits. Text remains available when an image fails.
 
@@ -67,6 +69,10 @@ The [browser](../planner/web/app.js) and CLI call the same [service](../planner/
 | GET /api/item | item | id returns the record and all rows for the exact profile |
 | POST /api/parse | parse | text and optional id for variant selection return item_id, state, choices and warnings |
 | POST /api/check | check | id and state return capacity, open slots, warnings, actions, rolls, highest eligible IDs and evidence links |
+| GET /api/materials | — | Catalogue material names and optional icon URLs |
+| POST /api/leagues | leagues | Empty object returns current PoE 2 economy league IDs |
+| POST /api/market | market | Exact league ID returns timestamped prices, volumes and sources |
+| POST /api/optimize | optimize | [Decision request](route-planner.md) returns ranked branches, assumptions, exclusions and special alternatives |
 
 POST requests take JSON up to 128 KiB. Pass the parsed state or specify rarity, level, flags and mods. Each known modifier ID is resolved against the selected profile. Client-supplied families and weights cannot change the odds. See the [integration tests](../tests/test_service.py) for examples.
 

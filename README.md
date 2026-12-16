@@ -1,12 +1,14 @@
 # PoE 2 Crafting
 
-**[Craft Atlas](docs/local-app.md)** · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
+**[Craft Atlas](docs/local-app.md)** · [Automatic routes & prices](docs/route-planner.md) · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
 
 ## Run Craft Atlas
 
 Double-click **Start Craft Atlas.cmd** on Windows or run `python -B -m planner --open` from the repository root with Python 3.10 or newer. No package installation is needed. The local app includes a searchable item catalogue, tooltip import, an editable workbench and class-specific crafting checks. See the [local app guide](docs/local-app.md) for limits, data updates and API examples.
 
 The catalogue and calculations work offline. The browser loads matching in-game artwork from PoE2DB or the Path of Exile CDN. Choose **Hide online images** in the footer for text-only use.
+
+Open **Routes** to compare outcomes on one base. Select your league, verify the goals, lock the modifiers you want to preserve and set a budget. Choose **Best chance** or **Lowest mean spend**, then **Compare routes**. The sample starts at 3 Divine Orbs. Live mode uses [poe.ninja exchange prices](https://poe.ninja/docs/api). Manual and SSF modes can run without the market. See [search limits, timing and examples](docs/route-planner.md).
 
 ## Codex skill v1.1.1
 
@@ -18,7 +20,7 @@ A Codex skill for planning a Path of Exile 2 craft from an advanced item tooltip
 
 ## Web app specifications
 
-The [implementation guide](docs/local-app.md) records what works today. The following documents describe the broader product, including future automatic route discovery, pricing and decision support.
+The [implementation guide](docs/local-app.md) records what works today. The following documents describe the broader product including future multi-base and resale decisions.
 
 1. [Product requirements](docs/product-requirements.md) define the player journeys, English and Traditional Chinese interface, privacy and release criteria.
 2. [Crafting mechanics](docs/crafting-mechanics.md) specify item profiles and action rules. The [coverage register](docs/crafting-mechanics.md#coverage-register) tracks the first catalogue audit, including incomplete data.

@@ -6,6 +6,7 @@ const count=x=>x.toLocaleString('en-US');
 const fmt=s=>String(s||'').replaceAll('_',' ').replace(/^\w/,x=>x.toUpperCase());
 const odds=x=>x==null?'—':(x*100).toFixed(x<.001?4:2)+'%';
 const paths={
+ route:'M6 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM18 22a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM9 4.5h8a3.75 3.75 0 0 1 0 7.5H7a3.75 3.75 0 0 0 0 7.5h8',
  mark:'M12 1 22 8 19 18 12 23 5 18 2 8Z M2 8h20M7 8l5-7 5 7-5 15zM5 18l2-10m12 10L17 8',
  bench:'M2 6h20q-1 5-7 6v2l3 4v2H6v-2l3-4v-2Q3 12 2 6Z M8 9h10M7 18h10',
  book:'M12 6q-5-4-10-2v15q5-2 10 1 5-3 10-1V4q-5-2-10 2v14',
@@ -82,7 +83,7 @@ function dialog(title,html){
 function header(){
  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
  $('top').innerHTML=`<div class="nav"><a class="logo" href="#bench">${icon('mark',33)}<span>Craft Atlas</span><b>POE 2</b></a><nav>
- ${[['bench','bench',txt('Workbench','工作台')],['library','book',txt('Item catalogue','物品圖鑑')],['coverage','layers',txt('Data coverage','資料涵蓋')]].map(([key,ic,name])=>`<a href="#${key}" ${view===key?'aria-current="page"':''}>${icon(ic,18)}${name}</a>`).join('')}</nav>
+ ${[['bench','bench',txt('Workbench','工作台')],['routes','route',txt('Routes','路線')],['library','book',txt('Item catalogue','物品圖鑑')],['coverage','layers',txt('Data coverage','資料涵蓋')]].map(([key,ic,name])=>`<a href="#${key}" ${view===key?'aria-current="page"':''}>${icon(ic,18)}${name}</a>`).join('')}</nav>
  <div class="tools">${btn('language',icon('globe')+words('繁中','EN'),'subtle')}${btn('paste',icon('paste')+txt('Paste item','貼上物品'),'primary')}</div></div>`;
  $('footer').innerHTML=`<div><span class="live"></span>${txt('Local snapshot','本機快照')} · PoE 2 ${esc(catalog.patch||'1.0')} · ${esc(catalog.date||'2026-12-17')}</div>${btn('images',images?txt('Hide online images','關閉線上圖片'):txt('Load online images','載入線上圖片'),'text')}<div>© Grinding Gear Games · ${link('https://poe2db.tw/us/General_disclaimer','PoE2DB')} · ${link('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')}</div>`;
 }
@@ -116,6 +117,7 @@ async function load(id,input=null,notes=[],demo=false){
  item=base;category=categories.get(base.category);state=fresh;report=checked;rows=response.rows;example=demo;importNotes=notes;
  sourceMap=new Map(rows.map(r=>[r.id,r]));
  historyStack=[];panel=report.rolls?.some(r=>r.eligible)?'pool':'actions';side='';source='normal';query='';filter='eligible';actQuery='';actStatus='';limit=32;sort='level';
+ routes.loadItem(item,demo);
  modal.close();go('bench');window.scrollTo(0,0);
 }
 async function change(edit,undo=false){
@@ -127,8 +129,10 @@ async function change(edit,undo=false){
  if(undo){const old=historyStack.pop();example=old.example;importNotes=old.importNotes}
  else{historyStack.push(snapshot());if(historyStack.length>24)historyStack.shift();example=false}
  state=updated;report=next;modal.close();
+ routes.invalidate();
  if(!report.pool_action&&panel==='pool'&&filter==='eligible')filter='';
  if(view==='bench')renderBench();
+ if(view==='routes')routes.render();
 }
 function go(next){
  if(location.hash!=='#'+next){location.hash=next;return}
@@ -136,11 +140,12 @@ function go(next){
 }
 function render(){
  if(!item)return;
- view=['library','coverage'].includes(location.hash.slice(1))?location.hash.slice(1):'bench';
+ view=['routes','library','coverage'].includes(location.hash.slice(1))?location.hash.slice(1):'bench';
  header();
  if(view==='bench')renderBench();
  if(view==='library')library();
  if(view==='coverage')coverage();
+ if(view==='routes')routes.render();
 }
 function sideBlock(k){
  const cap=report.capacity[k],free=report.open[k],assigned=state.mods.filter(m=>m.side===k);
@@ -170,6 +175,8 @@ function renderBench(){
  ${modifiable?`<div class="fields">${rarityInput}${levelInput}${btn('options',icon('tune',18),'outline square',txt('Item settings','物品設定'))}</div>`:''}
  ${[...state.flags,...(state.quality?[state.quality+'% '+(state.quality_type||'Quality')]:[])].map(f=>`<span class="chip">${esc(fmt(f))}</span>`).join('')}
  ${canSlots?sideBlock('P')+sideBlock('S')+(state.mods.some(m=>!m.side)?sideBlock(''):''):''}
+ ${report.rolls.length?btn('plan',icon('route')+txt('Plan a craft','規劃製作路線')+icon('arrow',15),'outline plan-link'):''}
+ ${routes.materialQuote(item.name)}
  <div class="between base-bottom">${link(item.source,txt('View base','基底來源'))}${btn('save',icon('save',14)+txt('Save locally','本機儲存'),'text')}</div></section>
  <div class="foot-tools">${btn('example',txt('Load example','載入範例'),'text')}${btn('saved',txt('Saved items','已存物品'),'text')}</div>
  </aside><section class="card panel"><div id="tabs"></div><div id="messages"></div><div id="filters"></div><div id="output"></div></section></div>`;
@@ -184,7 +191,7 @@ function drawPanel(){
  const alerts=[...new Set([...importNotes,...report.warnings.filter(s=>!s.startsWith('Community estimates'))])];
  $('messages').innerHTML=alerts.length?`<div class="warning">${alerts.map(esc).join('<br>')}</div>`:'';
  if(panel==='actions'){
-   $('filters').innerHTML=`<div class="bar">${searchInput('actionText',actQuery,txt('Find a currency or action','搜尋通貨或操作'))}${select('actStatus',[['',txt('All statuses','所有狀態')],['eligible',txt('Eligible','可使用')],['review',txt('Review','需確認')],['blocked',txt('Blocked','不可用')]],actStatus,'Status')}</div>`;
+   $('filters').innerHTML=`<div class="bar">${searchInput('actionText',actQuery,txt('Find a currency or action','搜尋通貨或操作'))}${select('actStatus',[['',txt('All statuses','所有狀態')],['eligible',txt('Eligible','可使用')],['review',txt('Review','需確認')],['blocked',txt('Blocked','不可用')]],actStatus,'Status')}${btn('route:rates',icon('book',14)+' poe.ninja','outline')}</div>`;
    drawActions();return;
  }
  const special=panel==='special';
@@ -237,7 +244,7 @@ function drawActions(){
  const groups=[...new Set(list.map(r=>r.group))];
  $('output').innerHTML=`<div class="explain">${txt('Eligibility checks the item state. Review cost, availability and active Omens before committing.','此處只檢查物品狀態。操作前請確認價格、可取得性與已啟用的預兆。')}</div>`+
  (groups.length?groups.map(group=>`<h3 class="group">${esc(group)}</h3>${list.filter(a=>a.group===group).map(a=>
- `<article class="action"><span class="badge ${esc(a.status)}">${esc(words(fmt(a.status),({eligible:'可使用',review:'需確認',blocked:'不可用'})[a.status]))}</span><div>${artwork(a,'currency-art')}<strong>${esc(a.name)}</strong><p>${esc(a.reason)}</p></div>${link(a.source,txt('Source','來源'))}</article>`).join('')}`).join(''):empty(txt('No matching actions','無符合的操作'),txt('Change the search or status filter.','請更換搜尋或狀態條件。')));
+ `<article class="action"><span class="badge ${esc(a.status)}">${esc(words(fmt(a.status),({eligible:'可使用',review:'需確認',blocked:'不可用'})[a.status]))}</span><div>${artwork(a,'currency-art')}<strong>${esc(a.name)}</strong>${routes.actionQuote(a.name)}<p>${esc(a.reason)}</p></div>${link(a.source,txt('Source','來源'))}</article>`).join('')}`).join(''):empty(txt('No matching actions','無符合的操作'),txt('Change the search or status filter.','請更換搜尋或狀態條件。')));
 }
 function empty(title,message){
  return `<div class="empty">${icon('search',25)}<h2>${title}</h2><p>${message}</p></div>`;
@@ -252,6 +259,7 @@ function viewRow(key){
  dialog(esc(r.name||fmt(r.source)),`<p class="feature">${esc(r.text)}</p>
  <dl>${[[txt('Side','類型'),labelSide(r.side)],[txt('Modifier level','詞綴等級'),r.level],[txt('Source','來源'),fmt(r.source)],[txt('Families','詞綴群組'),r.families.join(', ')],[txt('Tags','標籤'),r.tags.join(', ')],[txt('Row weight','基礎權重'),r.weight],[txt('Chance on this side','指定前後綴機率'),odds(check?.probability)]].map(([key,v])=>`<dt>${key}</dt><dd>${esc(v??'—')}</dd>`).join('')}</dl>
  <p>${esc(check?.reason|| (ref?txt('Source-specific record. No random addition or menu odds assumed.','此為特殊來源，不估算揭露機率。'):txt('This estimate assumes a forced side. A real roll is random.','此估算假設固定前後綴。實際結果為隨機。')))}</p>
+ ${!ref?btn('target:'+key,icon('route')+txt('Set as a route target','設為製作目標'),'outline'):''}
  ${allowed||canRecord?`<p>${txt('Edit the hypothetical item to see the resulting slots and rules. No currency is used.','僅變更模擬狀態，檢查新空位與規則。不消耗任何通貨。')}</p><div class="dialog-actions">${btn('add:'+key,icon('plus')+(canRecord?txt('Record observed line','登錄已出現詞綴'):txt('Preview this roll','預覽此結果')),'primary')}</div>`:''}`);
 }
 function editMod(i){
@@ -382,6 +390,9 @@ function showSaved(){
 async function click(action){
  const [k,v]=action.split(':');
  switch(k){
+ case 'plan':go('routes');break;
+ case 'target':routes.addTarget(v);break;
+ case 'route':return routes.click(v,action.split(':').slice(2).join(':'));
  case 'language':lang=lang==='en'?'zh':'en';render();break;
  case 'images':
   images=!images;failedArt.clear();render();
@@ -482,6 +493,6 @@ async function init(){
  catalog=await api('catalog');categories=new Map(catalog.categories.map(c=>[c.id,c]));
  const start=location.hash;
  await load(catalog.demo,null,[],true);
- if(start==='#library'||start==='#coverage')go(start.slice(1));
+ if(start==='#routes'||start==='#library'||start==='#coverage')go(start.slice(1));
 }
-init().catch(e=>{$('main').textContent='Could not load the local catalogue. '+e.message});
+document.addEventListener('DOMContentLoaded',()=>init().catch(e=>{$('main').textContent='Could not load the local catalogue. '+e.message}));
