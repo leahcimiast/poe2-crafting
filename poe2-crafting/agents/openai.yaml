@@ -1,0 +1,4 @@
+interface:
+  display_name: "PoE 2 Crafting"
+  short_description: "Plan high-tier PoE 2 crafts, odds, costs and recovery"
+  default_prompt: "Use $poe2-crafting to evaluate this item, compare high-tier crafting routes and give me the safest next click and stop conditions."
