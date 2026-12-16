@@ -1,4 +1,5 @@
 *.zip
+*.zip.sha256
 __pycache__/
 *.py[cod]
 .DS_Store
@@ -12,3 +13,9 @@ Thumbs.db
 *.webp
 /sources/
 /private/
+*.sqlite*
+*.db
+*.jsonl
+/plans/
+/reports/
+/exchange-*/

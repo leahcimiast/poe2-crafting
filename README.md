@@ -1,5 +1,9 @@
 # PoE 2 Crafting
 
+**v1.1.0** · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
+
+The planner compares alternative orders, stop and repair paths, maximum spend, salvage and matching trade offers. It can run 10,000 seeded trials on a specified tree. Unknown reveal chances remain ranges. The evidence tools compare saved modifier tables, inspect removal risks and optionally record private observations. No background jobs, trade automation or personal data are included.
+
 A Codex skill for planning a Path of Exile 2 craft from an advanced item tooltip or screenshot. Compare costs, odds and risks before each click, then reassess the item after it changes. You perform every action in the game.
 
 **[繁體中文範本](poe2-crafting/references/inputs-zh-TW.md)** · [English prompts](poe2-crafting/references/inputs.md) · [Lunar Amulet example](poe2-crafting/references/lunar.md)
@@ -20,4 +24,4 @@ Web access is useful for current prices and patch changes. The optional [odds ca
 
 1. Edit the files in `poe2-crafting/`. Keep personal item history, screenshots, account data, local paths and market snapshots out of commits. Document new mechanics with patch, source links, preconditions and uncertainty.
 2. From the repository root run `python -B -m unittest discover -s tests -v`. Review `git diff` and check the examples against current game data before committing.
-3. After committing, run `git archive --format=zip --output=poe2-crafting-latest.zip HEAD poe2-crafting` to package the skill and both prompt languages. The ZIP contains only the committed skill folder. Send it directly to friends who lack repository access.
+3. After committing, run `python -B package_skill.py`. This checks a clean checkout, tests the committed files and builds a versioned ZIP, SHA-256 checksum and latest ZIP locally. It does not publish or send anything. For the next release update `poe2-crafting/VERSION` and the version in this README. Compare your installed VERSION with the shared one before updating.

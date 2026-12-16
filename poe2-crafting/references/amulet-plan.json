@@ -1,0 +1,36 @@
+{
+  "league": "Conquerors of Wraeclast",
+  "patch": "1.0",
+  "assumptions": "Example only. One prefix and suffix open. Require the best eligible ES or evasion prefix and a best eligible resistance suffix. Stop immediately on a miss. Exclude instils and permanent quality. Hypothetical 5x Carapace factor. Replace the illustrative prices with a dated snapshot.",
+  "budget_ex": 400,
+  "item": {"level": 76, "open": [1,1], "block": ["MaximumLifeIncreasePercent","IncreaseSocketedGemLevel","Dexterity"]},
+  "prices_ex": {
+    "Exalted Orb": 1, "Divine Orb": 200, "Greater Exalted Orb": 12,
+    "Omen of Sinistral Exaltation": 7, "Omen of Dextral Exaltation": 10,
+    "Omen of Catalysing Exaltation": 22, "Carapace Catalyst": 2,
+    "Preserved Collarbone": 47, "Omen of the Sovereign": 2, "Omen of Abyssal Echoes": 520
+  },
+  "routes": {
+    "prefix_first": "prefix",
+    "suffix_first": "suffix",
+    "boost_prefix": "carapace",
+    "suffix_then_boost": "test_suffix",
+    "boost_then_well": "boost_well",
+    "boost_then_well_echo": "boost_echo"
+  },
+  "nodes": {
+    "prefix": {"cost":{"Omen of Sinistral Exaltation":1,"Greater Exalted Orb":1},"roll":{"side":"P","floor":35,"matches":{"^(Scintillating|Unassailable|Nightmare's) ":"last_suffix"},"miss":"stop"}},
+    "suffix": {"cost":{"Omen of Dextral Exaltation":1,"Greater Exalted Orb":1},"roll":{"side":"S","floor":35,"matches":{"^of (Magma|Exile|the (Ice|Lightning|Rainbow)) ":"last_prefix"},"miss":"stop"}},
+    "last_prefix": {"cost":{"Greater Exalted Orb":1},"roll":{"side":"P","floor":35,"matches":{"^(Scintillating|Unassailable|Nightmare's) ":"done"},"miss":"stop"}},
+    "last_suffix": {"cost":{"Greater Exalted Orb":1},"roll":{"side":"S","floor":35,"matches":{"^of (Magma|Exile|the (Ice|Lightning|Rainbow)) ":"done"},"miss":"stop"}},
+    "carapace": {"cost":{"Omen of Sinistral Exaltation":1,"Greater Exalted Orb":1,"Carapace Catalyst":20,"Omen of Catalysing Exaltation":1},"roll":{"side":"P","floor":35,"factor":5,"tag":"defences","matches":{"^(Scintillating|Unassailable|Nightmare's) ":"last_suffix"},"miss":"stop"}},
+    "test_suffix": {"cost":{"Omen of Dextral Exaltation":1,"Greater Exalted Orb":1},"roll":{"side":"S","floor":35,"matches":{"^of (Magma|Exile|the (Ice|Lightning|Rainbow)) ":"last_boost"},"miss":"stop"}},
+    "last_boost": {"cost":{"Greater Exalted Orb":1,"Carapace Catalyst":20,"Omen of Catalysing Exaltation":1},"roll":{"side":"P","floor":35,"factor":5,"tag":"defences","matches":{"^(Scintillating|Unassailable|Nightmare's) ":"done"},"miss":"stop"}},
+    "boost_well": {"cost":{"Omen of Sinistral Exaltation":1,"Greater Exalted Orb":1,"Carapace Catalyst":20,"Omen of Catalysing Exaltation":1},"roll":{"side":"P","floor":35,"factor":5,"tag":"defences","matches":{"^(Scintillating|Unassailable|Nightmare's) ":"reveal"},"miss":"stop"}},
+    "boost_echo": {"cost":{"Omen of Sinistral Exaltation":1,"Greater Exalted Orb":1,"Carapace Catalyst":20,"Omen of Catalysing Exaltation":1},"roll":{"side":"P","floor":35,"factor":5,"tag":"defences","matches":{"^(Scintillating|Unassailable|Nightmare's) ":"echo_reveal"},"miss":"stop"}},
+    "reveal": {"cost":{"Preserved Collarbone":1,"Omen of the Sovereign":1},"unknown":["done","stop"]},
+    "echo_reveal": {"cost":{"Preserved Collarbone":1,"Omen of the Sovereign":1,"Omen of Abyssal Echoes":1},"unknown":["done","stop"]},
+    "stop": {"end":"stop"},
+    "done": {"end":"success"}
+  }
+}

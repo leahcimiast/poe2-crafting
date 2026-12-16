@@ -27,7 +27,7 @@ def label_for(x):
     return plain(x.get('Name','')) + ' | ' + plain(x['str']) + ' | ' + ','.join(x['ModFamilyList'])
 
 
-def eligible(rows, side, level, floor, blocked, tag, factor):
+def eligible(rows, side, level, floor, blocked, tag, factor, keep_best=False):
     if level < floor or not 1 <= level <= 100:
         raise ValueError("Illegal item level for selected floor")
     if not math.isfinite(factor) or factor < 1 or (factor != 1 and not tag):
@@ -41,7 +41,12 @@ def eligible(rows, side, level, floor, blocked, tag, factor):
         raise ValueError("Empty pool or missing family data")
     above = [x for x in pool if int(x['Level']) >= floor]
     excluded = {tuple(x['ModFamilyList']) for x in pool} - {tuple(x['ModFamilyList']) for x in above}
-    if excluded:
+    if excluded and keep_best:
+        for family in sorted(excluded):
+            options = [x for x in pool if tuple(x['ModFamilyList']) == family]
+            highest = max(int(x['Level']) for x in options)
+            above.extend(x for x in options if int(x['Level']) == highest)
+    elif excluded:
         raise ValueError(f"Floor would eliminate {excluded}. Check the family exception before modelling.")
     if tag and not any(tag in x.get('fossil_no', []) for x in above):
         raise ValueError("No eligible row carries that tag")

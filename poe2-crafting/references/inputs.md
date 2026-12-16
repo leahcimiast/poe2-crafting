@@ -15,6 +15,8 @@ Keep at all costs:
 Targets in order, minimum values or tiers, acceptable substitutes:
 Expendable mods and maximum risk. Can I replace this base?
 Optional supplies, exact exchange rates or comparable listings:
+Optional net sale value now, replacement base cost, miss salvage, maximum retries and finishing reserve:
+Compare the full routes and recovery costs, then give the next click.
 Full advanced item text or readable screenshots:
 ```
 

@@ -9,6 +9,8 @@ Optimize for the player's goals and budget. Default to the best eligible tiers a
 
 ## Before the first click
 
+For multi-step crafts, recovery, market comparisons, probability questions and patch changes, use [route planning and verification](references/planning.md). Compare complete routes before the first consequential click. Prepare the inputs yourself and run [the route calculator](scripts/routes.py) when possible. Compare stop-on-miss with a justified repair, alternate orders, buying finished, and replacing or selling the base. Include optional safety costs before their activation window. Distinguish average spend, worst funded path, keeper risk, and unknown probabilities. Do not rank a scenario with unsupported odds as a proven cheapest route. Preserve the player's decisions between steps. Keep records in chat unless private storage is requested.
+
 For Traditional Chinese requests, use [繁體中文範本](references/inputs-zh-TW.md).
 
 For a new craft or a request for the input format, offer [the short intake and follow-up prompts](references/inputs.md). Use known details from the conversation. Ask only for missing facts that change the recommendation or odds. When considering desecration, compare the base route with and without Omen of Abyssal Echoes before telling the player to reveal at the Well. Include the optional cost and the budget left for finishing even when recommending a skip. See [the reveal checklist](references/method.md).
