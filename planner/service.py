@@ -130,19 +130,61 @@ def checked_state(raw, item, category, rows):
 
 class Planner:
     def __init__(self, catalog=None):
-        self.data = catalog if catalog is not None else load_catalog()
+        raw = catalog if catalog is not None else load_catalog()
+        # Keep the source snapshot intact. Gems have no affix planning workflow.
+        categories = [dict(c) for c in raw["categories"] if c["role"]!="gem"]
+        visible = {c["id"] for c in categories}
+        self.data = dict(raw, categories=categories,
+                         items=[dict(i) for i in raw["items"] if i["category"] in visible],
+                         pools={k:[dict(r) for r in rows] for k,rows in raw["pools"].items()})
         self.categories = {c["id"]:c for c in self.data["categories"]}
         self.items = {i["id"]:i for i in self.data["items"]}
         self.pools = self.data["pools"]
+        from .taiwan import load_taiwan
+        from .tw_notes import detail_for, note_for
+        tw = load_taiwan()
+        gaps = {key:set(tw["meta"]["unresolved"].get(key,())) for key in
+                ("item_detail","item_partial","row_text","row_partial")}
+        families = sorted({f for rows in self.pools.values() for row in rows for f in row["families"]})
+        self.locale = {"categories":{c["id"]:tw["categories"].get(c["id"],"") for c in categories},
+                       "tags":tw.get("tags",{}), "materials":{}, "profiles":{}, "names":{}, "classes":{},
+                       "families":{f:f"詞綴群組 {j}" for j,f in enumerate(families,1)}}
+        for c in categories:
+            c["label_zh"] = tw["categories"].get(c["id"],"")
+        # A replacement base can have a different profile. Provide unambiguous
+        # terms for its branches without borrowing labels from another class.
+        terms = {}
+        for rows in self.pools.values():
+            for number,row in enumerate(rows,1):
+                local = tw["rows"].get(row["id"],{})
+                row.update(no=number, name_zh=local.get("name",""), text_zh=local.get("text",""))
+                if not row["text_zh"]:
+                    row["note_zh"] = note_for(row)
+                if row["id"] in gaps["row_partial"]:
+                    row["partial_zh"] = True
+                for key in ("name","text"):
+                    word, translated = row[key], row[key+"_zh"]
+                    if word and translated:
+                        terms.setdefault(word,set()).add(translated)
+        self.locale["terms"] = {k:next(iter(v)) for k,v in terms.items() if len(v)==1}
         require(len(self.items) == len(self.data["items"]), "Duplicate catalogue identifier.")
         self.index = []
         self.groups = {}
         materials = {}
-        for item in self.items.values():
+        for number,item in enumerate(self.items.values(), 1):
             category = self.categories[item["category"]]
+            local = tw["items"].get(item["id"],{})
+            item.update(no=number, name_zh=local.get("name",""), base_zh=local.get("base",""),
+                        detail_zh=local.get("detail",""))
+            self.locale["names"][item["id"]] = item["name_zh"]
+            self.locale["classes"][item["id"]] = item["category"]
+            if item["id"] in gaps["item_detail"]:
+                item["note_zh"] = detail_for(item)
+            if item["id"] in gaps["item_partial"]:
+                item["partial_zh"] = True
+            if item["profile"] and item["rarity"]!="Unique" and item["name_zh"]:
+                self.locale["profiles"].setdefault(item["profile"],item["name_zh"])
             groups = set(item.get("groups", [])) | {item["category"]}
-            if category["role"] == "gem":
-                groups.add("Gem")
             if category["role"] == "flask":
                 groups.add("Flasks")
             if item.get("rarity") == "Unique":
@@ -151,8 +193,9 @@ class Planner:
             name = norm(item["name"])
             if category["role"] == "currency":
                 materials.setdefault(item["name"],set()).add(item.get("icon",""))
-            fields = " ".join(str(item.get(k) or "") for k in ("base","variant","profile","rarity"))
-            self.index.append((name, name+" "+norm(fields+" "+category["label"]), item))
+                self.locale["materials"][item["name"]] = item["name_zh"] or f"通貨編號 {number}"
+            fields = " ".join(str(item.get(k) or "") for k in ("base","variant","profile","rarity","name_zh","base_zh"))
+            self.index.append((name, name+" "+norm(fields+" "+category["label"]+" "+category["label_zh"]), item))
         self.index.sort(key=lambda r:(r[0],r[2]["id"]))
         # An action may name a family of currencies. Only exact, unambiguous
         # matches get a picture. The rules never depend on a visual asset.
@@ -169,7 +212,7 @@ class Planner:
             profiles.append(dict(id=key,ordinary=len(weights),special=len(rows)-len(weights),status=status))
         demo = next((i["id"] for i in self.items.values() if i["name"]=="Lunar Amulet"
                      and i["category"]=="Amulets" and i.get("rarity")!="Unique"),None)
-        return dict(apiVersion=2,categories=[dict(c,count=counts[c["id"]]) for c in self.categories.values()],
+        return dict(apiVersion=3,categories=[dict(c,count=counts[c["id"]]) for c in self.categories.values()],
                     itemCount=len(self.items), profiles=profiles, demo=demo,
                     iconCount=sum(bool(i.get("icon")) for i in self.items.values()),
                     patch=self.data["meta"]["patch"],date=self.data["meta"]["date"],
@@ -193,7 +236,8 @@ class Planner:
                 hits.append((name,item))
         if terms:
             exact = " ".join(terms)
-            hits.sort(key=lambda t: (t[0]!=exact, not t[0].startswith(exact), exact not in t[0]))
+            hits.sort(key=lambda t: (exact not in (t[0],norm(t[1]["name_zh"])),
+                                     not t[0].startswith(exact), exact not in t[0]))
         offset=(page-1)*36
         return {"total":len(hits),"page":page,"size":36,"items":[v for _,v in hits[offset:offset+36]]}
 

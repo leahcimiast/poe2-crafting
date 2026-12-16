@@ -32,21 +32,21 @@ const paths={
  save:'M5 3h12l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8'
 };
 const icon=(key,size=17)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24"><path d="${paths[key]}"/></svg>`;
-const btn=(doit,label,css='',title='',disabled=false)=>`<button type="button" class="${css}" data-do="${esc(doit)}" ${title?`title="${esc(title)}" aria-label="${esc(title)}"`:''} ${disabled?'disabled':''}>${label}</button>`;
+const btn=(doit,label,css='',title='',disabled=false)=>`<button type="button" class="${css}" data-do="${esc(doit)}" ${title?`title="${esc(tc.label(title))}" aria-label="${esc(tc.label(title))}"`:''} ${disabled?'disabled':''}>${label}</button>`;
 const small=(action,key,title,css='')=>btn(action,icon(key),'icon '+css,title);
-const link=(url,label)=>/^https:\/\/[a-z0-9.-]+\//i.test(url)?`<a rel="noreferrer" target="_blank" href="${esc(url)}">${esc(label)} ${icon('external',13)}</a>`:'';
-const options=(pairs,active)=>pairs.map(([k,v])=>`<option value="${esc(k)}" ${String(active)===String(k)?'selected':''}>${esc(v)}</option>`).join('');
-const select=(id,pairs,active,label)=>`<select id="${id}" aria-label="${esc(label)}">${options(pairs,active)}</select>`;
+const link=(url,label)=>/^https:\/\/[a-z0-9.-]+\//i.test(url)?`<a rel="noreferrer" target="_blank" href="${esc(lang==='zh'?url.replace('poe2db.tw/us/','poe2db.tw/tw/'):url)}">${esc(tc.label(label))} ${icon('external',13)}</a>`:'';
+const options=(pairs,active)=>pairs.map(([k,v])=>`<option value="${esc(k)}" ${String(active)===String(k)?'selected':''}>${esc(tc.label(v))}</option>`).join('');
+const select=(id,pairs,active,label)=>`<select id="${id}" aria-label="${esc(tc.label(label))}">${options(pairs,active)}</select>`;
 const tabs=(action,pairs,active)=>pairs.map(([key,label])=>btn(action+':'+key,label,active===key?'active':'')).join('');
 const txt=(en,tw)=>words(en,tw);
 const labelSide=k=>k==='P'?txt('Prefix','前綴'):k==='S'?txt('Suffix','後綴'):txt('Other','其他');
-const slot=k=>`<span class="slot ${esc(k)}">${k==='P'?'P':k==='S'?'S':'·'}</span>`;
+const slot=k=>`<span class="slot ${esc(k)}">${k==='P'?txt('P','前'):k==='S'?txt('S','後'):'·'}</span>`;
 let lang='en',catalog,item,category,rows=[],state,report,categories,revision=0,searchSeq=0,parseSeq=0,sourceMap;
 let historyStack=[],importNotes=[],example=true,toastTimer;
 let view='bench',panel='pool',side='',source='normal',filter='eligible',query='',sort='level',limit=32;
 let actQuery='',actStatus='',libQ='',libClass='',libRole='',page=1,results=[],dialogMod;
 const modal=$('dialog');
-const roles={equipment:'裝備',jewel:'珠寶',flask:'藥劑',charm:'護符',relic:'聖物',currency:'通貨',special:'特殊',gem:'寶石',unique:'傳奇',cosmetic:'外觀',encounter:'遭遇'};
+const roles={equipment:'裝備',jewel:'珠寶',flask:'藥劑',charm:'護符',relic:'聖物',currency:'通貨',special:'特殊',unique:'傳奇',cosmetic:'外觀',encounter:'遭遇'};
 const roleName=x=>words(fmt(x),roles[x]||fmt(x));
 let images=true;
 try {images=localStorage.getItem('craft-atlas.images')!=='off'} catch {}
@@ -65,7 +65,7 @@ document.addEventListener('error',e=>{
 },true);
 const rarityName=x=>words(x,({Normal:'普通',Magic:'魔法',Rare:'稀有',Unique:'傳奇'})[x]||x);
 function toast(text){
-  $('toast').textContent=text;$('toast').hidden=false;
+  $('toast').textContent=tc.message(text);$('toast').hidden=false;
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4600);
 }
 async function api(path,payload){
@@ -74,18 +74,19 @@ async function api(path,payload){
  return res.json();
 }
 function notice(e){
- if(modal.open && $('feedback'))$('feedback').textContent=e.message;else toast(e.message);
+ if(modal.open && $('feedback'))$('feedback').textContent=tc.message(e.message);else toast(e.message);
 }
 function dialog(title,html){
  modal.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${title}</h2>${small('close','close',txt('Close','關閉'))}</div>${html}<div id="feedback" role="alert"></div>`;
  if(!modal.open)modal.showModal();
 }
 function header(){
+ document.title=txt('Craft Atlas · PoE 2','工藝圖鑑 · 流亡黯道２');
  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
- $('top').innerHTML=`<div class="nav"><a class="logo" href="#bench">${icon('mark',33)}<span>Craft Atlas</span><b>POE 2</b></a><nav>
+ $('top').innerHTML=`<div class="nav"><a class="logo" href="#bench">${icon('mark',33)}<span>${txt('Craft Atlas','工藝圖鑑')}</span><b>${txt('POE 2','流亡黯道２')}</b></a><nav>
  ${[['bench','bench',txt('Workbench','工作台')],['routes','route',txt('Routes','路線')],['library','book',txt('Item catalogue','物品圖鑑')],['coverage','layers',txt('Data coverage','資料涵蓋')]].map(([key,ic,name])=>`<a href="#${key}" ${view===key?'aria-current="page"':''}>${icon(ic,18)}${name}</a>`).join('')}</nav>
- <div class="tools">${btn('language',icon('globe')+words('繁中','EN'),'subtle')}${btn('paste',icon('paste')+txt('Paste item','貼上物品'),'primary')}</div></div>`;
- $('footer').innerHTML=`<div><span class="live"></span>${txt('Local snapshot','本機快照')} · PoE 2 ${esc(catalog.patch||'1.0')} · ${esc(catalog.date||'2026-12-17')}</div>${btn('images',images?txt('Hide online images','關閉線上圖片'):txt('Load online images','載入線上圖片'),'text')}<div>© Grinding Gear Games · ${link('https://poe2db.tw/us/General_disclaimer','PoE2DB')} · ${link('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')}</div>`;
+ <div class="tools">${btn('language',icon('globe')+words('繁中','英文'),'subtle')}${btn('paste',icon('paste')+txt('Paste item','貼上物品'),'primary')}</div></div>`;
+ $('footer').innerHTML=`<div><span class="live"></span>${txt('Local snapshot','本機快照')} · ${txt('PoE 2','流亡黯道２')} ${esc(catalog.patch||'1.0')} · ${esc(catalog.date||'2026-12-17')}</div>${btn('images',images?txt('Hide online images','關閉線上圖片'):txt('Load online images','載入線上圖片'),'text')}<div>© ${txt('Grinding Gear Games','遊戲原廠')} · ${link('https://poe2db.tw/us/General_disclaimer','PoE2DB')} · ${link('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')}</div>`;
 }
 function blank(base,demo=false){
  const rarity=demo?'Rare':base.rarity||'Normal';
@@ -96,7 +97,9 @@ function snapshot(){
 }
 function cleanInput(x){
  const keys=['rarity','level','mods','flags','quality','adjust','floor','profile','bias','roll','pending_side','tablet_passives'];
- return Object.fromEntries(keys.filter(k=>x[k]!==undefined).map(k=>[k,x[k]]));
+ const data=Object.fromEntries(keys.filter(k=>x[k]!==undefined).map(k=>[k,x[k]]));
+ data.mods=(x.mods||[]).map(({id,side,keep,fractured,crafted,desecrated})=>({id,side,keep,fractured,crafted,desecrated}));
+ return data;
 }
 function asModifier(r){
  return {...r,keep:false,fractured:false,crafted:['essence','perfect_essence'].includes(r.source),desecrated:r.source==='desecrated'};
@@ -117,7 +120,7 @@ async function load(id,input=null,notes=[],demo=false){
  item=base;category=categories.get(base.category);state=fresh;report=checked;rows=response.rows;example=demo;importNotes=notes;
  sourceMap=new Map(rows.map(r=>[r.id,r]));
  historyStack=[];panel=report.rolls?.some(r=>r.eligible)?'pool':'actions';side='';source='normal';query='';filter='eligible';actQuery='';actStatus='';limit=32;sort='level';
- routes.loadItem(item,demo);
+ tc.index();deals.reset();deals.clearSaved();routes.loadItem(item,demo);
  modal.close();go('bench');window.scrollTo(0,0);
 }
 async function change(edit,undo=false){
@@ -129,7 +132,7 @@ async function change(edit,undo=false){
  if(undo){const old=historyStack.pop();example=old.example;importNotes=old.importNotes}
  else{historyStack.push(snapshot());if(historyStack.length>24)historyStack.shift();example=false}
  state=updated;report=next;modal.close();
- routes.invalidate();
+ deals.reset();routes.invalidate();
  if(!report.pool_action&&panel==='pool'&&filter==='eligible')filter='';
  if(view==='bench')renderBench();
  if(view==='routes')routes.render();
@@ -154,12 +157,12 @@ function sideBlock(k){
  <span class="meter">${cap!=null?`${assigned.length} / ${cap}`:''}</span></div>
  ${assigned.map(m=>{
   let j=state.mods.indexOf(m);
-  return `<div class="affix">${btn('mod:'+j,`<span>${esc(m.text||m.name||'Unknown')}</span><small>${m.tier?'T'+esc(m.tier)+' · ':''}${esc(m.name||fmt(m.source))} ${m.fractured?'· Fractured':''} ${m.crafted?'· Crafted':''} ${m.desecrated?'· Desecrated':''}</small>`,'mod-name')}${small('protect:'+j,m.keep?'lock':'unlock',m.keep?txt('Unprotect modifier','取消保護'):txt('Protect modifier','保護詞綴'),m.keep?'kept':'')}${small('mod:'+j,'tune',txt('Edit modifier','編輯詞綴'))}</div>`;}).join('')}
+  return `<div class="affix">${btn('mod:'+j,`<span>${esc(tc.effect(m))}</span><small>${m.tier?txt('T','階級 ')+esc(m.tier)+' · ':''}${esc(tc.modName(m))} ${m.fractured?txt('· Fractured','· 破裂'):''} ${m.crafted?txt('· Crafted','· 工藝'):''} ${m.desecrated?txt('· Desecrated','· 褻瀆'):''}</small>`,'mod-name')}${small('protect:'+j,m.keep?'lock':'unlock',m.keep?txt('Unprotect modifier','取消保護'):txt('Protect modifier','保護詞綴'),m.keep?'kept':'')}${small('mod:'+j,'tune',txt('Edit modifier','編輯詞綴'))}</div>`;}).join('')}
  ${free>0?btn('slot:'+k,icon('plus',15)+txt('Add '+labelSide(k).toLowerCase(),`新增${labelSide(k)}`)+`<span>${free} ${txt('open','空位')}</span>`,'open-slot'):''}</section>`;
 }
 function renderBench(){
  const unique=item.rarity==='Unique',modifiable=Boolean(item.profile)&&!unique;
- const current=state.implicit?.join(' · ')||item.detail;
+ const current=state.implicit?.map(tc.affix).join(' · ')||tc.detail(item);
  const cap=report.capacity;
  const canSlots=modifiable&&(cap.P!=null||cap.S!=null||state.mods.length);
  const levelInput=`<label>${txt('Item level','物品等級')}<input id="level" type="number" min="1" max="100" value="${state.level??''}" placeholder="—"></label>`;
@@ -168,12 +171,12 @@ function renderBench(){
  $('main').innerHTML=`<div class="heading"><div><h1>${txt('Crafting workbench','製作工作台')}</h1></div><div class="tools">${btn('undo',icon('undo')+txt('Undo edit','還原編輯'),'subtle','',!historyStack.length)}${btn('reset',icon('reset')+txt('Reset','重設'),'subtle')}</div></div>
  <div class="work"><aside><section class="card item-card"><div class="between cap"><span>${note}</span>${btn('change',icon('swap',15)+txt('Change base','更換基底'),'text')}</div>
  <div class="illustration">${artwork(item,'hero-item')}</div>
- <div class="identity"><h2 class="rar-${esc(state.rarity)}">${esc(item.name)}</h2><div class="subline">${esc(category.label)}${item.variant&&item.variant!==category.label?' · '+esc(item.variant):''}${unique?' · '+rarityName('Unique'):''}</div>
+ <div class="identity"><h2 class="rar-${esc(state.rarity)}">${esc(tc.itemName(item))}</h2><div class="subline">${esc(tc.category(category))}${item.variant&&item.variant!==category.label?' · '+esc(tc.profile(item.variant)):''}${unique?' · '+rarityName('Unique'):''}</div>
  ${current?`<p class="base-text">${esc(current)}</p>`:''}
- ${state.enchant?.length?`<p>${esc(state.enchant.join(' · '))}</p>`:''}
- ${state.sockets?`<small>${txt('Sockets','插槽')} ${esc(state.sockets)}</small>`:''}</div>
+ ${state.enchant?.length?`<p>${esc(state.enchant.map(tc.affix).join(' · '))}</p>`:''}
+ ${state.sockets?`<small>${txt('Sockets','插槽')} ${esc(lang==='zh'?tc.sockets(state.sockets):state.sockets)}</small>`:''}</div>
  ${modifiable?`<div class="fields">${rarityInput}${levelInput}${btn('options',icon('tune',18),'outline square',txt('Item settings','物品設定'))}</div>`:''}
- ${[...state.flags,...(state.quality?[state.quality+'% '+(state.quality_type||'Quality')]:[])].map(f=>`<span class="chip">${esc(fmt(f))}</span>`).join('')}
+ ${[...state.flags.map(k=>lang==='zh'?tc.label(k):fmt(k)),...(state.quality?[state.quality+'% '+tc.quality(state.quality_type)]:[])].map(f=>`<span class="chip">${esc(f)}</span>`).join('')}
  ${canSlots?sideBlock('P')+sideBlock('S')+(state.mods.some(m=>!m.side)?sideBlock(''):''):''}
  ${report.rolls.length?btn('plan',icon('route')+txt('Plan a craft','規劃製作路線')+icon('arrow',15),'outline plan-link'):''}
  ${routes.materialQuote(item.name)}
@@ -182,6 +185,19 @@ function renderBench(){
  </aside><section class="card panel"><div id="tabs"></div><div id="messages"></div><div id="filters"></div><div id="output"></div></section></div>`;
  drawPanel();
 }
+function profileEvidence(){
+ const p=catalog.profiles.find(x=>x.id===item.profile);
+ if(!p||!report.rolls.length)return '';
+ const countOne=rows.filter(r=>r.source==='normal'&&r.weight===1).length;
+ const status=p.status==='mixed'?txt('Estimated weights','社群權重估算'):txt('No reliable odds','無可靠機率');
+ return `<details class="evidence"><summary>${status} · ${esc(txt(fmt(p.id),tc.profile(p.id)))}</summary>
+  <div>${p.ordinary} ${txt('ordinary rows in the table','條一般詞綴')} · ${txt('Item level','物品等級')} ${state.level??'—'}</div>
+  <p>${p.status==='mixed'?txt('Odds use community weights, conditional on the roll side. They have not been verified against game outcomes.','依社群權重及指定的前後綴位置估算機率，未經遊戲實測驗證。'):txt('The table has only unit, missing or zero weights. Random roll odds are withheld.','資料表權重全為一、缺少權重或全為零，因此不估算隨機出現機率。')}</p>
+  ${countOne&&p.status==='mixed'?`<p>${countOne} ${txt('rows have weight 1, possibly a placeholder. Every chance that uses these rows may change.','條詞綴的權重為一，可能是暫填值。凡計算時包含這些詞綴，機率都可能有偏差。')}</p>`:''}
+  ${link('https://poe2db.tw/us/'+p.id,txt('Source table','原始資料表'))} · ${link('https://poe2db.tw/us/weightings',txt('How weights are estimated','權重估算方式'))}
+ </details>`;
+}
+
 function drawPanel(){
  const eligible=report.actions.filter(a=>a.status==='eligible').length;
  const all=report.rolls.filter(r=>r.eligible).length;
@@ -189,9 +205,9 @@ function drawPanel(){
  if(!report.rolls.length)panel='actions';
  $('tabs').innerHTML=`<div class="tabbar">${tabs('panel',[...(report.rolls.length?[['pool',icon('layers')+txt('Modifier pool','詞綴池')+` <b>${all}</b>`]]:[]),['actions',icon('rule')+txt('Crafting rules','製作規則')+` <b>${eligible}</b>`],...(types?[['special',icon('spark')+txt('Special mods','特殊詞綴')]]:[])],panel)}${small('help','info',txt('How it works','說明'))}</div>`;
  const alerts=[...new Set([...importNotes,...report.warnings.filter(s=>!s.startsWith('Community estimates'))])];
- $('messages').innerHTML=alerts.length?`<div class="warning">${alerts.map(esc).join('<br>')}</div>`:'';
+ $('messages').innerHTML=alerts.length?`<div class="warning">${alerts.map(s=>esc(tc.message(s))).join('<br>')}</div>`:'';
  if(panel==='actions'){
-   $('filters').innerHTML=`<div class="bar">${searchInput('actionText',actQuery,txt('Find a currency or action','搜尋通貨或操作'))}${select('actStatus',[['',txt('All statuses','所有狀態')],['eligible',txt('Eligible','可使用')],['review',txt('Review','需確認')],['blocked',txt('Blocked','不可用')]],actStatus,'Status')}${btn('route:rates',icon('book',14)+' poe.ninja','outline')}</div>`;
+   $('filters').innerHTML=`<div class="bar">${searchInput('actionText',actQuery,txt('Find a currency or action','搜尋通貨或操作'))}${select('actStatus',[['',txt('All statuses','所有狀態')],['eligible',txt('Eligible','可使用')],['review',txt('Review','需確認')],['blocked',txt('Blocked','不可用')]],actStatus,'Status')}${btn('route:rates',icon('book',14)+txt(' poe.ninja',' 市場行情'),'outline')}</div>`;
    drawActions();return;
  }
  const special=panel==='special';
@@ -200,12 +216,12 @@ function drawPanel(){
  const canRegal=state.rarity==='Magic'&&(['equipment','jewel'].includes(category.role)||category.id==='Waystones'||(category.id==='Tablet'&&state.tablet_passives>0));
  const gradeList=[[0,txt('Standard','一般')],[aug?44:35,txt('Greater','高階')+' · '+(aug?44:35)+'+'],[aug?70:50,txt('Perfect','完美')+' · '+(aug?70:50)+'+']];
  $('filters').innerHTML=`<div class="bar">${searchInput('modText',query,txt('Search modifiers or tags…','搜尋詞綴或標籤…'))}
- ${special?select('source',[['normal',txt('All sources','所有來源')],...specSources.map(k=>[k,fmt(k)])],source,'Source'):
+ ${special?select('source',[['normal',txt('All sources','所有來源')],...specSources.map(k=>[k,lang==='zh'?tc.label(k):fmt(k)])],source,'Source'):
  `${canRegal?select('roll',[['regal','Regal'],['augment','Augment']],state.roll||(aug?'augment':'regal'),'Magic action'):''}${item.profile&&state.rarity!=='Unique'?select('floor',gradeList,state.floor,'Currency grade'):''}`}
  </div>
  <div class="between wrap"><div class="segments">${tabs('side',[['',txt('All','全部')],['P',txt('Prefixes','前綴')],['S',txt('Suffixes','後綴')]],side)}</div>
  ${special?'':select('status',[['eligible',txt('Eligible only','可出現')],['highest',txt('Highest per stat','各屬性最高等級')],['',txt('All modifiers','所有詞綴')],['blocked',txt('Excluded only','排除的詞綴')]],filter,'Modifier status')}</div>
- <div class="explain">${special?txt('Source-specific examples. Check the matching operation before using a line.','此處僅列特殊詞綴，需另確認操作條件。'):report.pool_action?artwork(report.actions.find(a=>a.name===report.pool_action),'currency-art')+esc(report.pool_action)+' · '+txt('Chances assume the indicated side is forced.','機率以已指定前綴或後綴為前提。'):txt('No eligible roll. Review the item settings and crafting rules.','目前無可用結果，請確認物品設定及製作規則。')}</div>`;
+ <div class="explain">${special?txt('Source-specific examples. Check the matching operation before using a line.','此處僅列特殊詞綴，需另確認操作條件。'):report.pool_action?artwork(report.actions.find(a=>a.name===report.pool_action),'currency-art')+esc(tc.message(report.pool_action))+' · '+txt('Chances assume the indicated side is forced.','機率以已指定前綴或後綴為前提。'):txt('No eligible roll. Review the item settings and crafting rules.','目前無可用結果，請確認物品設定及製作規則。')}</div>${special?'':profileEvidence()}`;
  drawRows();
 }
 function searchInput(id,q,hint){
@@ -219,7 +235,7 @@ function drawRows(){
  const lines=rows.filter(r=>{
    const check=rolls.get(r.id);
    if(special?(r.source==='normal'||(source!=='normal'&&r.source!==source)):(!check||(filter==='highest'?!highest.has(r.id):filter&&(filter==='eligible')!==check.eligible)))return false;
-   return (!side||r.side===side)&&matches([r.name,r.text,...r.families,...r.tags,fmt(r.source)].join(' '),query);
+   return (!side||r.side===side)&&matches(tc.statSearch(r),query);
  });
  const value=r=>sort==='weight'?r.weight:sort==='chance'?(rolls.get(r.id)?.probability??-1):r.level;
  lines.sort((a,b)=>value(b)-value(a)||a.name.localeCompare(b.name));
@@ -233,18 +249,18 @@ function drawRows(){
  ${lines.slice(0,limit).map(r=>{
   const check=rolls.get(r.id);
   const allowed=check?.eligible&&!state.flags.includes('uncertain');
-  return btn('row:'+r.id,`<span class="line-main">${slot(r.side)}<span>${esc(r.text||r.name)}<small>${esc(r.name||r.families[0])}${r.tags?.length?' · '+esc(r.tags.slice(0,2).map(fmt).join(', ')):''}</small>${check&&!check.eligible?`<small class="reason">${esc(check.reason)}</small>`:''}</span></span>
-  <span>${esc(r.level)}</span><span class="weight">${special?esc(fmt(r.source)):r.weight==null?'—':count(r.weight)}</span><strong class="${allowed?'chance':''}">${check?.eligible?odds(check.probability):''}</strong>${icon('next',15)}`,'line '+(check&&!allowed?'excluded':''));
+  return btn('row:'+r.id,`<span class="line-main">${slot(r.side)}<span>${esc(tc.effect(r))}<small>${esc(tc.modName(r))}${r.tags?.length?' · '+esc(r.tags.slice(0,2).map(tc.tag).join(', ')):''}</small>${check&&!check.eligible?`<small class="reason">${esc(tc.message(check.reason))}</small>`:''}</span></span>
+  <span>${esc(r.level)}</span><span class="weight">${special?esc((lang==='zh'?tc.label(r.source):fmt(r.source))):r.weight==null?'—':count(r.weight)}</span><strong class="${allowed?'chance':''}">${check?.eligible?odds(check.probability):''}</strong>${icon('next',15)}`,'line '+(check&&!allowed?'excluded':''));
  }).join('')}`:empty(txt('No matching modifiers','找不到符合的詞綴'),txt('Try a broader search or review the crafting rules.','試著調整篩選條件或查看製作規則。'))}
  ${lines.length>limit?btn('more',txt('Show more','顯示更多')+icon('down'),'outline more'):''}
  <div class="endnote">${txt('Side-conditional community estimates. Missing odds stay blank.','依前後綴分別估算。缺少可靠資料時不顯示機率。')} ${link('https://poe2db.tw/us/weightings',txt('Weights','權重來源'))}</div>`;
 }
 function drawActions(){
- const list=report.actions.filter(a=>(!actStatus||a.status===actStatus)&&matches([a.name,a.group,a.reason].join(' '),actQuery));
+ const list=report.actions.filter(a=>(!actStatus||a.status===actStatus)&&matches([a.name,a.group,a.reason,tc.message(a.name),tc.message(a.reason)].join(' '),actQuery));
  const groups=[...new Set(list.map(r=>r.group))];
  $('output').innerHTML=`<div class="explain">${txt('Eligibility checks the item state. Review cost, availability and active Omens before committing.','此處只檢查物品狀態。操作前請確認價格、可取得性與已啟用的預兆。')}</div>`+
- (groups.length?groups.map(group=>`<h3 class="group">${esc(group)}</h3>${list.filter(a=>a.group===group).map(a=>
- `<article class="action"><span class="badge ${esc(a.status)}">${esc(words(fmt(a.status),({eligible:'可使用',review:'需確認',blocked:'不可用'})[a.status]))}</span><div>${artwork(a,'currency-art')}<strong>${esc(a.name)}</strong>${routes.actionQuote(a.name)}<p>${esc(a.reason)}</p></div>${link(a.source,txt('Source','來源'))}</article>`).join('')}`).join(''):empty(txt('No matching actions','無符合的操作'),txt('Change the search or status filter.','請更換搜尋或狀態條件。')));
+ (groups.length?groups.map(group=>`<h3 class="group">${esc(tc.message(group))}</h3>${list.filter(a=>a.group===group).map(a=>
+ `<article class="action"><span class="badge ${esc(a.status)}">${esc(words(fmt(a.status),({eligible:'可使用',review:'需確認',blocked:'不可用'})[a.status]))}</span><div>${artwork(a,'currency-art')}<strong>${esc(tc.message(a.name))}</strong>${routes.actionQuote(a.name)}<p>${esc(tc.message(a.reason))}</p></div>${link(a.source,txt('Source','來源'))}</article>`).join('')}`).join(''):empty(txt('No matching actions','無符合的操作'),txt('Change the search or status filter.','請更換搜尋或狀態條件。')));
 }
 function empty(title,message){
  return `<div class="empty">${icon('search',25)}<h2>${title}</h2><p>${message}</p></div>`;
@@ -256,16 +272,16 @@ function viewRow(key){
  const canRecord=ref&&['P','S'].includes(r.side)&&report.open[r.side]>0&&state.rarity==='Rare'&&
    ['desecrated','perfect_essence'].includes(r.source)&&r.level<=state.level&&!state.mods.some(m=>m.id===key||m.families.some(f=>r.families.includes(f))||
    (r.source==='desecrated'&&m.desecrated)||(r.source==='perfect_essence'&&m.crafted))&&!state.flags.length;
- dialog(esc(r.name||fmt(r.source)),`<p class="feature">${esc(r.text)}</p>
- <dl>${[[txt('Side','類型'),labelSide(r.side)],[txt('Modifier level','詞綴等級'),r.level],[txt('Source','來源'),fmt(r.source)],[txt('Families','詞綴群組'),r.families.join(', ')],[txt('Tags','標籤'),r.tags.join(', ')],[txt('Row weight','基礎權重'),r.weight],[txt('Chance on this side','指定前後綴機率'),odds(check?.probability)]].map(([key,v])=>`<dt>${key}</dt><dd>${esc(v??'—')}</dd>`).join('')}</dl>
- <p>${esc(check?.reason|| (ref?txt('Source-specific record. No random addition or menu odds assumed.','此為特殊來源，不估算揭露機率。'):txt('This estimate assumes a forced side. A real roll is random.','此估算假設固定前後綴。實際結果為隨機。')))}</p>
+ dialog(esc(tc.modName(r)),`<p class="feature">${esc(tc.effect(r))}</p>
+ <dl>${[[txt('Side','類型'),labelSide(r.side)],[txt('Modifier level','詞綴等級'),r.level],[txt('Source','來源'),(lang==='zh'?tc.label(r.source):fmt(r.source))],[txt('Families','詞綴群組'),r.families.map(tc.family).join(', ')],[txt('Tags','標籤'),r.tags.map(tc.tag).join(', ')],[txt('Row weight','基礎權重'),r.weight],[txt('Eligible weight on this side','同側可出現詞綴的總權重'),ref?null:report.weights[r.side]],[txt('Chance on this side','指定前後綴機率'),odds(check?.probability)]].map(([key,v])=>`<dt>${key}</dt><dd>${esc(v??'—')}</dd>`).join('')}</dl>
+ <p>${esc(tc.message(check?.reason)|| (ref?txt('Source-specific record. No random addition or menu odds assumed.','此為特殊來源，不估算揭露機率。'):txt('This estimate assumes a forced side. A real roll is random.','此估算假設固定前後綴。實際結果為隨機。')))}</p>
  ${!ref?btn('target:'+key,icon('route')+txt('Set as a route target','設為製作目標'),'outline'):''}
  ${allowed||canRecord?`<p>${txt('Edit the hypothetical item to see the resulting slots and rules. No currency is used.','僅變更模擬狀態，檢查新空位與規則。不消耗任何通貨。')}</p><div class="dialog-actions">${btn('add:'+key,icon('plus')+(canRecord?txt('Record observed line','登錄已出現詞綴'):txt('Preview this roll','預覽此結果')),'primary')}</div>`:''}`);
 }
 function editMod(i){
  const m=state.mods[i];dialogMod=i;
- dialog(esc(m.name||labelSide(m.side)),`<p class="feature">${esc(m.text)}</p>
- <p>${labelSide(m.side)} · ${txt('Modifier level','詞綴等級')} ${m.level??'—'} · ${esc(fmt(m.source))}</p>
+ dialog(esc(tc.modName(m)),`<p class="feature">${esc(tc.effect(m))}</p>
+ <p>${labelSide(m.side)} · ${txt('Modifier level','詞綴等級')} ${m.level??'—'} · ${esc(lang==='zh'?tc.label(m.source):fmt(m.source))}</p>
  ${m.id.startsWith('unresolved-')?`<p>${txt('Resolve this line using an advanced tooltip.','請使用進階物品說明確認此詞綴。')}</p>`:
  ['keep','fractured','crafted','desecrated'].map((k,j)=>checkbox(k,[txt('Protect this modifier','保護此詞綴'),txt('Fractured','破裂'),txt('Crafted','工藝'),txt('Desecrated','褻瀆')][j],m[k],(k==='desecrated'&&m.source==='desecrated')||(k==='crafted'&&['essence','perfect_essence'].includes(m.source)))).join('')}
  <p>${txt('Editor changes only affect this preview.','編輯只會影響預覽。')}</p>
@@ -285,9 +301,9 @@ function settings(){
  ${num('adjP',txt('Prefix limit adjustment','前綴上限增減'),state.adjust.P,-3,3)}
  ${num('adjS',txt('Suffix limit adjustment','後綴上限增減'),state.adjust.S,-3,3)}</div>
  <p>${txt('Use adjustments only when supported by the item. Zero uses the base defaults.','僅依物品實際詞綴調整。零使用基底預設值。')}</p>
- <div class="grid-2">${flags.map((k,j)=>checkbox(k,words(fmt(k),['已汙染','已複製','已聖化','未鑑定','鍛造標記','尚待揭露','已顯示選項'][j]),state.flags.includes(k))).join('')}</div>
+ <div class="grid-2">${flags.map((k,j)=>checkbox(k,words(fmt(k),['已汙染','已複製','已聖化','未鑑定','熔爐標記','尚待揭露','已顯示選項'][j]),state.flags.includes(k))).join('')}</div>
  <label>${txt('Reserved reveal side','揭露保留位置')}${select('pendingSide',[['',txt('Unknown','未知')],['P',labelSide('P')],['S',labelSide('S')]],state.pending_side||'','Reserved side')}</label>
- ${bias?`<h3>${txt('Catalyst scenario','催化劑模擬')}</h3><div class="grid-2"><label>${txt('Bias tag','加權標籤')}${select('bias',[['',txt('No bias','不加權')],...tags.map(k=>[k,fmt(k)])],state.bias?.tag||'','Bias')}</label>${num('factor',txt('Hypothetical multiplier','假設倍率'),state.bias?.factor||5,1,20)}</div><p>${txt('Sensitivity test for one Exalt only. The actual multiplier is unverified.','僅供單次崇高石試算。實際倍率未經證實。')}</p>`:''}
+ ${bias?`<h3>${txt('Catalyst scenario','催化劑模擬')}</h3><div class="grid-2"><label>${txt('Bias tag','加權標籤')}${select('bias',[['',txt('No bias','不加權')],...tags.map(k=>[k,tc.tag(k)])],state.bias?.tag||'','Bias')}</label>${num('factor',txt('Hypothetical multiplier','假設倍率'),state.bias?.factor||5,1,20)}</div><p>${txt('Sensitivity test for one Exalt only. The actual multiplier is unverified.','僅供單次崇高石試算。實際倍率未經證實。')}</p>`:''}
  <div class="dialog-actions">${btn('apply',txt('Apply settings','套用設定'),'primary')}</div>`);
 }
 function applySettings(){
@@ -305,7 +321,7 @@ function applySettings(){
  });
 }
 function itemTile(i){
- return btn('item:'+i.id,`${artwork(i)}<span class="tile-name"><strong class="${i.rarity==='Unique'?'rar-Unique':''}">${esc(i.name)}</strong><small>${esc([categories.get(i.category).label,i.variant,i.base!==i.name?i.base:''].filter((v,k,a)=>v&&a.indexOf(v)===k).join(' · '))}</small>${i.detail?`<small class="tile-detail">${esc(i.detail)}</small>`:''}${i.status!=='available'?`<small class="reason">${esc(fmt(i.status))}</small>`:''}</span>${icon('next',16)}`,'tile',i.detail||i.name);
+ return btn('item:'+i.id,`${artwork(i)}<span class="tile-name"><strong class="${i.rarity==='Unique'?'rar-Unique':''}">${esc(tc.itemName(i))}</strong><small>${esc([tc.category(categories.get(i.category)),tc.profile(i.variant),i.base!==i.name?txt(i.base,i.base_zh):''].filter((v,k,a)=>v&&a.indexOf(v)===k).join(' · '))}</small>${i.detail?`<small class="tile-detail">${esc(tc.detail(i))}</small>`:''}${i.status!=='available'?`<small class="reason">${esc(lang==='zh'?tc.label(i.status):fmt(i.status))}</small>`:''}</span>${icon('next',16)}`,'tile',tc.detail(i)||tc.itemName(i));
 }
 const sortedCats=()=>[...categories.values()].sort((a,b)=>a.label.localeCompare(b.label));
 function library(){
@@ -314,9 +330,9 @@ function library(){
  $('main').innerHTML=`<div class="heading"><h1>${txt('Item catalogue','物品圖鑑')}</h1><span class="subline">${count(catalog.itemCount)} ${txt('records','筆記錄')}</span></div>
  <section class="card library"><div class="bar">${searchInput('search',libQ,txt('Search by item, class or base…','依物品、種類或基底搜尋…'))}
  ${select('role',[['',txt('All types','全部物品類型')],...kinds.map(k=>[k,roleName(k)])],libRole,'Types')}
- ${select('category',[['',txt('All categories','所有種類')],...menu.map(c=>[c.id,c.label+` (${c.count})`])],libClass,'Category')}
+ ${select('category',[['',txt('All categories','所有種類')],...menu.map(c=>[c.id,tc.category(c)+` (${c.count})`])],libClass,'Category')}
  ${small('clearSearch','reset',txt('Reset filters','重置篩選'),'outline')}</div>
- <div class="quick">${[['Amulets','Amulets'],['Body_Armours','Body armours'],['Jewels','Jewels'],['Unique_item','Uniques'],['Gem','Gems'],['Stackable_Currency','Currency'],['Omen','Omens']].map(([k,v])=>btn('class:'+k,v,'pill '+(libClass===k?'active':''))).join('')}</div>
+ <div class="quick">${[['Amulets','Amulets'],['Body_Armours','Body armours'],['Jewels','Jewels'],['Unique_item','Uniques'],['Stackable_Currency','Currency'],['Omen','Omens']].map(([k,v])=>btn('class:'+k,txt(v,tc.category(categories.get(k))),'pill '+(libClass===k?'active':''))).join('')}</div>
  <div id="libraryResults"></div></section>`;
  search().catch(notice);
 }
@@ -331,7 +347,7 @@ async function search(){
  results=response;
  $('libraryResults').innerHTML=`<div class="between summary"><span>${count(results.total)} ${txt('matching records','筆符合結果')}</span>${pager()}</div>
  ${libClass&&categories.get(libClass).status==='disabled'?`<p class="warning">${txt('This class is disabled in the source index. Inspect records only.','此種類在來源索引為停用狀態。僅供查閱。')}</p>`:''}
- ${results.total?`<section class="tiles">${results.items.map(itemTile).join('')}</section><div class="endnote">${pager()}</div>`:empty(libClass==='Misc_Map_Items'?txt('Source page unavailable','資料來源無法取得'):txt('No matching records','找不到符合資料'),txt('Change the filters or search in English.','請調整篩選條件或使用英文名稱。'))}`;
+ ${results.total?`<section class="tiles">${results.items.map(itemTile).join('')}</section><div class="endnote">${pager()}</div>`:empty(libClass==='Misc_Map_Items'?txt('Source page unavailable','資料來源無法取得'):txt('No matching records','找不到符合資料'),txt('Change the filters or search in English.','請調整篩選條件或更換關鍵字。'))}`;
 }
 function coverage(){
  const p=catalog.profiles;
@@ -340,22 +356,22 @@ function coverage(){
  <section class="card coverage"><h2>${txt('Where are odds available?','哪些資料可計算機率？')}</h2>
  <p>${txt('Only eligible pools with usable relative weights receive estimates. Mixed tables can still contain uncertain entries. Other tables are candidate lists only.','僅在符合條件且有可用權重時才估算機率。混合權重仍可能包含未確認的資料。其餘僅列候選詞綴。')}</p>
  <div class="quick">${['mixed','unit','missing'].map((k,j)=>`<span class="pill">${p.filter(t=>t.status===k).length} · ${[txt('Mixed weights','混合權重'),txt('All ones','全為一'),txt('Missing or zero','缺值或零')][j]}</span>`).join('')}</div>
- <p>${txt('Category groups can overlap. Counts include legacy and special records. The Misc Map Items page was unavailable. Unresolved bases require verification.','類別可能重疊，並包含舊版和特殊物品。Misc Map Items 網頁無法取得。未確認的基底須另行查證。')}</p>
- <p>${count(catalog.iconCount)} ${txt('records have a matched PoE2DB image. Unavailable images are omitted.','筆資料已配對 PoE2DB 圖片。無圖片時僅顯示文字。')}</p>
+ <p>${txt('Category groups can overlap. Counts include legacy and special records. The Misc Map Items page was unavailable. Unresolved bases require verification.','類別可能重疊，並包含舊版和特殊物品。其他地圖物品網頁無法取得。未確認的基底須另行查證。')}</p>
+ <p>${count(catalog.iconCount)} ${txt('records have a matched PoE2DB image. Unavailable images are omitted.','筆資料已配對流亡２編年史圖片。無圖片時僅顯示文字。')}</p>
  ${searchInput('coverageText','',txt('Filter categories and tables…','篩選分類與詞綴表…'))}
  <div id="coverageList"></div></section>`;
  coverageList('');
 }
 function coverageList(q){
- $('coverageList').innerHTML=sortedCats().filter(c=>matches([c.label,c.role,...c.profiles].join(' '),q)).map(c=>{
+ $('coverageList').innerHTML=sortedCats().filter(c=>matches([c.label,c.label_zh,c.role,...c.profiles,...c.profiles.map(tc.profile)].join(' '),q)).map(c=>{
  const profiles=c.profiles.map(id=>catalog.profiles.find(x=>x.id===id)).filter(Boolean);
- return `<section class="coverage-row"><div class="between">${btn('class:'+c.id,esc(c.label)+icon('next',14),'text')}<small>${esc(c.status==='available'?txt('Indexed','已收錄'):fmt(c.status))} · ${count(c.count)}</small></div>
- ${profiles.map(p=>`<div class="between"><span>${esc(fmt(p.id))}</span><small>${p.ordinary} + ${p.special} ${txt('special','特殊')} · ${esc(p.status)}</small></div>`).join('')}</section>`;
+ return `<section class="coverage-row"><div class="between">${btn('class:'+c.id,esc(tc.category(c))+icon('next',14),'text')}<small>${esc(c.status==='available'?txt('Indexed','已收錄'):lang==='zh'?tc.label(c.status):fmt(c.status))} · ${count(c.count)}</small></div>
+ ${profiles.map(p=>`<div class="between"><span>${esc(lang==='zh'?tc.profile(p.id):fmt(p.id))}</span><small>${p.ordinary} + ${p.special} ${txt('special','特殊')} · ${esc(tc.label(p.status))}</small></div>`).join('')}</section>`;
  }).join('')||empty(txt('No matches','無結果'),'');
 }
 function showPaste(){
- dialog(txt('Paste item text','貼上物品文字'),`<p>${txt('Copy the advanced tooltip in game with Ctrl + Alt + C. Include item level and modifier headers. Text is processed on this computer.','在遊戲中按 Ctrl + Alt + C 複製進階物品說明，包含物品等級和詞綴標頭。文字只在本機處理。')}</p>
- <textarea id="raw" maxlength="24000" rows="10" aria-label="Item text" placeholder="Item Class: Amulets&#10;Rarity: Magic&#10;…"></textarea>
+ dialog(txt('Paste item text','貼上物品文字'),`<p>${txt('Copy the advanced tooltip in game with Ctrl + Alt + C. Include item level and modifier headers. Text is processed on this computer.','請從遊戲中複製進階物品說明，包含物品等級和詞綴標頭。文字只在本機處理。')}</p>
+ <textarea id="raw" maxlength="24000" rows="10" aria-label="${txt('Item text','物品說明')}" placeholder="${txt('Item Class: Amulets&#10;Rarity: Magic&#10;…','物品種類：項鍊&#10;稀有度：魔法&#10;…')}"></textarea>
  <div id="choices"></div><div class="dialog-actions">${btn('close',txt('Cancel','取消'),'outline')}${btn('parse',txt('Inspect item','檢查物品')+icon('arrow'),'primary')}</div>`);
  $('raw').focus();
 }
@@ -370,22 +386,28 @@ async function parse(id){
    await load(result.item_id,result.state,notes);
    return;
  }
- $('choices').innerHTML=`<p>${esc(notes.join(' '))}</p>`+(result.choices.length?`<h3>${txt('Choose the matching base','請選擇基底')}</h3>${result.choices.map(i=>btn('choose:'+i.id,`<strong>${esc(i.name)}</strong> ${esc(i.variant)} <small>${esc(i.detail)}</small>`,'choice')).join('')}`:
- `<p>${txt('No exact match. Try English item text or select a base manually.','無法比對。請改用英文物品說明或手動選擇基底。')}</p>${btn('change',txt('Browse catalogue','瀏覽圖鑑'),'outline')}`);
+ $('choices').innerHTML=`<p>${esc(notes.map(tc.message).join(' '))}</p>`+(result.choices.length?`<h3>${txt('Choose the matching base','請選擇基底')}</h3>${result.choices.map(i=>btn('choose:'+i.id,`<strong>${esc(tc.itemName(i))}</strong> ${esc(tc.profile(i.variant))} <small>${esc(tc.detail(i))}</small>`,'choice')).join('')}`:
+ `<p>${txt('No exact match. Try English item text or select a base manually.','無法比對。請確認物品說明或手動選擇基底。')}</p>${btn('change',txt('Browse catalogue','瀏覽圖鑑'),'outline')}`);
 }
 const storeKey='craft-atlas.saved.1';
-function saved(){
- return JSON.parse(localStorage.getItem(storeKey)||'[]');
+function saved(visible=true){
+ try{return JSON.parse(localStorage.getItem(storeKey)||'[]').filter(v=>Boolean(tc.classOf(v.id))===visible)}catch{return []}
+}
+function writeSaves(list){
+ // Preserve entries from previously available categories, including gems.
+ localStorage.setItem(storeKey,JSON.stringify([...list.slice(0,30),...saved(false)]));
+ deals.clearSaved();
+ routes.invalidate();
 }
 function storeCurrent(){
  const list=saved();
- list.unshift({...snapshot(),id:item.id,name:item.name,date:new Date().toLocaleString(),patch:catalog.patch,captured:catalog.date});
- localStorage.setItem(storeKey,JSON.stringify(list.slice(0,30)));
+ list.unshift({...snapshot(),id:item.id,name:item.name,name_zh:item.name_zh,date:new Date().toLocaleString(),time:Date.now(),patch:catalog.patch,captured:catalog.date});
+ writeSaves(list);
  toast(txt('Saved on this device.','已儲存於此裝置。'));
 }
 function showSaved(){
  dialog(txt('Saved items','已存物品'),`<p>${txt('Up to 30 recent saves in this browser. Reopening uses the current rules.','在此瀏覽器最多保留 30 筆。開啟時會重新套用目前規則。')}</p>`+
- (saved().map((v,j)=>`<div class="between">${btn('open:'+j,`<strong>${esc(v.name)}</strong><small>${esc(v.date)} · ${esc(v.state.rarity)} · ${esc(v.state.level||'—')}</small>`,'choice')}${small('delete:'+j,'close',txt('Delete save','刪除'))}</div>`).join('')||`<p>${txt('No saved items.','尚未儲存物品。')}</p>`));
+ (saved().map((v,j)=>`<div class="between">${btn('open:'+j,`<strong>${esc(tc.itemName(v))}</strong><small>${esc(lang==='zh'?(v.time?new Date(v.time).toLocaleString('zh-TW'):v.date.replace(/AM|PM/gi,k=>k.toUpperCase()==='AM'?'上午':'下午')):v.date)} · ${esc(rarityName(v.state.rarity))} · ${esc(v.state.level||'—')}</small>`,'choice')}${small('delete:'+j,'close',txt('Delete save','刪除'))}</div>`).join('')||`<p>${txt('No saved items.','尚未儲存物品。')}</p>`));
 }
 async function click(action){
  const [k,v]=action.split(':');
@@ -393,7 +415,11 @@ async function click(action){
  case 'plan':go('routes');break;
  case 'target':routes.addTarget(v);break;
  case 'route':return routes.click(v,action.split(':').slice(2).join(':'));
- case 'language':lang=lang==='en'?'zh':'en';render();break;
+ case 'compare':return routes.compare(v,action.split(':')[2]);
+ case 'language':
+  lang=lang==='en'?'zh':'en';
+  try{localStorage.setItem('craft-atlas.language',lang)}catch{}
+  $('toast').hidden=true;modal.replaceChildren();render();break;
  case 'images':
   images=!images;failedArt.clear();render();
   try {localStorage.setItem('craft-atlas.images',images?'on':'off')} catch {}
@@ -410,7 +436,7 @@ async function click(action){
   return load(x.id,x.state,x.importNotes,x.example);
  }
  case 'delete':{
-  const l=saved();l.splice(Number(v),1);localStorage.setItem(storeKey,JSON.stringify(l));showSaved();break;
+  const l=saved();l.splice(Number(v),1);writeSaves(l);showSaved();break;
  }
  case 'change':case 'clearSearch':case 'class':
   modal.close();libQ='';libClass=v||'';libRole='';page=1;go('library');window.scrollTo(0,0);
@@ -453,7 +479,7 @@ async function click(action){
  }
  case 'help':dialog(txt('About this preview','關於預覽'),`<p>${txt('Select a base or paste an advanced tooltip. New bases use item level 82 as an editable example. Click a modifier to preview a possible roll. The padlock protects a line when the rules check removals.','選擇基底或貼上進階物品說明。新基底預設使用可編輯的物品等級 82。點選詞綴模擬結果，鎖頭可在移除檢查時保護詞綴。')}</p>
  <p>${txt('P and S indicate prefix and suffix. Level is the modifier level, not its tier. Chance uses the weight of each eligible row divided by total weight on that side. Search sums matching rows separately for each side. Unknown probabilities are never treated as zero.','P 為前綴，S 為後綴。等級是詞綴需求等級，並非階級。機率以同側所有符合條件的權重作分母，依前後綴分別加總。未知機率不視為零。')}</p>
- <p>${txt('English item and rule text is retained. Gameplay availability and special interactions need in-game confirmation. Calculations stay local. Item images load from PoE2DB unless disabled in the footer. No game actions are performed.','保留英文物品和規則文字。特殊互動及取得方式須於遊戲中確認。試算在本機執行。物品圖片來自 PoE2DB，可於頁尾關閉。本工具不會操作遊戲。')}</p>
+ <p>${txt('Names and effects use a versioned catalogue. Gameplay availability and special interactions need in-game confirmation. Calculations stay local. Item images load from PoE2DB unless disabled in the footer. No game actions are performed.','物品名稱及詞綴效果採用繁中資料快照。缺少對照時會標示。特殊互動及取得方式須於遊戲中確認。試算在本機執行。物品圖片來自流亡２編年史，可於頁尾關閉。本工具不會操作遊戲。')}</p>
  ${link('https://poe2db.tw/us/weightings','PoE2DB')}`);break;
  }
 }
@@ -490,9 +516,10 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('hashchange',render);
 async function init(){
- catalog=await api('catalog');categories=new Map(catalog.categories.map(c=>[c.id,c]));
+ try{if(localStorage.getItem('craft-atlas.language')==='zh')lang='zh'}catch{}
+ [catalog]=await Promise.all([api('catalog'),tc.init()]);categories=new Map(catalog.categories.map(c=>[c.id,c]));
  const start=location.hash;
  await load(catalog.demo,null,[],true);
  if(start==='#routes'||start==='#library'||start==='#coverage')go(start.slice(1));
 }
-document.addEventListener('DOMContentLoaded',()=>init().catch(e=>{$('main').textContent='Could not load the local catalogue. '+e.message}));
+document.addEventListener('DOMContentLoaded',()=>init().catch(e=>{$('main').textContent=txt('Could not load the local catalogue. '+e.message,'本機圖鑑載入失敗，請重新啟動應用程式。')}));

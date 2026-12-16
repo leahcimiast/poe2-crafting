@@ -6,7 +6,7 @@
 
 Start the app with `python -B -m planner --open` or **Start Craft Atlas.cmd**. Choose **Routes** in the header. The included level 76 amulet is an editable example. Change its sample 3 Divine budget and league before using the result.
 
-1. **Check the item.** Choose a base or paste its advanced tooltip. Confirm rarity, item level, occupied modifiers and any special state. Lock the lines that must survive. Searches preserve the existing lines. Review-only options also respect the locks.
+1. **Check the item.** Choose a base or paste its advanced tooltip. Confirm rarity, item level, occupied modifiers and any special state. Lock the lines that must survive. Searches preserve all existing lines by default. The opt-in removal control can sacrifice one selected modifier. Review-only options also respect the locks.
 2. **Define success.** Add up to six required targets. Within a target, any checked row counts. Across targets, every target is required. One row can satisfy overlapping groups. Use **Highest per stat** for the current level, **All tiers** for explicit fallbacks, or click a row on the workbench and set it as a target. Odds refer to whole rows. They cannot promise the best number inside a range.
 3. **Check prices.** The first league reported by [poe.ninja](https://poe.ninja/docs/api) is initially selected. Verify it. Open **Prices & stock** to inspect exact English material names, trade volumes in the primary currency, source links and prices in Exalted Orbs. Enter a positive price per unit to override a quote, or a whole quantity you already own. Clear the field to remove the edit. Switching mode or league clears edits. The workbench's **Crafting rules** view also has a poe.ninja button.
 4. **Set limits.** Budget and reserve use the same unit. The solver deducts the reserve first. Owned materials are consumed before purchases, once per branch. The maximum spend applies to every funded path. **Manual prices** skips exchange lookups. **SSF** permits only stock. You can also use the CLI entirely offline.
@@ -23,7 +23,31 @@ Start the app with `python -B -m planner --open` or **Start Craft Atlas.cmd**. C
 
 The [advisor](../planner/advisor.py) combines these searches. The default ordinary search limit is 2,500 states and the work limit is 240,000 expansions. Cheapest-mode comparisons retain up to 24 cost/chance trade-offs per step. Optional Essence continuation searches have a separate cap of 600 states for chance or 200 for cost, bounded by the supplied limit. When limits apply the API reports partial results and stops unresolved continuations. Long trees can be abbreviated for display. Only selected alternatives are shown.
 
-**Boundaries.** This is a bounded, one-base search. It does not enumerate arbitrary sequences of double rolls, destructive rerolls, Forgemarks, purchases of replacement bases, profit or resale. Probabilities use [community weights](https://poe2db.tw/us/weightings). Missing, zero and all-unit pools have no numerical odds. Estimates assume the chosen model. Mean spend includes failed branches. Material value includes owned resources when prices are known. It is distinct from cash to buy missing inputs. Gold, lot size, slippage and future sale proceeds are excluded.
+**Boundaries.** Each base gets a separate bounded search. No arbitrary chain of double rolls, repeated destructive rerolls or automatic Forgemark sequence is modeled. Probabilities use [community weights](https://poe2db.tw/us/weightings). Missing, zero and all-unit pools have no numerical odds. Estimates assume the chosen model. Mean spend includes failed branches. Material value includes owned resources when prices are known. It is distinct from cash to buy missing inputs. Gold, lot size, slippage and future sale proceeds are excluded.
+
+## Destructive sequences
+
+Under **Allow removals**, explicitly mark any lines you can lose. The [removal search](../planner/destructive.py) considers at most one loss on the current Rare item. Editing the item clears permission. Locks, fractures and already met target rows cannot be selected. A selected line must be the sole legally removable candidate for the chosen operation. Ambiguous ties are excluded. Equal chance and cost favor preserving the item.
+
+- An [Annulment](https://poe2db.tw/us/Orb_of_Annulment) must leave enough clicks, cash or inventory for a qualifying continuation. Directional Omens and Omen of Light are checked separately.
+- Chaos combines removal and replacement. A directional removal does not guarantee the side of the new modifier. [Whittling](https://poe2db.tw/us/Omen_of_Whittling) requires one identifiable lowest modifier level.
+- Enable **Compare targeted Perfect Essence swaps** after selecting a removable line to allow a [Perfect Essence](https://poe2db.tw/us/Essence) with exactly one compatible effect. It consumes the crafted slot. Inspect the replacement and verify the actual item before the next click.
+
+Removal searches have a separate state budget bounded by `max_states`. The solver charges the setup before continuing and recalculates the surviving families. A funded sequence can still miss.
+
+## Compare starting items and estimate resale
+
+Open **Bases & resale**. Confirm which league the observations belong to. In live mode the active price book sets the league. Confirm ownership to include matching saves from the same class, or add individual listings copied from [official trade](https://www.pathofexile.com/trade2). Select each listing's purpose and enter its asking price, unit and observation age. An optional stable listing identifier helps suppress duplicates. Quotes remain in this tab. **Done** returns to the route screen. Run **Compare routes** again after changes.
+
+- **Replacement base or ready item** includes the purchase before the craft. The [comparison engine](../planner/comparisons.py) checks class, target tiers, keepers, status, stock and reserve. It optimizes each funded starting item against the same market snapshot. Saved bases cost zero cash. Their forgone resale value is excluded from ranking. Verify implicits, requirements and within-tier rolls separately. Removal permissions never carry over. SSF permits only owned starts.
+- **Rare like the current item** uses the exact base, quality, modifier row identities, relevant flags, capacity and eligible remaining tiers. Remove all goals for an inspection-only current estimate.
+- **Rare with targets met** checks the projected retained lines, goals, and crafted substitutions of the current item's route. A single median is a proxy when successful outcomes differ. Completed listings with extra unrelated lines are excluded.
+
+Only same-league asks no more than 24 hours old qualify. The request limit is 12 replacement bases and 100 observations total within 128 KiB. Prices are normalized to Exalted Orbs. The API reports rejected observations, included indexes, low, median, high and the number of excluded outliers. With at least four observations, values outside 1.5 interquartile ranges beyond the quartiles are removed. Confidence is a heuristic. Fewer than three remaining asks or a spread above threefold gives low confidence. Eight or more consistent asks without outliers gives high confidence. Other samples get medium confidence.
+
+The app estimates asking prices. [poe.ninja's PoE 2 API](https://poe.ninja/docs/api) does not supply comparable ordinary rare or equipment base listings. The calculation cannot verify a sale, time to sell, a buyer's preferences, implicits, rolls within a tier, or enchants. Check the listings yourself before buying.
+
+For success probability `p`, net fraction after selling costs `n`, and net recovery on a miss `R`, incremental value is `p × finished median × n + (1 − p) × R − mean material value − current median × n`. The default recovery is zero. Material value includes consumed inventory. A low-confidence sample or unknown input value withholds projected gain. Break-even is the gross successful asking price that brings incremental value to zero. Neither projection funds a branch.
 
 ## Exchange data
 
@@ -54,6 +78,10 @@ For a live comparison, get league IDs with `--query leagues` and input `{}`. Use
 | budget, reserve, unit | Decimal strings in ex or div. Default unit is ex |
 | objective, minimum | chance or cheapest and a fraction from 0 to 1. The browser shows percent |
 | steps, max_states | Click limit 1–6 and ordinary state limit 1–10,000 |
+| expendable | Optional list of removable modifier IDs on this exact item |
+| comparison | Optional object with league, offers, fee_percent and salvage_ex. An empty goals array enables inspection only |
 | equal_sides, double, essences | Optional 50/50 model, double Exalt comparison and crafted substitutions. Defaults are false, true and false |
+
+Each offer includes a kind (`base`, `now` or `finished`), league and either advanced tooltip `text` or `id` and `state`. Market asks also require `amount`, `unit` and timezone-aware ISO `as_of`. The optional `listing` is a unique identifier. An owned base instead sets `owned` to true and omits the purchase amount. See the [offline examples](../tests/test_comparisons.py).
 
 Run `python -B -m unittest discover -s tests -v` for offline checks. A live smoke test should additionally check a current league, timestamp, directional Omen plus orb bill, a denied unfunded branch, and the absence of stale cross-league prices.

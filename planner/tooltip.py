@@ -81,7 +81,7 @@ def _identity(names, rarity, declared, catalog):
     """Use base text for rares and the unique name for uniques. Keep variants."""
     lookup = {}
     for category in catalog['categories']:
-        for label in (category['id'].replace('_', ' '), category.get('label', '')):
+        for label in (category['id'].replace('_', ' '), category.get('label', ''), category.get('label_zh','')):
             if label:
                 lookup[_clean(label).casefold()] = category['id']
     key = declared.casefold()
@@ -108,7 +108,8 @@ def _identity(names, rarity, declared, catalog):
         unique = item.get('rarity') == 'Unique'
         if (rarity == 'Unique' and not unique) or (unique and rarity and rarity != 'Unique'):
             continue
-        if unique and len(names) > 1 and item.get('base') and _clean(item['base']).casefold() != base:
+        if unique and len(names) > 1 and item.get('base') and base not in (
+                _clean(item['base']).casefold(), _clean(item.get('base_zh','')).casefold()):
             continue
         labels = [item['name'], item.get('name_zh', ''), *item.get('aliases', [])]
         for label in labels:
@@ -118,7 +119,7 @@ def _identity(names, rarity, declared, catalog):
             exact = label == title
             generic = item['category'].replace('_', ' ').casefold().rstrip('s')
             if exact or (rarity == 'Magic' and label != generic and
-                         re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", title)):
+                         (_CJK.search(label) or re.search(r"(?<!\w)" + re.escape(label) + r"(?!\w)", title))):
                 options.append((exact, len(label), item))
                 break
     if not options:
@@ -199,6 +200,7 @@ def _meta(header):
 def _resolve(header, lines, pool, number):
     meta = _meta(header)
     observed = _signature(' '.join(_translate(line) for line in lines))
+    localized = _signature(' '.join(lines)) if any(_CJK.search(line) for line in lines) else None
     if not meta['side'] and header.startswith('{'):
         sources = set()
     elif meta['crafted']:
@@ -216,7 +218,8 @@ def _resolve(header, lines, pool, number):
         if (meta['name'] and not meta['crafted'] and not _CJK.search(meta['name'])
                 and _clean(row['name']).casefold() != meta['name'].casefold()):
             continue
-        if _compatible(observed, _row_signature(row['text'])):
+        if (_compatible(observed, _row_signature(row['text'])) or
+                (localized and row.get('text_zh') and _compatible(localized, _row_signature(row['text_zh'])))):
             choices.append(row)
     meta.update(text='\n'.join(lines), header=header, candidates=[c['id'] for c in choices])
     if len(choices) == 1:

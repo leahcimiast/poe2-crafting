@@ -1,0 +1,28 @@
+.deal-controls,.deal-list,.comparisons h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.deal-controls{margin-top:15px}
+.evidence{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.55}
+#filters .evidence{margin:6px 0 10px}
+.evidence summary{font-size:13px;color:var(--aqua);font-weight:500;cursor:pointer}
+.evidence[open]{border-left:2px solid #466764;padding:4px 12px}
+.evidence p,.evidence[open] summary{margin:0 0 6px}
+.deal-controls button{flex:auto;min-width:0;padding:9px 6px;font-size:13px}
+.deal-controls .risk,.route-inputs small.risk{color:var(--warn)}
+.deal-form{display:grid;gap:12px}
+.deal-form p,.deal-form .grid-2{margin:0}
+.deal-form label:not(.tick){display:grid;gap:6px;min-width:0;font-size:13px}
+.deal-form textarea,.deal-form select{min-width:0;max-width:100%}
+.deal-form details .grid-2{margin-top:12px}
+.deal-list,.deal-option{padding:12px 0;border-top:1px solid #374144;font-size:14px;overflow-wrap:anywhere}
+.deal-list>div{flex:1;min-width:0}
+.deal-option small,.deal-list small,.comparisons small{display:block;margin:5px 0;color:var(--muted);line-height:1.55}
+.comparisons h2{margin-top:0}
+.deal-option.winner{border-left:3px solid var(--aqua);padding-left:12px;background:#1d33334d}
+.deal-option.winner>b{color:var(--aqua)}
+.deal-stats strong{display:block;color:var(--gold);font-size:18px}
+.comparisons + h3{margin:24px 0 8px}
+:lang(zh-Hant) .slot{width:23px;height:23px}
+:lang(zh-Hant) .route-totals{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}
+:lang(zh-Hant) .comparison{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
+:lang(zh-Hant) .route-totals strong,:lang(zh-Hant) .price-row,:lang(zh-Hant) .comparison>*{overflow-wrap:anywhere}
+:lang(zh-Hant) .price-row>input{width:100%}
+@media(max-width:580px){.deal-option{font-size:13px}.deal-stats strong{font-size:15px}:lang(zh-Hant) .comparison{font-size:12px}}

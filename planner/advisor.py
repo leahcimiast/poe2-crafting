@@ -12,7 +12,7 @@ from .service import checked_state, integer, mapping, require, string
 
 FIELDS = {"id", "state", "goals", "budget", "reserve", "unit", "prices", "inventory",
           "ssf", "objective", "minimum", "equal_sides", "steps", "max_states",
-          "league", "snapshot", "mode", "double", "essences"}
+          "league", "snapshot", "mode", "double", "essences", "expendable"}
 SOURCES = ("live", "manual")
 ZERO = Decimal(0)
 
@@ -70,7 +70,8 @@ def merge_routes(result, routes, objective, minimum):
         probability = -route["success"]
         spend = Decimal(route["expected"])
         first = (probability,spend) if objective=="chance" else (spend,probability)
-        return first+(Decimal(route["maximum"]),bool(route.get("assumed")),route["action"])
+        return first+(Decimal(route["maximum"]),bool(route.get("assumed")),
+                      bool(route.get("destructive")),route["action"])
 
     current = result["best"]
     eligible = [r for r in routes if r["success"]>0 and r["success"]>=float(minimum)]
@@ -100,6 +101,7 @@ class Advisor:
             market = Market()
         self.app, self.market = planner, market
         self.capacity = BoundedSemaphore(2)
+        self.comparisons = BoundedSemaphore(1)
         self.materials = {i["name"] for i in planner.items.values()
                           if planner.categories[i["category"]]["role"]=="currency"}
 
@@ -122,9 +124,24 @@ class Advisor:
     def optimize(self, payload):
         with localcontext() as ctx:
             ctx.prec = 96
-            return self._optimize(payload)
+            request = dict(mapping(payload))
+            if "comparison" not in request:
+                return self._optimize(request)
+            from .comparisons import compare
+            options = mapping(request.pop("comparison"))
+            require(self.comparisons.acquire(blocking=False), "Another comparison is running.")
+            try:
+                result = self._optimize(request, inspect_only=request.get("goals")==[])
+                if result["market"]["mode"]=="live":
+                    request["snapshot"] = result["market"]["id"]
+                result["comparison"] = compare(self.app, self.optimize, request, result, options)
+                if request.get("mode")=="live":
+                    validate_snapshot(result["market"], request["league"])
+                return result
+            finally:
+                self.comparisons.release()
 
-    def _optimize(self, payload):
+    def _optimize(self, payload, inspect_only=False):
         from .optimizer import solve
         from .alternatives import alternatives
         from .pair import pair_routes
@@ -134,7 +151,14 @@ class Advisor:
         item, rows = data["item"],data["rows"]
         category = self.app.categories[item["category"]]
         state = checked_state(request.get("state"),item,category,rows)
-        goals = check_goals(request.get("goals"), rows)
+        goals = [] if inspect_only else check_goals(request.get("goals"), rows)
+        expendable = request.get("expendable", [])
+        removable = {m["id"] for m in state["mods"] if not m["keep"] and not m["fractured"]
+                     and m["source"]!="unknown" and not any(m["id"] in g for g in goals)}
+        require(type(expendable) is list and all(type(k) is str and k in removable for k in expendable)
+                and len(set(expendable))==len(expendable)
+                and (not expendable or state["rarity"]=="Rare" and goals),
+                "Select only unprotected non-target modifiers on this rare item.")
         unit = request.get("unit","ex")
         require(unit in ("ex","div"),"Use ex or div for the budget and reserve.")
         budget = amount(request.get("budget"),"budget")
@@ -187,18 +211,20 @@ class Advisor:
             budget = reserve = ZERO
         require(self.capacity.acquire(blocking=False),"Two searches are running. Try again shortly.")
         try:
-            result = solve(category,item,state,rows,goals,prices,money(budget),
+            result = (dict(status="inspect", best=None, states=0, warnings=[], rejected=[],
+                           alternatives=[], truncated=False, reserve=money(reserve)) if inspect_only else
+                      solve(category,item,state,rows,goals,prices,money(budget),
                            reserve=money(reserve),objective=objective,minimum=money(minimum),
                            equal_sides=equal_sides,steps=steps,max_states=limit,
-                           inventory=inventory,ssf=ssf)
+                           inventory=inventory,ssf=ssf))
             special = []
-            if double and result["status"]!="complete" and state["rarity"]=="Rare":
+            if double and goals and result["status"]!="complete" and state["rarity"]=="Rare":
                 pairs = pair_routes(category,item,state,rows,goals,prices,money(budget-reserve),
                                     inventory=inventory,ssf=ssf)
                 if pairs:
                     result["warnings"].append("Greater Exaltation is modelled as two consecutive same-side rolls in one click. No action is possible between them.")
                     merge_routes(result,pairs,objective,minimum)
-            if essences and result["status"]!="complete" and state["rarity"]=="Magic":
+            if essences and goals and result["status"]!="complete" and state["rarity"]=="Magic":
                 from .upgrade import upgrade_routes
                 extra = upgrade_routes(category,item,state,rows,goals,prices,money(budget-reserve),
                                        inventory=inventory,ssf=ssf,objective=objective,
@@ -210,7 +236,22 @@ class Advisor:
                     result["truncated"] = True
                     result["status"] = "partial"
                 merge_routes(result,extra["routes"],objective,minimum)
-            if not ssf and result["status"]!="complete":
+            if expendable and result["status"]!="complete":
+                from .destructive import destructive_routes
+                extra = destructive_routes(category,item,state,rows,goals,prices,money(budget-reserve),
+                                           expendable=expendable,inventory=inventory,ssf=ssf,
+                                           objective=objective,minimum=money(minimum),steps=steps,
+                                           max_states=limit,equal_sides=equal_sides,double=double,
+                                           essences=essences)
+                result["warnings"].extend(extra["warnings"])
+                result["rejected"].extend(extra["rejected"])
+                result["missing"] = sorted(set(result.get("missing",[])) | set(extra.get("missing",[])))
+                result["display_truncated"] = result.get("display_truncated",False) or extra.get("display_truncated",False)
+                result["states"] += extra["states"]
+                if extra["truncated"]:
+                    result.update(status="partial",truncated=True)
+                merge_routes(result,extra["routes"],objective,minimum)
+            if goals and not ssf and result["status"]!="complete":
                 special = alternatives(category,item,state,rows,goals,prices,money(budget-reserve),
                                        inventory=inventory)
         finally:
@@ -219,12 +260,15 @@ class Advisor:
             validate_snapshot(book, league)
         result["special"] = special
         result["warnings"] = [
-            w.replace("Ordinary single additions only.","Rankings cover additive crafts.")
+            (w.replace("Ordinary single additions only. Existing modifiers are preserved.",
+                       "Selected removals are included.") if expendable else
+             w.replace("Ordinary single additions only.", "Rankings cover additive crafts."))
             for w in result["warnings"]]
         result["market"] = dict(meta,mode=mode,overrides=overrides,divine_ex=div,ssf=ssf)
         result["context"] = dict(schema=1,item_id=item["id"],goals=goals,unit="ex",
                                  spendable=money(budget-reserve),objective=objective,
                                  minimum=float(minimum),steps=steps,equal_sides=equal_sides,
-                                 double=double,essences=essences,inventory=inventory,patch=self.app.summary["patch"],
+                                 double=double,essences=essences,expendable=expendable,
+                                 inventory=inventory,patch=self.app.summary["patch"],
                                  date=self.app.summary["date"],state=state,max_states=limit)
         return result

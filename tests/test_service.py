@@ -42,12 +42,15 @@ class ServiceTests(unittest.TestCase):
                 if self.app.data["meta"]["weights"][item["profile"]] != "mixed":
                     self.assertFalse(totals)
             n[item["status"]] += 1
-        self.assertEqual(n, {"available":4999, "disabled":66, "unresolved":71})
+        self.assertEqual(n, {"available":3796, "disabled":62, "unresolved":68})
 
     def test_search_roles_indexes_and_paging(self):
         self.assertEqual(self.app.search(role="unique")["total"],593)
         self.assertEqual(self.app.search(category="Unique_item")["total"],593)
-        self.assertEqual(self.app.search(role="gem")["total"],self.app.search(category="Gem")["total"])
+        self.assertRaises(ValueError,self.app.search,role="gem")
+        self.assertRaises(ValueError,self.app.search,category="Gem")
+        self.assertEqual(self.app.search("Fireball")["total"],0)
+        self.assertEqual(self.app.search("月神項鍊")["items"][0]["id"],self.demo)
         self.assertEqual(self.app.search("Lunar Amulet")["items"][0]["id"],self.demo)
         pages = [self.app.search(page=i)["items"] for i in (1,2)]
         self.assertEqual(len({i["id"] for page in pages for i in page}),72)

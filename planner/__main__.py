@@ -14,7 +14,9 @@ from .advisor import Advisor
 ROOT = Path(__file__).with_name("web")
 FILES = {"/":("index.html","text/html"),"/app.js":("app.js","text/javascript"),
          "/app.css":("app.css","text/css"),"/routes.js":("routes.js","text/javascript"),
-         "/routes.css":("routes.css","text/css")}
+         "/routes.css":("routes.css","text/css"), "/deals.css":("deals.css","text/css"),
+         **{"/"+key+".js":(key+".js","text/javascript")
+            for key in ("locale","tw-rules","tw-optimizer","tw-messages","deals")}}
 
 
 def read_request(data):
@@ -63,6 +65,8 @@ class Handler(BaseHTTPRequestHandler):
             query={k:v[0] for k,v in parse_qs(parsed.query,max_num_fields=12).items()}
             if parsed.path=="/api/catalog":
                 return self.reply(200,planner.summary)
+            if parsed.path=="/api/zh":
+                return self.reply(200,planner.locale)
             if parsed.path=="/api/materials":
                 return self.reply(200,{k:planner.art.get(k,"") for k in sorted(self.server.advisor.materials)})
             if parsed.path=="/api/search":
