@@ -1,4 +1,4 @@
-# Route planning and verification · v1.1.0
+# Route planning and verification · v1.1.1
 
 ## Before a consequential click
 

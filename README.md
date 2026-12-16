@@ -1,6 +1,8 @@
 # PoE 2 Crafting
 
-**v1.1.0** · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
+**v1.1.1** · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
+
+This documentation update adds [base-specific exceptions](poe2-crafting/references/method.md) for Grasping Mail and changes to affix limits. The calculator is unchanged.
 
 The planner compares alternative orders, stop and repair paths, maximum spend, salvage and matching trade offers. It can run 10,000 seeded trials on a specified tree. Unknown reveal chances remain ranges. The evidence tools compare saved modifier tables, inspect removal risks and optionally record private observations. No background jobs, trade automation or personal data are included.
 
