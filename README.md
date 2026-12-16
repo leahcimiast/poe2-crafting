@@ -1,6 +1,6 @@
 # PoE 2 Crafting
 
-**[Craft Atlas](docs/local-app.md)** · [Automatic routes & prices](docs/route-planner.md) · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
+**[Craft Atlas](docs/local-app.md)** · [Crafting benchmarks](docs/benchmarks.md) · [Automatic routes & prices](docs/route-planner.md) · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
 
 ## Run Craft Atlas
 
@@ -9,6 +9,8 @@ Double-click **Start Craft Atlas.cmd** on Windows or run `python -B -m planner -
 The catalogue and calculations work offline. The browser loads matching in-game artwork from PoE2DB or the Path of Exile CDN. Choose **Hide online images** in the footer for text-only use.
 
 Open **Routes** to compare an item with owned or listed alternatives. **Allow removals** permits one precisely targeted sacrifice. **Bases & resale** compares purchase-inclusive routes and estimates rare asking prices from matching observations. Select your league, verify the goals, lock the modifiers you want to preserve and set a budget. Choose **Best chance** or **Lowest mean spend**, then **Compare routes**. The sample starts at 3 Divine Orbs. Live mode uses [poe.ninja exchange prices](https://poe.ninja/docs/api). Manual and SSF modes can run without the market. See [search limits, timing and examples](docs/route-planner.md).
+
+Open **Benchmarks** to compare 73 sourced and synthetic cases across 31 equipment classes. Filter by evidence and outcome, inspect the calculation, reprice a case for your league or try the starting item in a separate planner tab. The [benchmark guide](docs/benchmarks.md) explains which stages have usable odds and how to rerun them offline.
 
 Use **繁中** for Traditional Chinese. The choice persists on this browser. The app uses [Traditional Chinese item data](https://poe2db.tw/tw/Items) and flags source gaps. Read [how the probabilities were checked](docs/validation.md) before relying on a route.
 

@@ -2,6 +2,10 @@
 
 [App guide](local-app.md) · [Using the route planner](route-planner.md)
 
+## Equipment strategies
+
+The [benchmark library](benchmarks.md) compares 25 published stages, 12 adaptations, six mechanics checks and 26 synthetic cases. Four disabled classes are tracked separately. The independent evaluator checks both the fixed strategy and each winning policy. Open **Benchmarks** to review the evidence and price date for any case.
+
 ## Read the estimate
 
 The modifier profile determines the rows available on the item, including their relative weights. Item level removes inaccessible tiers. Existing modifier families, affix limits, the selected operation and its grade can narrow the remaining pool. A forced-side estimate divides the eligible target weight by the weight remaining on that side. Inspect the profile disclosure and click any modifier to see the row weight and the eligible total.

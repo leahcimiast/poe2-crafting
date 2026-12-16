@@ -317,7 +317,7 @@ class _Search:
             return None
         return _Action(name,target,side,tuple(materials),bill,value,tuple((k,v) for k,v in owned.items() if v))
 
-    def frontier(self, routes):
+    def frontier(self, routes, limit=FRONTIER):
         """Only compare continuations already funded under the same starting balance."""
         if self.objective == 'chance':
             return [min(routes,key=_by_chance)]
@@ -325,11 +325,11 @@ class _Search:
         for r in sorted(routes,key=_by_cost):
             if not best or _rank(r.success) > _rank(best[-1].success):
                 best.append(r)
-        if len(best)>FRONTIER:
+        if len(best)>limit:
             self.limits.add('cost frontier')
             # Keep the cheapest positive policy as well as both endpoints.
-            return [best[i] for i in sorted({1, *(round(j*(len(best)-1)/(FRONTIER-2))
-                                                 for j in range(FRONTIER-1))})]
+            return [best[i] for i in sorted({1, *(round(j*(len(best)-1)/(limit-2))
+                                                 for j in range(limit-1))})]
         return best
 
     def search(self, rarity, added, hit, stock, balance):
@@ -385,13 +385,34 @@ class _Search:
             start = _Route(ZERO,move.bill,move.bill,move.value,move,(),side=='both')
             partial = [start]
             stop_on_miss = start
-            for d in draws:
-                children = self.search(target,tuple(sorted(added+(d.row,))),hit|d.hit,
-                                       move.stock,balance-move.bill)
+            def follow(d):
+                return self.search(target,tuple(sorted(added+(d.row,))),hit|d.hit,
+                                   move.stock,balance-move.bill)
+
+            # At the root the minimum applies to the whole policy. For two
+            # clicks each child's best roll bounds that branch's contribution.
+            # Discard combinations that cannot meet the requested probability
+            # even with all remaining branches at their individual maxima.
+            # Do not apply a global floor to a conditional continuation.
+            prune = not added and steps==2 and self.objective=="cheapest" and self.minimum>0
+            if prune:
+                batches = [follow(d) for d in draws]
+                remaining = [ZERO]*(len(draws)+1)
+                for j in reversed(range(len(draws))):
+                    ceiling = max(c.success for c in batches[j])
+                    remaining[j] = remaining[j+1]+draws[j].chance*ceiling
+            for j,d in enumerate(draws):
+                children = batches[j] if prune else follow(d)
                 self.work += len(partial)*len(children)
                 # If a limit was crossed this partial route still has complete
                 # outcome mass. Unsearched successors stop without spending.
-                partial = self.frontier([_attach(p,d,c) for p in partial for c in children])
+                combinations = [_attach(p,d,c) for p in partial for c in children]
+                if prune:
+                    viable = [r for r in combinations if _rank(r.success+remaining[j+1])>=self.minimum]
+                    # Keep a diagnostic best-effort route for an infeasible floor.
+                    combinations = viable or [min(combinations,key=_by_chance)]
+                # A two-click root never feeds another Cartesian product.
+                partial = self.frontier(combinations, FRONTIER*2 if prune else FRONTIER)
                 if not added and self.objective == 'chance':
                     stop_on_miss = _attach(stop_on_miss,d,children[0] if d.hit & ~hit else _STOP)
             routes.extend(r for r in partial if r.success)

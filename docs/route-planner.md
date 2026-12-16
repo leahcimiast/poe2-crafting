@@ -21,7 +21,7 @@ Start the app with `python -B -m planner --open` or **Start Craft Atlas.cmd**. C
 - [Magic Essence upgrades](../planner/upgrade.py) are optional. Enabling them allows [a guaranteed single-effect Essence](https://poe2db.tw/us/Essence) to consume the crafted slot. An exact match by family, side and full effect text can satisfy a goal as a crafted substitute. A different guaranteed modifier can block a family before rare additions. A cheaper setup can therefore add a low-value modifier. Inspect its effect before accepting. Ambiguous outcomes and unsupported states are excluded.
 - [Review options](../planner/alternatives.py) include exact-target annul repairs, Perfect Essences, Flux conversions, individual catalyst setups, and Well plans with or without Echoes where supported. These are prices for one operation. Verify the constraints and the subsequent cost separately. Echoes must be considered before the first reveal. The planner withholds unknown offer odds and catalyst multipliers. An active workbench bias scenario must be cleared to rank routes.
 
-The [advisor](../planner/advisor.py) combines these searches. The default ordinary search limit is 2,500 states and the work limit is 240,000 expansions. Cheapest-mode comparisons retain up to 24 cost/chance trade-offs per step. Optional Essence continuation searches have a separate cap of 600 states for chance or 200 for cost, bounded by the supplied limit. When limits apply the API reports partial results and stops unresolved continuations. Long trees can be abbreviated for display. Only selected alternatives are shown.
+The [advisor](../planner/advisor.py) combines these searches. The default ordinary search limit is 2,500 states and the work limit is 240,000 expansions. Cheapest-mode comparisons retain up to 24 cost/chance trade-offs per step. At a two-click root with a positive minimum, the search keeps up to 48 and discards combinations that cannot reach the floor even at the best remaining outcomes. The minimum applies to the combined policy. Optional Essence continuation searches have a separate cap of 600 states for chance or 200 for cost, bounded by the supplied limit. When limits apply the API reports partial results and stops unresolved continuations. Long trees can be abbreviated for display. Only selected alternatives are shown.
 
 **Boundaries.** Each base gets a separate bounded search. No arbitrary chain of double rolls, repeated destructive rerolls or automatic Forgemark sequence is modeled. Probabilities use [community weights](https://poe2db.tw/us/weightings). Missing, zero and all-unit pools have no numerical odds. Estimates assume the chosen model. Mean spend includes failed branches. Material value includes owned resources when prices are known. It is distinct from cash to buy missing inputs. Gold, lot size, slippage and future sale proceeds are excluded.
 
@@ -31,7 +31,7 @@ Under **Allow removals**, explicitly mark any lines you can lose. The [removal s
 
 - An [Annulment](https://poe2db.tw/us/Orb_of_Annulment) must leave enough clicks, cash or inventory for a qualifying continuation. Directional Omens and Omen of Light are checked separately.
 - Chaos combines removal and replacement. A directional removal does not guarantee the side of the new modifier. [Whittling](https://poe2db.tw/us/Omen_of_Whittling) requires one identifiable lowest modifier level.
-- Enable **Compare targeted Perfect Essence swaps** after selecting a removable line to allow a [Perfect Essence](https://poe2db.tw/us/Essence) with exactly one compatible effect. It consumes the crafted slot. Inspect the replacement and verify the actual item before the next click.
+- Enable **Compare targeted Essences and Mystic Alloy** after selecting a removable line. The planner checks [Perfect and corrupted Essences](https://poe2db.tw/us/Essence) and [Mystic Alloy](https://poe2db.tw/us/Mystic_Alloy) for exactly one eligible effect matching the requested row. It consumes the crafted slot. Inspect the replacement and verify the actual item before the next click.
 
 Removal searches have a separate state budget bounded by `max_states`. The solver charges the setup before continuing and recalculates the surviving families. A funded sequence can still miss.
 
@@ -58,6 +58,8 @@ The app checks on demand and reuses a valid public response for 15 minutes, or f
 No game credentials, tooltips or budgets go to the exchange. Configure `CRAFT_ATLAS_CONTACT` with a public contact URL or address for the client User-Agent when distributing. The only disk cache contains public economy data under ignored `reports/market-cache`. A stale price book, mismatched league or changed snapshot ID requires review before a live recommendation.
 
 ## Reproducible calls
+
+Use [the equipment benchmark library](benchmarks.md) for dated price comparisons, individually sourced strategy stages and replays of both optimization goals.
 
 From the repository root, pass a single UTF-8 JSON object to each command. This offline benchmark uses synthetic prices. Two separate Greater Exalted Orbs, each with a Dextral Omen, can hit either order of the two targets. The target IDs are the top eligible Dexterity row and any one of the three 36–40% elemental resistance rows on the supplied level 76 Lunar Amulet.
 

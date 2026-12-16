@@ -15,8 +15,9 @@ ROOT = Path(__file__).with_name("web")
 FILES = {"/":("index.html","text/html"),"/app.js":("app.js","text/javascript"),
          "/app.css":("app.css","text/css"),"/routes.js":("routes.js","text/javascript"),
          "/routes.css":("routes.css","text/css"), "/deals.css":("deals.css","text/css"),
+         "/validation.css":("validation.css","text/css"),
          **{"/"+key+".js":(key+".js","text/javascript")
-            for key in ("locale","tw-rules","tw-optimizer","tw-messages","deals")}}
+            for key in ("locale","tw-rules","tw-optimizer","tw-messages","deals","validation")}}
 
 
 def read_request(data):
@@ -67,6 +68,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200,planner.summary)
             if parsed.path=="/api/zh":
                 return self.reply(200,planner.locale)
+            if parsed.path=="/api/validation":
+                from .validation import historical
+                return self.reply(200,historical(planner))
             if parsed.path=="/api/materials":
                 return self.reply(200,{k:planner.art.get(k,"") for k in sorted(self.server.advisor.materials)})
             if parsed.path=="/api/search":
@@ -74,12 +78,15 @@ class Handler(BaseHTTPRequestHandler):
                                   query.get("role",""),int(query.get("page",1))))
             if parsed.path=="/api/item":
                 return self.reply(200,planner.item(query.get("id","")))
-        elif parsed.path in ("/api/check","/api/parse","/api/leagues","/api/market","/api/optimize"):
+        elif parsed.path in ("/api/check","/api/parse","/api/leagues","/api/market","/api/optimize","/api/benchmark"):
             require(self.headers.get_content_type()=="application/json","Expected JSON.")
             n=int(self.headers.get("Content-Length","0"))
             require(0<n<=128*1024,"Invalid request size.")
             payload=read_request(self.rfile.read(n))
             advisor=self.server.advisor
+            if parsed.path=="/api/benchmark":
+                from .validation import live
+                return self.reply(200,live(advisor,payload))
             fn={"/api/check":planner.check,"/api/parse":planner.parse,
                 "/api/leagues":lambda _:advisor.leagues(),"/api/market":advisor.quote,
                 "/api/optimize":advisor.optimize}[parsed.path]

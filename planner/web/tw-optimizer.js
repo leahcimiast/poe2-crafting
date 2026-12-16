@@ -101,7 +101,7 @@ function translateOptimization(s, term) {
   let m;
   if ((m = /^Activate (.+), then use (.+)$/.exec(s))) return "先啟用" + material(m[1]) + "，再使用" + term(m[2]);
   if ((m = /^Use (.+) to upgrade to Rare$/.exec(s))) return "使用" + term(m[1]) + "升級為稀有物品";
-  if ((m = /^Use ((?:Greater |Perfect )?(?:Orb of .+|Regal Orb|Exalted Orb|Chaos Orb|Essence of .+))$/.exec(s)))
+  if ((m = /^Use ((?:Greater |Perfect )?(?:Orb of .+|Regal Orb|Exalted Orb|Chaos Orb|Essence of .+|Mystic Alloy))$/.exec(s)))
     return "使用" + term(m[1]);
   if ((m = /^(.+ Orb|(?:Greater |Perfect )?Orb of .+) alone$/.exec(s))) return "單獨使用" + term(m[1]);
   if ((m = /^Missing quote for (.+)\.$/.exec(s))) return "缺少" + material(m[1]) + "的報價。";

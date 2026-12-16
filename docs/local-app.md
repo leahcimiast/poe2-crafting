@@ -71,6 +71,8 @@ The [browser](../planner/web/app.js) and CLI call the same [service](../planner/
 | POST /api/parse | parse | text and optional id for variant selection return item_id, state, choices and warnings |
 | POST /api/check | check | id and state return capacity, open slots, warnings, actions, rolls, highest eligible IDs and evidence links |
 | GET /api/zh | — | Local Traditional Chinese categories, tags, base names, materials and unambiguous terms |
+| GET /api/validation | — | Saved [equipment benchmarks](benchmarks.md) with goals, sources, rates and independent replay fractions |
+| POST /api/benchmark | — | Known case id and league only. Reprice both strategies on the same fresh quote set without saving anything |
 | GET /api/materials | — | Catalogue material names and optional icon URLs |
 | POST /api/leagues | leagues | Empty object returns current PoE 2 economy league IDs |
 | POST /api/market | market | Exact league ID returns timestamped prices, volumes and sources |

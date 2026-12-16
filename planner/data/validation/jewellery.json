@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ring-second-resistance",
+    "class": "Rings",
+    "title": [
+      "Add fire resistance to a life ring",
+      "保留生命與冰冷抗性，再補火焰抗性"
+    ],
+    "evidence": "guide",
+    "strategy": [
+      "Keep a life prefix and a cold resistance suffix on a magic ring. Upgrade with Greater Essence of Insulation for 31–35% fire resistance. Check the remaining suffix before investing in quality.",
+      "保留魔法戒指的生命前綴與冰冷抗性後綴。用高階隔絕精髓升級，取得 31–35% 火焰抗性。投入品質前先檢查剩餘後綴。"
+    ],
+    "scope": [
+      "Only the second resistance is tested. The later catalyst interaction, third suffix and Well choices are outside this result.",
+      "只測試第二種抗性。後續的催化劑效果、第三條後綴及靈魂之井選項均未計入。"
+    ],
+    "case": {
+      "base": "Sapphire Ring",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "6fd452912506c93990af",
+        "4ea5a770bf6f49091d60"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "577c587aea8f122cbb29"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Insulation"
+        ]
+      ]
+    },
+    "profile": "Rings",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/jewellery/",
+        "label": [
+          "Jewellery recipes",
+          "飾品製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Rings",
+        "version": "1.0",
+        "label": [
+          "Class modifier table",
+          "物品詞綴表"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "belt-life-twin-resists",
+    "class": "Belts",
+    "title": [
+      "Life first, then two attempts at a second resistance",
+      "先補生命，再用兩次機會取得第二種抗性"
+    ],
+    "evidence": "guide",
+    "strategy": [
+      "Keep flat armour and cold resistance. Add life with Greater Essence of the Body. Use a Dextral Omen and Exalted Orb on each open suffix. Stop on a qualifying fire or lightning tier, or after the second miss.",
+      "保留固定護甲與冰冷抗性，以高階肉體精髓取得生命。每次使用右旋提升之兆與崇高石新增後綴。命中符合階級的火焰或閃電抗性就停手，連續兩次未命中也停止。"
+    ],
+    "scope": [
+      "The test requires 120–139 life and at least 36% fire or lightning resistance. A lower tier blocks its family on the retry. Buying another belt is a separate decision.",
+      "測試要求 120–139 生命與至少 36% 火焰或閃電抗性。第一次擲出較低階的抗性會封鎖同族詞綴。是否另購腰帶須分開評估。"
+    ],
+    "case": {
+      "base": "Plate Belt",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "dc6791356a0e9c6537f3",
+        "0ad617e84f2568d27a50"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "f581fc7bb6433b3db18d"
+        ],
+        [
+          "620f8af1f6c10998a196",
+          "afdfd18b3163818f2a97",
+          "a1ca05d644e814b5afad",
+          "15e873f6bdd1da89b557"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of the Body"
+        ],
+        [
+          "Omen of Dextral Exaltation",
+          "Exalted Orb"
+        ],
+        [
+          "Omen of Dextral Exaltation",
+          "Exalted Orb"
+        ]
+      ]
+    },
+    "profile": "Belts",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/jewellery/",
+        "label": [
+          "Jewellery recipes",
+          "飾品製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Belts",
+        "version": "1.0",
+        "label": [
+          "Class modifier table",
+          "物品詞綴表"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amulet-spell-life-resistance",
+    "class": "Amulets",
+    "title": [
+      "Keep +3 spell levels through a life upgrade",
+      "保留法術技能等級加三並補生命"
+    ],
+    "evidence": "guide",
+    "strategy": [
+      "Start with a magic amulet carrying +3 spell levels and mana. Guarantee a life tier with Greater Essence of the Body. Force one suffix with a Dextral Omen and an Exalted Orb. Reassess before desecrating.",
+      "從帶有全部法術技能等級加三與魔力的魔法項鍊開始。先用高階肉體精髓取得指定生命階級，再啟用右旋提升之兆並使用崇高石新增後綴。褻瀆前先重新評估。"
+    ],
+    "scope": [
+      "At level 76 this test requires 100–119 life and one 36–40% elemental resistance. The Well and the cost of acquiring the +3 base are excluded.",
+      "物品等級 76，目標為 100–119 生命及任一種 36–40% 元素抗性。未計入靈魂之井與取得技能等級加三基底的成本。"
+    ],
+    "case": {
+      "base": "Stellar Amulet",
+      "level": 76,
+      "rarity": "Magic",
+      "keep": [
+        "42f737f994f84ce14533",
+        "6bc5926de1cf62951868"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "22afdd845cb7524d316a"
+        ],
+        [
+          "462b81b731f42721478c",
+          "ceb4f3ced5f74485046f",
+          "491fe5fb48fee7f63da8"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of the Body"
+        ],
+        [
+          "Omen of Dextral Exaltation",
+          "Exalted Orb"
+        ]
+      ]
+    },
+    "profile": "Amulets",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/jewellery/",
+        "label": [
+          "Jewellery recipes",
+          "飾品製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Amulets",
+        "version": "1.0",
+        "label": [
+          "Class modifier table",
+          "物品詞綴表"
+        ]
+      },
+      {
+        "url": "https://mobalytics.gg/poe-2/guides/ssf-crafting",
+        "label": [
+          "SSF crafting and double Exalts",
+          "自力模式製作與雙重崇高石技巧"
+        ],
+        "version": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "amulet-double-suffix",
+    "class": "Amulets",
+    "title": [
+      "Two suffixes in one click or two separate attempts",
+      "一次新增兩條後綴或分兩次操作"
+    ],
+    "evidence": "adapted",
+    "strategy": [
+      "Protect the spell-level suffix and the energy shield prefix. Pair Greater and Dextral Exaltation with a Greater Exalted Orb. Compare that atomic double roll with two separate clicks for Dexterity and a resistance.",
+      "保護法術技能等級後綴與能量護盾前綴。啟用大幅提升之兆和右旋提升之兆，再使用高階崇高石。目標是敏捷與抗性，比較一次新增兩條詞綴和分兩次操作的結果。"
+    ],
+    "scope": [
+      "Transfers the published double-roll technique to jewellery. Either hit order counts. The second draw excludes the first family. No catalyst bias is assumed.",
+      "將指南的一次新增兩條詞綴技巧套用於飾品。兩種命中順序均可，第二次排除第一次命中的詞綴群組。未假設催化劑加權。"
+    ],
+    "case": {
+      "base": "Lapis Amulet",
+      "level": 76,
+      "rarity": "Rare",
+      "keep": [
+        "42f737f994f84ce14533",
+        "4259870293e6a0b38a08"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "8c82ba74ed1a746b0d74"
+        ],
+        [
+          "462b81b731f42721478c",
+          "ceb4f3ced5f74485046f",
+          "491fe5fb48fee7f63da8"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Greater Exaltation",
+          "Omen of Dextral Exaltation",
+          "Greater Exalted Orb"
+        ]
+      ]
+    },
+    "profile": "Amulets",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/jewellery/",
+        "label": [
+          "Jewellery recipes",
+          "飾品製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Amulets",
+        "version": "1.0",
+        "label": [
+          "Class modifier table",
+          "物品詞綴表"
+        ]
+      },
+      {
+        "url": "https://mobalytics.gg/poe-2/guides/ssf-crafting",
+        "label": [
+          "SSF crafting and double Exalts",
+          "自力模式製作與雙重崇高石技巧"
+        ],
+        "version": "2026-12-16"
+      }
+    ]
+  }
+]

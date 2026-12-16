@@ -1,0 +1,74 @@
+[
+  {
+    "id": "boots-remove-low-speed",
+    "class": "Boots",
+    "profile": "Boots_dex",
+    "evidence": "mechanic",
+    "title": [
+      "Remove a blocking movement tier to chase 35%",
+      "移除低階移動速度，挑戰最高階 35%"
+    ],
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Removal restrictions",
+          "移除詞綴限制"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Boots_dex",
+        "label": [
+          "Evasion boot tiers",
+          "閃避鞋詞綴階級"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Perfect_Exalted_Orb",
+        "label": [
+          "Perfect Exalted Orb",
+          "完美崇高石"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Save all three resistance suffixes. Use Sinistral Annulment with an Orb of Annulment to remove the sole 10% speed prefix. Use a Perfect Exalted Orb while all suffixes are full. Stop on a miss.",
+      "保留三條抗性後綴。啟用左旋廢止之兆並使用無效石，移除唯一的 10% 移動速度前綴。後綴已滿時使用完美崇高石，未命中即停止。"
+    ],
+    "scope": [
+      "Checks removal and a subsequent random prefix. Losing the old speed is permanent. A guaranteed 30% roll falls short of this level 82 target.",
+      "測試移除詞綴後隨機新增前綴。原本的移動速度會永久失去。保證取得 30% 移動速度的做法無法達成本測試的等級 82 目標。"
+    ],
+    "case": {
+      "base": "Drakeskin Boots",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "c0326dccec646dbb468e",
+        "b2b2eef5359a2b8ade25",
+        "1bb523afd54dca5fe31e"
+      ],
+      "mods": [
+        "89fdf160a91e186dc210"
+      ],
+      "remove": "89fdf160a91e186dc210",
+      "goals": [
+        [
+          "1a9880e4b05615a3c36e"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Sinistral Annulment",
+          "Orb of Annulment"
+        ],
+        [
+          "Perfect Exalted Orb"
+        ]
+      ]
+    }
+  }
+]

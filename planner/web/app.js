@@ -84,7 +84,7 @@ function header(){
  document.title=txt('Craft Atlas · PoE 2','工藝圖鑑 · 流亡黯道２');
  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
  $('top').innerHTML=`<div class="nav"><a class="logo" href="#bench">${icon('mark',33)}<span>${txt('Craft Atlas','工藝圖鑑')}</span><b>${txt('POE 2','流亡黯道２')}</b></a><nav>
- ${[['bench','bench',txt('Workbench','工作台')],['routes','route',txt('Routes','路線')],['library','book',txt('Item catalogue','物品圖鑑')],['coverage','layers',txt('Data coverage','資料涵蓋')]].map(([key,ic,name])=>`<a href="#${key}" ${view===key?'aria-current="page"':''}>${icon(ic,18)}${name}</a>`).join('')}</nav>
+ ${[['bench','bench',txt('Workbench','工作台')],['routes','route',txt('Routes','路線')],['library','book',txt('Item catalogue','物品圖鑑')],['validation','rule',txt('Benchmarks','製作驗證')],['coverage','layers',txt('Data coverage','資料涵蓋')]].map(([key,ic,name])=>`<a href="#${key}" ${view===key?'aria-current="page"':''}>${icon(ic,18)}${lang==='en'&&['library','coverage'].includes(key)?`<span class="nav-full">${name}</span><span class="nav-short">${key==='library'?'Items':'Coverage'}</span>`:name}</a>`).join('')}</nav>
  <div class="tools">${btn('language',icon('globe')+words('繁中','英文'),'subtle')}${btn('paste',icon('paste')+txt('Paste item','貼上物品'),'primary')}</div></div>`;
  $('footer').innerHTML=`<div><span class="live"></span>${txt('Local snapshot','本機快照')} · ${txt('PoE 2','流亡黯道２')} ${esc(catalog.patch||'1.0')} · ${esc(catalog.date||'2026-12-17')}</div>${btn('images',images?txt('Hide online images','關閉線上圖片'):txt('Load online images','載入線上圖片'),'text')}<div>© ${txt('Grinding Gear Games','遊戲原廠')} · ${link('https://poe2db.tw/us/General_disclaimer','PoE2DB')} · ${link('https://creativecommons.org/licenses/by-nc-sa/3.0/','CC BY-NC-SA 3.0')}</div>`;
 }
@@ -104,11 +104,12 @@ function cleanInput(x){
 function asModifier(r){
  return {...r,keep:false,fractured:false,crafted:['essence','perfect_essence'].includes(r.source),desecrated:r.source==='desecrated'};
 }
-async function load(id,input=null,notes=[],demo=false){
+async function load(id,input=null,notes=[],demo=false,preset=null){
  const seq=++revision;
  const response=await api('item?'+new URLSearchParams({id}));
  const base=response.item;
  const fresh={...blank(base,demo),...input,profile:base.profile||'',rarity:input?.rarity||(demo?'Rare':base.rarity||'Normal')};
+ if(preset)fresh.mods=fresh.mods.map(m=>({...asModifier(response.rows.find(r=>r.id===m.id)),keep:m.keep}));
  if(demo){
    for(const name of ['Dazzling','of the Sharpshooter']){
     const row=response.rows.find(m=>m.name===name&&m.source==='normal');
@@ -117,11 +118,12 @@ async function load(id,input=null,notes=[],demo=false){
  }
  const checked=await api('check',{id,state:cleanInput(fresh)});
  if(seq!==revision)return;
- item=base;category=categories.get(base.category);state=fresh;report=checked;rows=response.rows;example=demo;importNotes=notes;
+ item=base;category=categories.get(base.category);state=fresh;report=checked;rows=response.rows;example=demo||Boolean(preset);importNotes=notes;
  sourceMap=new Map(rows.map(r=>[r.id,r]));
  historyStack=[];panel=report.rolls?.some(r=>r.eligible)?'pool':'actions';side='';source='normal';query='';filter='eligible';actQuery='';actStatus='';limit=32;sort='level';
  tc.index();deals.reset();deals.clearSaved();routes.loadItem(item,demo);
- modal.close();go('bench');window.scrollTo(0,0);
+ if(preset)routes.preset(preset);
+ modal.close();go(preset?'routes':'bench');window.scrollTo(0,0);
 }
 async function change(edit,undo=false){
  const seq=++revision;
@@ -143,11 +145,12 @@ function go(next){
 }
 function render(){
  if(!item)return;
- view=['routes','library','coverage'].includes(location.hash.slice(1))?location.hash.slice(1):'bench';
+ view=['routes','library','coverage','validation'].includes(location.hash.slice(1))?location.hash.slice(1):'bench';
  header();
  if(view==='bench')renderBench();
  if(view==='library')library();
  if(view==='coverage')coverage();
+ if(view==='validation')validation.render().catch(notice);
  if(view==='routes')routes.render();
 }
 function sideBlock(k){
@@ -413,6 +416,7 @@ async function click(action){
  const [k,v]=action.split(':');
  switch(k){
  case 'plan':go('routes');break;
+ case 'validation':return validation.click(v,action.split(':')[2]);
  case 'target':routes.addTarget(v);break;
  case 'route':return routes.click(v,action.split(':').slice(2).join(':'));
  case 'compare':return routes.compare(v,action.split(':')[2]);
@@ -519,7 +523,11 @@ async function init(){
  try{if(localStorage.getItem('craft-atlas.language')==='zh')lang='zh'}catch{}
  [catalog]=await Promise.all([api('catalog'),tc.init()]);categories=new Map(catalog.categories.map(c=>[c.id,c]));
  const start=location.hash;
+ if(start.startsWith('#trial-')){
+  const record=(await api('validation')).entries.find(e=>'#trial-'+e.id===start&&e.fixture);
+  if(record)return load(record.fixture.item,record.fixture.state,[],false,record);
+ }
  await load(catalog.demo,null,[],true);
- if(start==='#routes'||start==='#library'||start==='#coverage')go(start.slice(1));
+ if(start==='#routes'||start==='#library'||start==='#coverage'||start==='#validation')go(start.slice(1));
 }
 document.addEventListener('DOMContentLoaded',()=>init().catch(e=>{$('main').textContent=txt('Could not load the local catalogue. '+e.message,'本機圖鑑載入失敗，請重新啟動應用程式。')}));

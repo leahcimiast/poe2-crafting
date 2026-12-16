@@ -1,0 +1,655 @@
+[
+  {
+    "id": "wand-sorcery-cold",
+    "class": "Wands",
+    "profile": "Wands",
+    "title": [
+      "Spell levels and extra cold damage",
+      "法術等級與額外冰冷傷害"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-caster/",
+        "label": [
+          "Caster weapon recipes",
+          "施法武器製作攻略"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Wands",
+        "label": [
+          "Wand modifiers",
+          "法杖詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Greater_Essence_of_Sorcery",
+        "label": [
+          "Greater Essence of Sorcery",
+          "高階巫術精髓"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen_of_Sinistral_Exaltation",
+        "label": [
+          "Forced prefix",
+          "指定新增前綴"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Keep +3 to all spell skills and 28–30% cast speed on a magic wand. Use a Greater Essence of Sorcery to add 42–46% more spell damage. Activate an Omen of Sinistral Exaltation before using an Exalted Orb for the last prefix.",
+      "保留魔法法杖上的全部法術技能等級 +3 與增加 28–30% 施法速度。使用高階巫術精髓，新增 42–46% 更多法術傷害。啟用左旋提升之兆，再用崇高石附加最後一條前綴。"
+    ],
+    "scope": [
+      "Route A through the third prefix. The test accepts only the 28–30% extra cold damage tier. The essence fixes the damage range. The omen controls the side, so the extra cold damage can still miss.",
+      "驗證攻略第一條路線到第三條前綴為止。測試僅接受獲得等同於傷害 28–30% 的額外冰冷傷害的階級。精髓能指定法術傷害範圍，預兆只能指定前綴，仍有可能未命中冰冷傷害。"
+    ],
+    "case": {
+      "base": "Withered Wand",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "b02a25ffb519f71c743a",
+        "26cec85d36c4c3616077"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "07d227b06f86c07d2897"
+        ],
+        [
+          "805b950b78be7a5f05ff"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Sorcery"
+        ],
+        [
+          "Omen of Sinistral Exaltation",
+          "Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "staff-perfect-sorcery",
+    "class": "Staves",
+    "profile": "Staves",
+    "title": [
+      "Replace a weak mana prefix with spell levels",
+      "以法術等級取代低階魔力前綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-caster/",
+        "label": [
+          "Caster weapon recipes",
+          "施法武器製作攻略"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Staves",
+        "label": [
+          "Staff modifiers",
+          "長杖詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Perfect_Essence_of_Sorcery",
+        "label": [
+          "Perfect Essence of Sorcery",
+          "完美巫術精髓"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Prefix removal with Sinistral Crystallisation",
+          "左旋結晶之兆的前綴移除規則"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Keep cast speed and spell critical chance on a rare staff with no crafted modifier. If low mana is its only prefix, activate an Omen of Sinistral Crystallisation and use a Perfect Essence of Sorcery to replace it with +3 to all spell skills.",
+      "保留稀有長杖上的施法速度與法術暴擊率，先確認沒有工藝詞綴。若唯一的前綴是低階魔力，啟用左旋結晶之兆，再用完美巫術精髓將它換成全部法術技能等級 +3。"
+    ],
+    "scope": [
+      "The guide’s second route ends with a random prefix removal. This case leaves only one removable prefix. With another removable prefix, the omen cannot select mana. A natural +4 spell prefix is outside this test.",
+      "攻略第二條路線的最後一步會隨機移除一條前綴。本例只有一條前綴可移除。若尚有其他可移除的前綴，預兆就無法指定移除魔力。本例不測試自然出現的法術等級 +4。"
+    ],
+    "case": {
+      "base": "Ashen Staff",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "889441015cf631e07ac0",
+        "ab45c5fcf4dc503b34da"
+      ],
+      "mods": [
+        "e9b8ee5a0154b4b4384b"
+      ],
+      "goals": [
+        [
+          "eafa88506947e53cdb05"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Sinistral Crystallisation",
+          "Perfect Essence of Sorcery"
+        ]
+      ],
+      "remove": "e9b8ee5a0154b4b4384b"
+    }
+  },
+  {
+    "id": "sceptre-allies-command",
+    "class": "Sceptres",
+    "profile": "Sceptres",
+    "title": [
+      "Minion levels with an ally damage prefix",
+      "召喚物等級搭配友方傷害前綴"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/Poe2BudgetCraftGuide/comments/1yl6z9p/most_budget_way_to_rattling_sceptres_3_with_at/",
+        "label": [
+          "Player recipe for a Rattling Sceptre",
+          "玩家分享的雜響權杖製作方法"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Sceptres",
+        "label": [
+          "Sceptre modifiers",
+          "權杖詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Greater_Essence_of_Command",
+        "label": [
+          "Greater Essence of Command",
+          "高階命令精髓"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Keep +2 to all minion skills on a magic Rattling Sceptre. Apply a Greater Essence of Command to make it rare and give allies in your presence 75–89% increased damage.",
+      "保留魔法雜響權杖的全部召喚物技能等級 +2。使用高階命令精髓升為稀有，讓存在範圍中的友方增加 75–89% 傷害。"
+    ],
+    "scope": [
+      "The player used an item of level 35 or below. This test uses level 60 to meet the planner’s conservative essence row check. It does not verify the low-level interaction or the later Crimson Copper upgrades.",
+      "原作者使用物品等級 35 以下的基底。本例改為等級 60，以符合規劃器保守採用的精髓詞綴等級限制。低等級基底能否套用，以及後續的腥紅銅錠升級，均未驗證。"
+    ],
+    "case": {
+      "base": "Rattling Sceptre",
+      "level": 60,
+      "rarity": "Magic",
+      "keep": [
+        "55bd791b34e84e67c7fe"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "713beaa12d018acd5609"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Command"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "bow-physical-abrasion",
+    "class": "Bows",
+    "profile": "Bows",
+    "title": [
+      "Stack three physical damage prefixes",
+      "疊加三條物理傷害前綴"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-attack/",
+        "label": [
+          "Attack weapon recipes",
+          "攻擊武器製作攻略"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Bows",
+        "label": [
+          "Bow modifiers",
+          "弓詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Greater_Essence_of_Abrasion",
+        "label": [
+          "Greater Essence of Abrasion",
+          "高階磨礪精髓"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen_of_Sinistral_Exaltation",
+        "label": [
+          "Forced prefix",
+          "指定新增前綴"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Keep 170–179% increased physical damage and 17–19% attack speed on a magic bow. Use a Greater Essence of Abrasion for flat physical damage. Activate an Omen of Sinistral Exaltation and use an Exalted Orb to try for physical damage with accuracy.",
+      "保留魔法弓上的增加 170–179% 物理傷害與增加 17–19% 攻擊速度。用高階磨礪精髓附加物理傷害，接著啟用左旋提升之兆並使用崇高石，嘗試取得同時增加物理傷害與命中值的複合前綴。"
+    ],
+    "scope": [
+      "Applies the physical attack recipe to a Warmonger Bow. Only the two highest hybrid tiers count. The last roll can miss, and an occupied crafted slot rules out the guide’s alternative Perfect Essence finish.",
+      "將物理攻擊武器攻略套用到狂戰者之弓。本例只接受最高兩階的複合前綴。最後一擲可能失敗，且工藝詞綴欄位已占用，無法再採用攻略另一條路線的完美精髓收尾。"
+    ],
+    "case": {
+      "base": "Warmonger Bow",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "79b7712656dd0203df65",
+        "8b4e6df0290946da7b40"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "a49b38610fac36b3283f"
+        ],
+        [
+          "e7aac87da6602756b35e",
+          "4f1c0668829d929ed08f"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Abrasion"
+        ],
+        [
+          "Omen of Sinistral Exaltation",
+          "Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "bow-perfect-augmentation",
+    "class": "Bows",
+    "profile": "Bows",
+    "title": [
+      "Add projectile levels to a physical bow",
+      "物理弓增加投射物技能等級"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-bows/",
+        "label": [
+          "Warmonger Bow recipe",
+          "狂戰者之弓製作攻略"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Bows",
+        "label": [
+          "Bow modifiers",
+          "弓詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Perfect Orb of Augmentation",
+          "完美增幅石"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Keep the high physical damage prefix on a one-mod magic Warmonger Bow. Use a Perfect Orb of Augmentation before making the bow rare. The only available slot is a suffix.",
+      "選用只有一條高階物理傷害前綴的魔法狂戰者之弓。保留此前綴，趁物品仍為魔法稀有度時使用完美增幅石，此時只能新增後綴。"
+    ],
+    "scope": [
+      "Checks the augmentation step of the level 82 physical bow recipe. The test sets a stricter success condition of +4 to all projectile skills. The guide accepts other outcomes.",
+      "驗證物品等級 82 物理弓攻略的增幅步驟。本例採用更嚴格的條件，只有全部投射物技能等級 +4 才算成功。攻略也接受其他結果。"
+    ],
+    "case": {
+      "base": "Warmonger Bow",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "79b7712656dd0203df65"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "8323f3b80a166c7e4924"
+        ]
+      ],
+      "actions": [
+        [
+          "Perfect Orb of Augmentation"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "crossbow-two-suffixes",
+    "class": "Crossbows",
+    "profile": "Crossbows",
+    "title": [
+      "Finish a physical crossbow with two suffixes",
+      "物理十字弓的最後兩條後綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-crossbows/",
+        "label": [
+          "Flexed Crossbow recipe",
+          "屈曲十字弓製作攻略"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Crossbows",
+        "label": [
+          "Crossbow modifiers",
+          "十字弓詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen of Greater Exaltation",
+          "大幅提升之兆"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Perfect Exalted Orb",
+          "完美崇高石"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Keep three physical damage prefixes and attack speed on a rare Flexed Crossbow. With two suffixes open, activate an Omen of Greater Exaltation and use one Perfect Exalted Orb. Both rolls resolve in the same click.",
+      "保留稀有屈曲十字弓的三條物理傷害前綴與攻擊速度後綴。剩下兩個後綴空位時，啟用大幅提升之兆並使用一顆完美崇高石。兩條詞綴會在同一次操作中產生。"
+    ],
+    "scope": [
+      "Checks the final click of the level 82 recipe. The test requires both +5 to all projectile skills and two additional loaded bolts, in either order. The first four modifiers are assumed. The odds model two successive draws.",
+      "驗證物品等級 82 攻略的最後一次操作。測試要求同時取得全部投射物技能等級 +5 與額外裝填兩發弩箭，順序不限。假設已具備前四條詞綴，機率以連續抽取兩次計算。"
+    ],
+    "case": {
+      "base": "Flexed Crossbow",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "689d715087023f0cdfb4",
+        "501765427c63d0fe9694",
+        "51604b91b3542c9f4cba",
+        "2c07566a541fa2187fc2"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "a68a59c933765d5c2032"
+        ],
+        [
+          "31e55af0f38ebaf164e0"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Greater Exaltation",
+          "Perfect Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "trap-physical-augmentation",
+    "class": "Traps",
+    "profile": "Traps",
+    "title": [
+      "Check a trap’s first suffix",
+      "檢查陷阱的第一條後綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-traps/",
+        "label": [
+          "Heavy Trap recipe",
+          "重型陷阱製作攻略"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Traps",
+        "label": [
+          "Trap modifiers",
+          "陷阱詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Perfect Orb of Augmentation",
+          "完美增幅石"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/weightings",
+        "label": [
+          "Community modifier weights",
+          "社群推估的詞綴權重"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Keep the physical damage prefix on a magic Heavy Trap with no suffix. Use a Perfect Orb of Augmentation before deciding whether to spend a Regal Orb.",
+      "保留魔法重型陷阱的物理傷害前綴。確認尚無後綴後，先用完美增幅石，再決定是否值得使用富豪石。"
+    ],
+    "scope": [
+      "Checks the level 82 augmentation stage with +5 to all trap skills as the target. Every ordinary trap row has weight 1 in this snapshot. Eligibility can be checked, but the true relative weights and success rate are unknown.",
+      "驗證物品等級 82 時的增幅步驟，目標為全部陷阱技能寶石的等級 +5。這批資料的所有一般陷阱詞綴權重都標為 1，可檢查能否出現，但無法確認實際相對權重與成功率。"
+    ],
+    "case": {
+      "base": "Heavy Trap",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "99553328918f1fe3c91d"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "deccc407d2da39faded3"
+        ]
+      ],
+      "actions": [
+        [
+          "Perfect Orb of Augmentation"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "trap-physical-abrasion",
+    "class": "Traps",
+    "profile": "Traps",
+    "title": [
+      "Add flat physical damage to a trap",
+      "為陷阱附加物理傷害"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-traps/",
+        "label": [
+          "Heavy Trap recipe",
+          "重型陷阱製作攻略"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-attack/",
+        "label": [
+          "Attack weapon recipes",
+          "攻擊武器製作攻略"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Traps",
+        "label": [
+          "Trap modifiers",
+          "陷阱詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Greater_Essence_of_Abrasion",
+        "label": [
+          "Greater Essence of Abrasion",
+          "高階磨礪精髓"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Protect increased physical damage and attack speed on a magic Heavy Trap. Use a Greater Essence of Abrasion to upgrade it to rare and add a flat physical damage prefix.",
+      "保留魔法重型陷阱的物理傷害百分比與攻擊速度。使用高階磨礪精髓升為稀有，新增附加物理傷害的前綴。"
+    ],
+    "scope": [
+      "This adaptation replaces the trap guide’s Perfect Regal step with the attack guide’s essence upgrade. It tests only the guaranteed damage range. The exact roll, starting item cost and later random additions are outside the test.",
+      "將攻擊武器的精髓路線套用到陷阱，取代陷阱攻略中的完美富豪石步驟。只驗證保證出現的傷害範圍，不估算範圍內的實際數值、取得起始詞綴的成本或後續隨機結果。"
+    ],
+    "case": {
+      "base": "Heavy Trap",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "99553328918f1fe3c91d",
+        "346beecb64d43becd7e7"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "dfcff45f13cbf8b9310c"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Abrasion"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "quiver-critical-augmentation",
+    "class": "Quivers",
+    "profile": "Quivers",
+    "title": [
+      "Add critical chance to a Visceral Quiver",
+      "為內臟箭袋增加暴擊率"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://mobalytics.gg/poe-2/guides/lightning-arrow-crafting",
+        "label": [
+          "Lightning Arrow critical quiver recipe",
+          "閃電箭暴擊箭袋製作攻略"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Quivers",
+        "label": [
+          "Quiver modifiers",
+          "箭袋詞綴"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Perfect Orb of Augmentation",
+          "完美增幅石"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Version_1.0.0",
+        "label": [
+          "Release patch notes",
+          "正式版更新公告"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep the highest flat physical damage to attacks prefix on a magic item level 75 Visceral Quiver. With no suffix yet, use a Perfect Orb of Augmentation for a chance at 35–38% increased critical hit chance for attacks.",
+      "保留物品等級 75 魔法內臟箭袋上最高階的攻擊附加物理傷害前綴。確認尚無後綴，再用完美增幅石嘗試取得增加 35–38% 攻擊暴擊率。"
+    ],
+    "scope": [
+      "Tests the opening augmentation only. The guide also accepts other suffixes, including a +2 level line absent from the current ordinary pool. The later omen combinations and desecration are outside this test.",
+      "只驗證起手的增幅步驟。攻略也接受其他後綴，包括目前一般詞綴池中沒有的技能等級 +2。本例未測試後續的預兆組合與褻瀆。"
+    ],
+    "case": {
+      "base": "Visceral Quiver",
+      "level": 75,
+      "rarity": "Magic",
+      "keep": [
+        "5940e21da3263d6f1fe8"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "978574aed36296a6a886"
+        ]
+      ],
+      "actions": [
+        [
+          "Perfect Orb of Augmentation"
+        ]
+      ]
+    }
+  }
+]

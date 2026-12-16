@@ -46,8 +46,15 @@ class _ChaosSearch(_Search):
 def _swaps(rows, reduced, ordinary, goals, remaining):
     """Admit only a unique legal effect identical to a requested range."""
     variants = defaultdict(dict)
+    # PoE2DB places these corrupted essences in the rare replacement pool.
+    # Crystallisation explicitly accepts them. The name prefix alone misses
+    # the guaranteed 30% movement-speed repair on boots.
+    corrupted = {"Essence of Hysteria", "Essence of Horror",
+                 "Essence of Delirium", "Essence of Insanity"}
     for row in rows:
-        if row["source"] == "perfect_essence" and row["name"].startswith("Perfect Essence of "):
+        if row["source"]=="perfect_essence" and (
+                row["name"].startswith("Perfect Essence of ") or row["name"] in corrupted
+                or row["name"]=="Mystic Alloy"):
             variants[row["name"]][_effect(row)] = row
     for effects in variants.values():
         if len(effects) != 1:

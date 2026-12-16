@@ -1,0 +1,292 @@
+[
+  {
+    "id": "wand-alloy-infusion",
+    "class": "Wands",
+    "profile": "Wands",
+    "title": [
+      "Exchange one suffix for an elemental infusion",
+      "以一條後綴換取元素灌注上限"
+    ],
+    "evidence": "mechanic",
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Mystic_Alloy",
+        "label": [
+          "Mystic Alloy",
+          "秘能合金"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Crystallisation Omens",
+          "結晶之兆"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Crafted_Modifiers",
+        "label": [
+          "Crafted slot restriction",
+          "工藝詞綴限制"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Protect the three prefixes. Confirm Intelligence is the sole removable suffix and the crafted slot is empty. Activate Dextral Crystallisation and use Mystic Alloy to add one maximum elemental infusion.",
+      "保留三條前綴，確認智慧是唯一可移除的後綴，而且尚無工藝詞綴。啟用右旋結晶之兆，再使用秘能合金，使元素灌注數量上限增加一。"
+    ],
+    "scope": [
+      "A mechanics-based repair with an exact ordinary equivalent. The craft cannot grant the higher +2 tier. The benchmark starts with an eligible wand and prices the Alloy separately.",
+      "根據機制設計的修復測試，工藝效果與一般詞綴相同。無法取得更高的加二階級。從符合條件的法杖起算，合金成本另行計入。"
+    ],
+    "case": {
+      "base": "Frigid Wand",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "b8679d29ec41c5fb2468",
+        "6ebaac6798571ac92047",
+        "1ccd43d65e33466caeb5"
+      ],
+      "mods": [
+        "a84da22f8619aaf16350"
+      ],
+      "remove": "a84da22f8619aaf16350",
+      "goals": [
+        [
+          "ef9fe91f2ea03831f9ff"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Dextral Crystallisation",
+          "Mystic Alloy"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "regalia-three-defences",
+    "class": "Body_Armours",
+    "profile": "Body_Armours_str_dex_int",
+    "evidence": "mechanic",
+    "title": [
+      "Three defences on a Grand Regalia",
+      "宏偉華服的三種防禦"
+    ],
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Greater_Essence_of_Enhancement",
+        "label": [
+          "Guaranteed defence prefix",
+          "必定取得的防禦前綴"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Body_Armours_str_dex_int",
+        "label": [
+          "Three-attribute armour modifiers",
+          "三能力胸甲詞綴"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Start with high life and cold resistance. Use Greater Essence of Enhancement to add 68–79% increased Armour, Evasion and Energy Shield. Keep the life prefix.",
+      "從高生命與冰冷抗性起步，使用高階強化精髓取得增加 68–79% 護甲、閃避與能量護盾的詞綴，保留生命前綴。"
+    ],
+    "scope": [
+      "Only the fixed upgrade is evaluated. No probabilities for later random additions are inferred from weights of one.",
+      "只評估指定的精髓升級。原始權重全為一，後續隨機操作不估算機率。"
+    ],
+    "case": {
+      "base": "Grand Regalia",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "45ac7f1cc88aa7c29dad",
+        "c8e3582f0eaf16590023"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "94e63e1b7d1e3a8c286d"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Enhancement"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "targes-fixed-upgrade",
+    "class": "Targes",
+    "profile": "Targes",
+    "evidence": "mechanic",
+    "title": [
+      "Lock cold resistance and add life",
+      "保留冰冷抗性，補上生命"
+    ],
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Greater_Essence_of_the_Body",
+        "label": [
+          "Greater Essence of the Body",
+          "高階肉體精髓"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Targes",
+        "label": [
+          "Shield modifier table",
+          "盾牌詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep the top cold resistance suffix. Start on a magic shield and apply Greater Essence of the Body for a crafted 120–139 life prefix.",
+      "保留最高階的冰冷抗性後綴，在魔法盾牌上使用高階肉體精髓，取得 120–139 生命的工藝前綴。"
+    ],
+    "scope": [
+      "This checks the guaranteed effect only. Later random additions remain unpriced by probability because every ordinary weight is one.",
+      "只測試必定取得的效果。所有一般詞綴權重皆為一，無法可靠估算後續隨機操作的機率。"
+    ],
+    "case": {
+      "base": "Golden Targe",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "2dffd48c92b1e658391f"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "3fadf79de9980681880f"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of the Body"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tower-shields-fixed-upgrade",
+    "class": "Tower_Shields",
+    "profile": "Tower_Shields",
+    "evidence": "mechanic",
+    "title": [
+      "Preserve life and add fire resistance",
+      "保留生命並補上火焰抗性"
+    ],
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Greater_Essence_of_Insulation",
+        "label": [
+          "Greater Essence of Insulation",
+          "高階隔絕精髓"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Tower_Shields",
+        "label": [
+          "Shield modifier table",
+          "盾牌詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Start with life on a magic tower shield. Greater Essence of Insulation upgrades the shield and adds a 31–35% fire resistance suffix.",
+      "使用已有生命的魔法塔盾，以高階隔絕精髓升級，取得 31–35% 火焰抗性後綴。"
+    ],
+    "scope": [
+      "This checks the guaranteed effect only. Later random additions remain unpriced by probability because every ordinary weight is one.",
+      "只測試必定取得的效果。所有一般詞綴權重皆為一，無法可靠估算後續隨機操作的機率。"
+    ],
+    "case": {
+      "base": "Tawhoan Tower Shield",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "d732147e79e73b3bc7c3"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "ebedf8160c7971e779d3"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Insulation"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "crest-shields-fixed-upgrade",
+    "class": "Crest_Shields",
+    "profile": "Crest_Shields",
+    "evidence": "mechanic",
+    "title": [
+      "Lock cold resistance and add life",
+      "保留冰冷抗性，補上生命"
+    ],
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Greater_Essence_of_the_Body",
+        "label": [
+          "Greater Essence of the Body",
+          "高階肉體精髓"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Crest_Shields",
+        "label": [
+          "Shield modifier table",
+          "盾牌詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep the top cold resistance suffix. Start on a magic shield and apply Greater Essence of the Body for a crafted 120–139 life prefix.",
+      "保留最高階的冰冷抗性後綴，在魔法盾牌上使用高階肉體精髓，取得 120–139 生命的工藝前綴。"
+    ],
+    "scope": [
+      "This checks the guaranteed effect only. Later random additions remain unpriced by probability because every ordinary weight is one.",
+      "只測試必定取得的效果。所有一般詞綴權重皆為一，無法可靠估算後續隨機操作的機率。"
+    ],
+    "case": {
+      "base": "Blacksteel Crest Shield",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "a18172c45b7b30f737e4"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "63c4bb69702c5d9dd66b"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of the Body"
+        ]
+      ]
+    }
+  }
+]

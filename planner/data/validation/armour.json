@@ -1,0 +1,820 @@
+[
+  {
+    "id": "boots-speed-body-life",
+    "class": "Boots",
+    "profile": "Boots_int",
+    "title": [
+      "Keep 35% movement speed and add life",
+      "保留 35% 移動速度並新增生命"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/boots/",
+        "label": [
+          "Movement speed boots, steps 1–3",
+          "移動速度鞋子製作指南，步驟一至三"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects by equipment class",
+          "各類裝備的精髓效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Boots_int#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Start with magic boots carrying 35% increased movement speed and fire resistance. Protect both. Use Greater Essence of the Body to upgrade to rare and add 100–119 maximum life. Recheck the remaining slots before rolling for another resistance.",
+      "選用帶有 35% 移動速度與火焰抗性的魔法鞋子，兩條詞綴都要保留。使用高階肉體精髓升級為稀有物品，新增 100 至 119 最大生命。再確認剩餘欄位，決定是否繼續追求另一條抗性。"
+    ],
+    "scope": [
+      "Checks the magic upgrade only. Item level 82 admits the speed and fire resistance tiers. The life range is fixed by the essence, but the exact value, later resistances and resale price are unverified.",
+      "只驗證魔法物品的升級步驟。物品等級 82 可出現所選的移動速度與火焰抗性階級。精髓限定生命範圍，實際數值、後續抗性與轉售價格仍未確定。"
+    ],
+    "case": {
+      "base": "Sekhema Sandals",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "978f4590fe6655ae842e",
+        "e4e8cfa5bbc2f46260ec"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "c854ff89e5a507f8c445"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of the Body"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "gloves-speed-resistance",
+    "class": "Gloves",
+    "profile": "Gloves_int",
+    "title": [
+      "Keep attack speed and add fire resistance",
+      "保留攻擊速度並補火焰抗性"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://mobalytics.gg/poe-2/profile/paintmaster/guides/recoup-chronomancer-gear-crafting-guide",
+        "label": [
+          "Paintmaster’s low-budget equipment guide",
+          "低預算裝備製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects by equipment class",
+          "各類裝備的精髓效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Gloves_int#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Start with magic gloves carrying flat energy shield and 14–16% attack speed. Protect both. Use Greater Essence of Insulation for a fire resistance suffix. Check the remaining suffix before spending on desecration.",
+      "選用帶有固定能量護盾與 14 至 16% 攻擊速度的魔法手套，保留兩條詞綴。使用高階隔絕精髓新增火焰抗性後綴。褻瀆前先確認還有一個後綴空位。"
+    ],
+    "scope": [
+      "Tests the fire option of the published resistance essence step. The guaranteed 31–35% is below the 41–45% ordinary ceiling. A later Well offer and the two-prefix finish are outside this case.",
+      "驗證指南中使用抗性精髓的火焰抗性選項。保證的 31 至 35% 低於一般詞綴最高階的 41 至 45%。後續靈魂之井的選項與一次新增兩條前綴的結果不在此案例範圍內。"
+    ],
+    "case": {
+      "base": "Sirenscale Gloves",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "5b8bc666786415de91bd",
+        "8e4d96383d5555a48c9b"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "3f9ffacc999f97a620dc"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Insulation"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "helmets-armour-life",
+    "class": "Helmets",
+    "profile": "Helmets_str",
+    "title": [
+      "Keep flat armour and add life",
+      "保留固定護甲並新增生命"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/armour/",
+        "label": [
+          "Resistance-capping armour, budget route",
+          "防具補足抗性的平價製作流程"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects by equipment class",
+          "各類裝備的精髓效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Helmets_str#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "On a magic greathelm, protect the 191–221 armour prefix and 41–45% lightning resistance suffix. Use Greater Essence of the Body to upgrade to rare. Check whether the resulting life range is sufficient before filling more suffixes.",
+      "在魔法頭盔上保留 191 至 221 點護甲前綴與 41 至 45% 閃電抗性後綴。使用高階肉體精髓升級為稀有物品。確認生命數值足夠後，再考慮補其他後綴。"
+    ],
+    "scope": [
+      "Tests the 120–139 life upgrade. Its family blocks another pure life prefix. The ordinary 160–179 life tier requires a different route.",
+      "驗證新增 120 至 139 點生命的升級步驟。這條詞綴會排除同群組的純生命前綴。若要一般詞綴最高階的 160 至 179 點生命，須改用其他流程。"
+    ],
+    "case": {
+      "base": "Imperial Greathelm",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "7ce484b68f18d1a96955",
+        "3d3c7347a43a5177b395"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "47da09104340e75074cc"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of the Body"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "body-armours-es-suffix-pair",
+    "class": "Body_Armours",
+    "profile": "Body_Armours_int",
+    "title": [
+      "Finish an energy shield chest with two suffixes",
+      "能量護盾胸甲一次補兩條後綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://mobalytics.gg/poe-2/profile/paintmaster/guides/recoup-chronomancer-gear-crafting-guide",
+        "label": [
+          "Paintmaster’s low-budget equipment guide",
+          "低預算裝備製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen direction and trigger conditions",
+          "預兆的指定範圍與觸發條件"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency effects and minimum levels",
+          "通貨效果與最低等級"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Body_Armours_int#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Start at the final step with three distinct energy shield prefixes and fire resistance already present. Keep all four. Activate Omen of Greater Exaltation and use one Greater Exalted Orb. The two free slots are suffixes. Look for cold and lightning resistance.",
+      "從收尾步驟開始。保留三條不同群組的能量護盾前綴與火焰抗性。啟用大幅提升之兆後使用一顆高階崇高石。剩餘兩格都是後綴，目標是冰冷與閃電抗性。"
+    ],
+    "scope": [
+      "Tests the published double addition with a natural three-prefix starting state. Both resistance targets require 41–45%. There is no chance to stop between additions. The earlier essence and Well steps are excluded.",
+      "以三條天然前綴為起點，驗證指南中一次新增兩條詞綴的操作。兩條抗性都以 41 至 45% 為目標，中途無法停止。不驗證先前的精髓與靈魂之井步驟。"
+    ],
+    "case": {
+      "base": "Vile Robe",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "e5a18539dcf6c877c0b9",
+        "2a2eb79ba3c444d9fd26",
+        "1ba64796499cb9c3d6f5",
+        "8b580915690964092aac"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "2da051e755179fcb0da1"
+        ],
+        [
+          "698ae83cb48e9d9cbd15"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Greater Exaltation",
+          "Greater Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "foci-spells-cast-speed",
+    "class": "Foci",
+    "profile": "Foci",
+    "title": [
+      "Preserve the spell level and test cast speed",
+      "保留法術等級並測試施放速度"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://mobalytics.gg/poe-2/profile/paintmaster/guides/recoup-chronomancer-gear-crafting-guide",
+        "label": [
+          "Paintmaster’s low-budget equipment guide",
+          "低預算裝備製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Version_1.0.0",
+        "label": [
+          "Release changes to item classes and modifiers",
+          "正式版物品類別及詞綴變更"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency effects and minimum levels",
+          "通貨效果與最低等級"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Foci#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Use a level 63 rare focus with +1 to all spell skills, two energy shield prefixes and no cast speed or fractured modifiers. Protect these prefixes. A standard Exalted Orb must add a suffix. Stop and inspect if cast speed appears.",
+      "選用物品等級 63 的稀有法器，已有全部法術技能等級 +1 與兩條能量護盾前綴，且沒有施放速度或破裂詞綴。保留三條前綴。使用普通崇高石只能新增後綴，若出現施放速度就先停下來檢查。"
+    ],
+    "scope": [
+      "Checks one addition in the low-level focus recipe. At this level the ordinary cast speed ceiling is 22–24%. Version 1.0 moved the spell level to a prefix. The guide’s later alloy replacement and mark attempts are excluded.",
+      "只驗證低等級法器流程中的一次新增詞綴。此物品等級的一般施放速度最高可達 22 至 24%。正式版將法術等級改為前綴。後續的合金替換與熔爐標記操作不在驗證範圍內。"
+    ],
+    "case": {
+      "base": "Hallowed Focus",
+      "level": 63,
+      "rarity": "Rare",
+      "keep": [
+        "51fed9149a480b618f9e",
+        "36d0222080c7930e5442",
+        "ddc274063a414fa30eb5"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "b5057c0a6468e06af851"
+        ]
+      ],
+      "actions": [
+        [
+          "Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "bucklers-last-suffix",
+    "class": "Bucklers",
+    "profile": "Bucklers",
+    "title": [
+      "Use the last suffix on a life buckler",
+      "生命輕盾的最後一條後綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/loot/sell-flip-salvage/",
+        "label": [
+          "Shield and buckler finishing guide",
+          "各類盾牌與輕盾的收尾建議"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Version_1.0.0",
+        "label": [
+          "Release changes to item classes and modifiers",
+          "正式版物品類別及詞綴變更"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency effects and minimum levels",
+          "通貨效果與最低等級"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Bucklers#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep life, evasion, block chance and the two existing elemental resistances. All prefixes are full. Use one Exalted Orb for the last suffix, aiming for +2% to all maximum elemental resistances. Stop on a miss.",
+      "保留生命、閃避、格擋率與現有的兩條元素抗性。前綴已滿，使用一顆崇高石補上最後一條後綴，目標是全部元素抗性上限 +2%。未命中就停止。"
+    ],
+    "scope": [
+      "Tests the published open-slot finish. Existing fire and cold resistance exclude their own families. They leave the level 81 maximum-resistance family available. The outcome is random.",
+      "驗證指南提出的空欄位收尾方式。現有的火焰與冰冷抗性分別排除同群組詞綴，仍可出現等級 81 的元素抗性上限詞綴。結果隨機。"
+    ],
+    "case": {
+      "base": "Desert Buckler",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "beecb05fddcbc68e651f",
+        "f1c141b2a7f046f6c822",
+        "343b711cde5b4d2cd2d4",
+        "56f41f55b464a860ac11",
+        "d4289f151be10b1450da"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "3a095e313c89d6a4a094"
+        ]
+      ],
+      "actions": [
+        [
+          "Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "targes-parry-block",
+    "class": "Targes",
+    "profile": "Targes",
+    "title": [
+      "Finish a parry shield without risking block",
+      "保留格擋率並完成招架圓盾"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/loot/sell-flip-salvage/",
+        "label": [
+          "Shield and buckler finishing guide",
+          "各類盾牌與輕盾的收尾建議"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Version_1.0.0",
+        "label": [
+          "Release changes to item classes and modifiers",
+          "正式版物品類別及詞綴變更"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency effects and minimum levels",
+          "通貨效果與最低等級"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Targes#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep life, armour and evasion, block chance, cold resistance and lightning resistance on a rare targe. Use one Exalted Orb in the only open suffix. Look for +2% to all maximum elemental resistances.",
+      "保留稀有圓盾的生命、護甲與閃避複合詞綴、格擋率、冰冷抗性與閃電抗性。唯一空位是後綴，使用一顆崇高石，目標是全部元素抗性上限 +2%。"
+    ],
+    "scope": [
+      "Tests the shield finishing step on a targe that grants Parry in version 1.0. The target is eligible. All ordinary weights equal one, so its true probability remains unknown.",
+      "以正式版賦予招架的圓盾驗證盾牌收尾步驟。目標符合條件，但所有一般詞綴權重都為 1，無法據此判定實際機率。"
+    ],
+    "case": {
+      "base": "Golden Targe",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "c7de95e86a27ec5204d6",
+        "30cd575540b116431a9f",
+        "02812c87c2131dabe228",
+        "2dffd48c92b1e658391f",
+        "b2c5f99d3977e1a6c663"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "c273725b9ebb2fc50aab"
+        ]
+      ],
+      "actions": [
+        [
+          "Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "crest-shields-resistance-cap",
+    "class": "Crest_Shields",
+    "profile": "Crest_Shields",
+    "title": [
+      "Pair all elemental resistances with a higher cap",
+      "紋章盾兼顧全部元素抗性與抗性上限"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/loot/sell-flip-salvage/",
+        "label": [
+          "Shield and buckler finishing guide",
+          "各類盾牌與輕盾的收尾建議"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Version_1.0.0",
+        "label": [
+          "Release changes to item classes and modifiers",
+          "正式版物品類別及詞綴變更"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency effects and minimum levels",
+          "通貨效果與最低等級"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Crest_Shields#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep life, the armour and energy shield hybrid, block chance and 17–18% to all elemental resistances. The prefixes are full. Use a standard Exalted Orb and check the suffix before proceeding. Aim for +2% to all maximum elemental resistances.",
+      "保留生命、護甲與能量護盾複合詞綴、格擋率及 17 至 18% 全部元素抗性。前綴已滿，使用一顆普通崇高石後先檢查新增的後綴。目標是全部元素抗性上限 +2%。"
+    ],
+    "scope": [
+      "Checks a single addition and distinguishes resistance from its maximum. These are separate families. The source gives unit weights throughout this profile, so candidate counts cannot establish the odds.",
+      "驗證一次新增詞綴，並區分元素抗性與元素抗性上限，兩者屬於不同群組。此詞綴表的權重全為 1，無法用候選數量推算機率。"
+    ],
+    "case": {
+      "base": "Blacksteel Crest Shield",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "02b7c43401089a5a3675",
+        "62e7de9eb84c6b5faa9d",
+        "bc8858632e0525c136fc",
+        "293a2e2b5ff4cc1cb46e"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "70b85bb69cb8c12ff243"
+        ]
+      ],
+      "actions": [
+        [
+          "Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tower-shields-max-lightning",
+    "class": "Tower_Shields",
+    "profile": "Tower_Shields",
+    "title": [
+      "Raise the lightning resistance cap on a tower shield",
+      "提高塔盾的閃電抗性上限"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/loot/sell-flip-salvage/",
+        "label": [
+          "Shield and buckler finishing guide",
+          "各類盾牌與輕盾的收尾建議"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Version_1.0.0",
+        "label": [
+          "Release changes to item classes and modifiers",
+          "正式版物品類別及詞綴變更"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency effects and minimum levels",
+          "通貨效果與最低等級"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Tower_Shields#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep life, increased armour, block chance, fire resistance and lightning resistance. Use an Exalted Orb for the final suffix. The goal is +3% to maximum lightning resistance. Stop when the shield is full.",
+      "保留生命、增加護甲、格擋率、火焰抗性與閃電抗性。使用一顆崇高石補上最後一條後綴，目標是閃電抗性上限 +3%。詞綴已滿就停止。"
+    ],
+    "scope": [
+      "Checks that ordinary lightning resistance permits a distinct maximum lightning resistance suffix at item level 81 or higher. All source weights are one. The case tests eligibility without assigning a success rate.",
+      "驗證已有閃電抗性時，物品等級達 81 仍可出現不同群組的閃電抗性上限後綴。來源權重全為 1，本案例只驗證資格，無法判定成功率。"
+    ],
+    "case": {
+      "base": "Tawhoan Tower Shield",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "cb2fabaee470f7c55071",
+        "774de345d02a50adc6e7",
+        "93712af33ee0d5092717",
+        "4876d3f430fe968c73ea",
+        "b27b45e153233d3bdd1e"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "718484d0f4b114003251"
+        ]
+      ],
+      "actions": [
+        [
+          "Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "boots-speed-life-two-suffixes",
+    "class": "Boots",
+    "profile": "Boots_str",
+    "title": [
+      "Add life and roll two suffixes on fast boots",
+      "保留跑速，補生命並一次新增兩條後綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/boots/",
+        "label": [
+          "Movement speed boots, steps 1–3",
+          "移動速度鞋子製作指南，步驟一至三"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects by equipment class",
+          "各類裝備的精髓效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen direction and trigger conditions",
+          "預兆的指定範圍與觸發條件"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency effects and minimum levels",
+          "通貨效果與最低等級"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Boots_str#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep 35% movement speed and lightning resistance on magic boots. Upgrade with Greater Essence of the Body. With two suffixes open, activate both Omen of Dextral Exaltation and Omen of Greater Exaltation, then use one Greater Exalted Orb. Stop and inspect the pair.",
+      "保留魔法鞋子上的 35% 移動速度與閃電抗性。使用高階肉體精髓升級。確認有兩個後綴空位後，啟用右旋提升之兆及大幅提升之兆，再使用一顆高階崇高石。一次新增兩條後綴後先停手檢查。"
+    ],
+    "scope": [
+      "Tests the two-click upgrade and double addition. Success here requires both fire and cold resistance at 41–45%, stricter than the guide’s fallback. The two additions cannot be interrupted. Final prefix selection and quality are excluded.",
+      "驗證精髓升級與一次新增兩條後綴的兩次操作。此處要求火焰與冰冷抗性都達到 41 至 45%，比指南的備選條件嚴格。兩條後綴之間無法停手。最後一條前綴與品質處理不在驗證範圍內。"
+    ],
+    "case": {
+      "base": "Tasalian Greaves",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "5758f04f465df6d3a1fd",
+        "1cad6207aa8d8364ac78"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "b1bf51a1f4cf67084bab"
+        ],
+        [
+          "4b0a8b77aeefa9686bcd"
+        ],
+        [
+          "9ec9bd865a0f5f3d7bf9"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of the Body"
+        ],
+        [
+          "Omen of Dextral Exaltation",
+          "Omen of Greater Exaltation",
+          "Greater Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "boots-hysteria-speed-repair",
+    "class": "Boots",
+    "profile": "Boots_dex",
+    "title": [
+      "Replace the sole mana prefix with 30% movement speed",
+      "用 30% 移動速度替換唯一的魔力前綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/boots/",
+        "label": [
+          "Boots rescue for missing movement speed",
+          "缺少移動速度的鞋子補救流程"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects by equipment class",
+          "各類裝備的精髓效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence_of_Hysteria",
+        "label": [
+          "Hysteria’s corrupted essence classification",
+          "浮誇精髓的汙染精髓分類"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen direction and trigger conditions",
+          "預兆的指定範圍與觸發條件"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Boots_dex#ModifiersCalc",
+        "label": [
+          "Base-specific modifier table",
+          "對應基底的詞綴表"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Use rare boots with three protected elemental resistances, no crafted modifier and no movement speed. Confirm the only prefix is expendable mana. Activate Omen of Sinistral Crystallisation, then use Essence of Hysteria. Stop if another removable prefix is present.",
+      "選用具有三條指定保留的元素抗性、沒有工藝詞綴與移動速度的稀有鞋子。確認唯一前綴是可以放棄的魔力。先啟用左旋結晶之兆，再使用浮誇精髓。若還有其他可移除的前綴就停止。"
+    ],
+    "scope": [
+      "Tests the guide’s rescue in the single-candidate case. Hysteria is a corrupted essence. The Omen restricts removal to prefixes, leaving mana as the sole loss. The crafted 30% effect matches an ordinary tier. This cannot produce 35% speed.",
+      "驗證指南中只有一條可移除前綴的補救情境。浮誇精髓屬於汙染精髓，左旋結晶之兆將移除範圍限制為前綴，因此只會失去魔力。工藝詞綴的 30% 效果與一般詞綴的一個階級相同，無法取得 35% 移動速度。"
+    ],
+    "case": {
+      "base": "Drakeskin Boots",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "c0326dccec646dbb468e",
+        "b2b2eef5359a2b8ade25",
+        "1bb523afd54dca5fe31e"
+      ],
+      "mods": [
+        "df202431f9b709b2384d"
+      ],
+      "goals": [
+        [
+          "9d488ff16248db6a6d64"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Sinistral Crystallisation",
+          "Essence of Hysteria"
+        ]
+      ],
+      "remove": "df202431f9b709b2384d"
+    }
+  }
+]

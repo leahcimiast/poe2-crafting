@@ -27,6 +27,13 @@ const routes=(()=>{
    goals=[target(['Dexterity']),target(['FireResistance','ColdResistance','LightningResistance'])].filter(g=>g.length);
   }
  }
+ function preset(entry){
+  goals=structuredClone(entry.case.goals);sample=true;
+  settings.essences=entry.case.rarity==='Magic';
+  settings.steps=String(entry.steps||entry.case.actions.length);
+  if(entry.cap){settings.unit='ex';settings.budget=String(entry.cap)}
+  // Risk consent and historical rates are never imported from a benchmark.
+ }
  function invalidate(){
   result=null;message='';calculating=false;generation++;
  }
@@ -194,7 +201,7 @@ const routes=(()=>{
     </div>
     ${field('minimum',t('Minimum success chance (%)','最低成功機率 (%)'),'100')}
     ${state.rarity==='Magic'&&rows.some(r=>r.source==='essence')?checkbox('essences',t('Allow Essence upgrades and equivalent crafted tiers','允許精髓升級與相同範圍的工藝詞綴'),settings.essences)+`<small>${t('Consumes the crafted slot. A guaranteed line can also block its family.','佔用工藝詞綴空位。必出詞綴也會封鎖該詞綴族。')}</small>`:''}
-    ${deals.hasPermission()&&state.rarity==='Rare'&&rows.some(r=>r.source==='perfect_essence')?checkbox('essences',t('Compare targeted Perfect Essence swaps','比較指定移除的完美精髓替換'),settings.essences):''}
+    ${deals.hasPermission()&&state.rarity==='Rare'&&rows.some(r=>r.source==='perfect_essence')?checkbox('essences',t('Compare targeted Essences and Mystic Alloy','比較指定移除的精髓與秘能合金'),settings.essences):''}
     ${state.rarity==='Magic'&&settings.essences||state.rarity==='Rare'&&(report.open.P>1||report.open.S>1)?checkbox('pair',t('Compare a double Exalt with Greater Exaltation','比較使用大幅提升之兆一次新增兩條詞綴'),settings.double):''}
     ${checkbox('unforced',t('Model unforced rolls as 50/50 prefix or suffix','假設未指定時前後綴各 50%'),settings.sides)}
     <small>${t('Optional assumption when both sides are open. Actual side odds are unknown.','兩側都有空位時的選用假設。實際機率未知。')}</small>
@@ -373,5 +380,5 @@ const routes=(()=>{
   }
   invalidate();render();
  }
- return {loadItem,invalidate,render,compare:(key,param)=>deals.handle(key,param,goals,mode,league),click:handle,addTarget,actionQuote,materialQuote};
+ return {loadItem,preset,invalidate,render,compare:(key,param)=>deals.handle(key,param,goals,mode,league),click:handle,addTarget,actionQuote,materialQuote};
 })();

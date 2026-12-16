@@ -212,7 +212,7 @@ class Planner:
             profiles.append(dict(id=key,ordinary=len(weights),special=len(rows)-len(weights),status=status))
         demo = next((i["id"] for i in self.items.values() if i["name"]=="Lunar Amulet"
                      and i["category"]=="Amulets" and i.get("rarity")!="Unique"),None)
-        return dict(apiVersion=3,categories=[dict(c,count=counts[c["id"]]) for c in self.categories.values()],
+        return dict(apiVersion=4,categories=[dict(c,count=counts[c["id"]]) for c in self.categories.values()],
                     itemCount=len(self.items), profiles=profiles, demo=demo,
                     iconCount=sum(bool(i.get("icon")) for i in self.items.values()),
                     patch=self.data["meta"]["patch"],date=self.data["meta"]["date"],

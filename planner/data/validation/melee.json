@@ -1,0 +1,1060 @@
+[
+  {
+    "id": "inactive-claws",
+    "class": "Claws",
+    "profile": "Claws",
+    "title": [
+      "Claws excluded from crafting",
+      "爪暫不納入製作"
+    ],
+    "evidence": "unavailable",
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Claws",
+        "label": [
+          "Claws catalogue",
+          "爪資料表"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://pathofexile2guide.com/weapons/",
+        "label": [
+          "Weapon availability in 1.0",
+          "1.0 版可用武器類別"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "The database lists Crude Claw and other bases. The planner disables this class. Do not buy a base or spend currency based on an internal modifier list.",
+      "資料庫列出「簡陋爪」等基底，但規劃器已停用此類別。請勿只依內部詞綴表購買基底或投入通貨。"
+    ],
+    "scope": [
+      "No playable 1.0 craft was verified for this class. There is no executable case or cost estimate. Recheck availability and weights if the class is enabled.",
+      "尚未查證此類別在 1.0 版有可實作的製作流程，因此不執行測試或估算成本。開放後須重新確認基底取得方式與權重。"
+    ]
+  },
+  {
+    "id": "dagger-campaign-abrasion",
+    "class": "Daggers",
+    "profile": "Daggers",
+    "title": [
+      "A level 46 dagger upgrade",
+      "物品等級 46 的匕首升級"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://poexile.com/news/2026-12-10-guythatdies-assassin-dagger/",
+        "label": [
+          "Assassin campaign dagger walkthrough",
+          "刺客拓荒匕首製作流程"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Daggers#ModifiersCalc",
+        "label": [
+          "Dagger modifier pool",
+          "匕首詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects",
+          "精髓效果"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Select a magic dagger with increased physical damage and no flat physical prefix. At item level 46, use Essence of Abrasion to keep the existing prefix and add flat physical damage.",
+      "選擇已有物理傷害百分比且沒有物理點傷的魔法匕首。物品等級達 46 時，用磨礪精髓保留原前綴並附加物理點傷。"
+    ],
+    "scope": [
+      "This uses the guide’s level 46 upgrade with a sample Obsidian Dagger. The guaranteed range matches an ordinary tier. The following random Exalts have unverified weights and the rune is outside the test.",
+      "依指南的等級 46 升級步驟，以黑曜石匕首為例。必定附加的點傷範圍與一般詞綴的某個階級相同。後續崇高石的隨機權重未確認，符文也未納入測試。"
+    ],
+    "case": {
+      "base": "Obsidian Dagger",
+      "level": 46,
+      "rarity": "Magic",
+      "keep": [
+        "d3cbfeeebb695a7884e1"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "db6e5f9b81a743d7b18e"
+        ]
+      ],
+      "actions": [
+        [
+          "Essence of Abrasion"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "dagger-last-prefix",
+    "class": "Daggers",
+    "profile": "Daggers",
+    "title": [
+      "Try for a hybrid dagger prefix",
+      "匕首追求物理與命中值複合前綴"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-attack/",
+        "label": [
+          "Physical attack weapon recipe",
+          "物理攻擊武器製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Daggers#ModifiersCalc",
+        "label": [
+          "Dagger modifier pool",
+          "匕首詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen effects",
+          "預兆效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency grade rules",
+          "通貨階級說明"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep increased and flat physical damage. Activate Sinistral Exaltation before a Greater Exalted Orb. Inspect the last prefix for the highest physical damage and accuracy hybrid.",
+      "保留物理傷害百分比與物理點傷。啟用左旋提升之兆再使用高階崇高石，檢查最後一個前綴是否為最高階物理傷害與命中值複合詞綴。"
+    ],
+    "scope": [
+      "The 1.0 attack weapon recipe names daggers. This example narrows its acceptable damage prefixes to one tier. All ordinary weights are 1 in the snapshot, so the chance must remain unknown.",
+      "1.0 版攻擊武器指南明列匕首。範例將可接受的傷害前綴限縮為一個階級。資料快照中所有一般詞綴權重均為 1，無法判定實際機率。"
+    ],
+    "case": {
+      "base": "Ritual Dagger",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "fdcd6b99581aaddf3c11",
+        "d1e987baf94139a81d74"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "e434da94839c3d89bcf1"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Sinistral Exaltation",
+          "Greater Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "inactive-flails",
+    "class": "Flails",
+    "profile": "Flails",
+    "title": [
+      "Flails excluded from crafting",
+      "鏈錘暫不納入製作"
+    ],
+    "evidence": "unavailable",
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Flails",
+        "label": [
+          "Flails catalogue",
+          "鏈錘資料表"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://pathofexile2guide.com/weapons/",
+        "label": [
+          "Weapon availability in 1.0",
+          "1.0 版可用武器類別"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "The database lists Splintered Flail and other bases. The planner disables this class. Do not buy a base or spend currency based on an internal modifier list.",
+      "資料庫列出「分裂鏈錘」等基底，但規劃器已停用此類別。請勿只依內部詞綴表購買基底或投入通貨。"
+    ],
+    "scope": [
+      "No playable 1.0 craft was verified for this class. There is no executable case or cost estimate. Recheck availability and weights if the class is enabled.",
+      "尚未查證此類別在 1.0 版有可實作的製作流程，因此不執行測試或估算成本。開放後須重新確認基底取得方式與權重。"
+    ]
+  },
+  {
+    "id": "inactive-one-hand-axes",
+    "class": "One_Hand_Axes",
+    "profile": "One_Hand_Axes",
+    "title": [
+      "One-hand axes excluded from crafting",
+      "單手斧暫不納入製作"
+    ],
+    "evidence": "unavailable",
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/One_Hand_Axes",
+        "label": [
+          "One-hand axes catalogue",
+          "單手斧資料表"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://pathofexile2guide.com/weapons/",
+        "label": [
+          "Weapon availability in 1.0",
+          "1.0 版可用武器類別"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "The database lists Dull Hatchet and other bases. The planner disables this class. Do not buy a base or spend currency based on an internal modifier list.",
+      "資料庫列出「鈍斧」等基底，但規劃器已停用此類別。請勿只依內部詞綴表購買基底或投入通貨。"
+    ],
+    "scope": [
+      "No playable 1.0 craft was verified for this class. There is no executable case or cost estimate. Recheck availability and weights if the class is enabled.",
+      "尚未查證此類別在 1.0 版有可實作的製作流程，因此不執行測試或估算成本。開放後須重新確認基底取得方式與權重。"
+    ]
+  },
+  {
+    "id": "mace-double-suffix",
+    "class": "One_Hand_Maces",
+    "profile": "One_Hand_Maces",
+    "title": [
+      "Two suffix rolls for +4 melee skills",
+      "單手錘一次附加兩條後綴，追求近戰技能等級 +4"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/PathOfExile2/comments/1vcr8ty/hammer_of_the_gods_1540_pdps_one_hand_mace/",
+        "label": [
+          "Flanged Mace player report, step 5",
+          "玩家分享輪緣之錘的製作過程，第五步"
+        ],
+        "version": "0.5"
+      },
+      {
+        "url": "https://poe2db.tw/us/One_Hand_Maces#ModifiersCalc",
+        "label": [
+          "One-hand mace modifier pool",
+          "單手錘詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen effects",
+          "預兆效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency grade rules",
+          "通貨階級說明"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep flat physical damage, increased physical damage and the hybrid physical damage and accuracy prefix. With all three prefixes occupied and two suffix slots free, activate Greater Exaltation and use a Perfect Exalted Orb. Check both results before proceeding.",
+      "保留物理點傷、物理傷害百分比，以及物理傷害與命中值的複合前綴。三個前綴已滿且至少有兩個後綴空位時，啟用大幅提升之兆並使用完美崇高石。確認兩個結果後再決定下一步。"
+    ],
+    "scope": [
+      "The player reports rolling for +4 melee skills after completing the physical prefixes. The test represents the fracture with a protected line and models both suffix rolls together. It excludes repeated annulments, older quality tricks and the final desecration.",
+      "玩家分享在物理前綴完成後追求近戰技能等級 +4 的過程。測試以鎖定詞綴代表破裂詞綴，一併計算兩次後綴擲骰。未涵蓋反覆移除詞綴、舊版品質技巧及最後的褻瀆。"
+    ],
+    "case": {
+      "base": "Flanged Mace",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "ad3ce298634c043628cc",
+        "952e4eb434e00ef30a4b",
+        "ac1a3c765e9591f1e6bf"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "06487c77e482d403b2bc"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Greater Exaltation",
+          "Perfect Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "sword-physical-augmentation",
+    "class": "One_Hand_Swords",
+    "profile": "One_Hand_Swords",
+    "title": [
+      "Force the prefix on a fast one-handed sword",
+      "單手劍保留攻速並限定附加前綴"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://rankedboost.com/path-of-exile-2/crafting/how-to-craft-one-handed-swords/",
+        "label": [
+          "Endgame physical sword sequence",
+          "終局物理單手劍製作順序"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-attack/",
+        "label": [
+          "Physical attack weapon recipe",
+          "物理攻擊武器製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/One_Hand_Swords#ModifiersCalc",
+        "label": [
+          "One-hand sword modifier pool",
+          "單手劍詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency grade rules",
+          "通貨階級說明"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep a top attack speed suffix on a magic sword. Use a Perfect Orb of Augmentation for the vacant prefix. Retain top-tier increased physical damage and inspect a miss before upgrading.",
+      "保留魔法單手劍的最高階攻速後綴。使用完美增幅石填入唯一的前綴空位。命中最高階物理傷害百分比就保留，未命中則先檢查結果再決定是否升級。"
+    ],
+    "scope": [
+      "The guide lists the Perfect Augmentation step. The chosen starting suffix and exact target are test conditions. Unit weights prevent a probability estimate or a claim about the full upgrade cost.",
+      "指南列出完美增幅石步驟，起始後綴與指定目標由測試設定。詞綴權重皆為 1，無法可靠估算機率或完整升級成本。"
+    ],
+    "case": {
+      "base": "Imperial Sword",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "d6bc12a43e454f24cf0f"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "61b6c29ad601c952067d"
+        ]
+      ],
+      "actions": [
+        [
+          "Perfect Orb of Augmentation"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "sword-physical-abrasion",
+    "class": "One_Hand_Swords",
+    "profile": "One_Hand_Swords",
+    "title": [
+      "Give a physical sword flat damage",
+      "單手劍保留物理傷害百分比並補物理點傷"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-attack/",
+        "label": [
+          "Physical attack weapon recipe",
+          "物理攻擊武器製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/One_Hand_Swords#ModifiersCalc",
+        "label": [
+          "One-hand sword modifier pool",
+          "單手劍詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects",
+          "精髓效果"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep the highest increased physical damage prefix and attack speed on a magic Imperial Sword. Use Greater Essence of Abrasion to add flat physical damage on upgrade.",
+      "保留魔法帝國之劍上的最高階物理傷害百分比前綴與攻速後綴。使用高階磨礪精髓升級並附加物理點傷。"
+    ],
+    "scope": [
+      "This applies the guide’s guaranteed second prefix to a specific sword. The crafted range is below the best ordinary tier. Its exact value and the chance of the next random prefix are outside the test.",
+      "依指南在指定單手劍上取得必定附加的第二條前綴。工藝詞綴的範圍低於最高階一般詞綴。未測試確切數值及下一條隨機前綴的命中率。"
+    ],
+    "case": {
+      "base": "Imperial Sword",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "61b6c29ad601c952067d",
+        "d6bc12a43e454f24cf0f"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "4ca4e1b81a14fac97b4c"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Abrasion"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "quarterstaff-crit-speed",
+    "class": "Quarterstaves",
+    "profile": "Quarterstaves",
+    "title": [
+      "Add critical chance while keeping attack speed",
+      "細杖保留攻擊速度並附加暴擊率"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://poe2fun.com/guides/poe2-quarterstaff-crafting-guide",
+        "label": [
+          "Bulk quarterstaff guide, first upgrade",
+          "批量製作細杖指南，首次升級"
+        ],
+        "version": "0.3"
+      },
+      {
+        "url": "https://poe2db.tw/us/Quarterstaves#ModifiersCalc",
+        "label": [
+          "Quarterstaff modifier pool",
+          "細杖詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects",
+          "精髓效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-attack/",
+        "label": [
+          "Physical attack weapon recipe",
+          "物理攻擊武器製作指南"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep high flat physical damage and attack speed on a magic quarterstaff. Use Greater Essence of Seeking for 37–46% increased critical hit chance and check the remaining suffix slot.",
+      "保留魔法細杖上的高階物理點傷與攻擊速度。使用高階探尋精髓附加「增加 37% 至 46% 暴擊率」的詞綴，再確認剩餘後綴空位。"
+    ],
+    "scope": [
+      "Only the opening upgrade is tested. The 1.0 roll scales the weapon’s critical chance. The old guide’s subsequent Perfect Essence and +6 attack skill claim are excluded.",
+      "只驗證首次升級。此詞綴在 1.0 版按比例提高武器暴擊率。未採用舊版指南後續的完美精髓步驟及攻擊技能等級 +6 的說法。"
+    ],
+    "case": {
+      "base": "Razor Quarterstaff",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "91646988b5ee3796cafa",
+        "69129e4f7608c24474df"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "38b27b65f9355e36e63f"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Seeking"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "spear-last-physical-prefix",
+    "class": "Spears",
+    "profile": "Spears",
+    "title": [
+      "Complete the physical prefixes on an Akoyan Spear",
+      "艾古亞長矛補足最後一個物理前綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/PathOfExile2/comments/1qd9zhe/phys_spear_craft/",
+        "label": [
+          "Akoyan Spear player report, steps 3–5",
+          "玩家分享艾古亞長矛的製作過程，第三至五步"
+        ],
+        "version": "0.4"
+      },
+      {
+        "url": "https://poe2db.tw/us/Spears#ModifiersCalc",
+        "label": [
+          "Spear modifier pool",
+          "長矛詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen effects",
+          "預兆效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency grade rules",
+          "通貨階級說明"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep the top increased physical damage prefix and the second-tier hybrid physical damage and accuracy prefix. Use Sinistral Exaltation with a Perfect Exalted Orb for tier 1 or 2 flat physical damage. Stop on a miss.",
+      "保留最高階物理傷害百分比前綴和第二階物理傷害與命中值複合前綴。以左旋提升之兆搭配完美崇高石，追求第一或第二階物理點傷。未命中就停止。"
+    ],
+    "scope": [
+      "The player reported a miss, a risky annul and a second attempt that hit tier 2. The test prices one attempt from the protected state. It excludes fracture setup, Chaos rerolls and the unsafe annul.",
+      "玩家回報首次未命中，冒險用無效石移除詞綴後，第二次取得第二階物理點傷。測試從已保留兩條前綴的狀態計算一次嘗試，未計入破裂、混沌石重洗及有風險的移除操作。"
+    ],
+    "case": {
+      "base": "Akoyan Spear",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "fd2f44b85727ae094adc",
+        "302e93aceae83d1c9690"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "99a5e019c6b1132a6f0b",
+          "d7266a4495fd635bbfe7"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Sinistral Exaltation",
+          "Perfect Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "spear-augment-physical",
+    "class": "Spears",
+    "profile": "Spears",
+    "title": [
+      "Augment a fast magic spear",
+      "為高攻速魔法長矛附加物理前綴"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://poe2-crafting.epicnewt.games/guides/examples/physical-spear/",
+        "label": [
+          "Physical spear worked example",
+          "物理長矛製作範例"
+        ],
+        "version": "undated"
+      },
+      {
+        "url": "https://poe2db.tw/us/Spears#ModifiersCalc",
+        "label": [
+          "Spear modifier pool",
+          "長矛詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency grade rules",
+          "通貨階級說明"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Start with a magic spear carrying an attack speed suffix only. A Greater Orb of Augmentation must fill the prefix. Keep 155% or more increased physical damage and set aside a miss.",
+      "以只有攻擊速度後綴的魔法長矛起手。使用高階增幅石，必定附加前綴。保留物理傷害增加至少 155% 的結果，未達標就先擱置。"
+    ],
+    "scope": [
+      "The guide allows attack speed from tier 3 upward. The test uses tier 1, then checks one forced prefix roll. Bulk replacement costs and the guide’s market estimates are excluded.",
+      "指南接受第三階以上攻速。測試以第一階攻速起手，只計算一次必定附加前綴的操作。未納入大量更換基底的成本及指南中的市價估算。"
+    ],
+    "case": {
+      "base": "Flying Spear",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "268a3aac8c9835715a85"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "fd2f44b85727ae094adc",
+          "5cffe3dc2d5bd1078ba6"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Orb of Augmentation"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "maji-double-physical",
+    "class": "Talismans",
+    "profile": "Talismans",
+    "title": [
+      "Two physical prefixes on a Maji Talisman",
+      "聖賢魔符一次追求兩個物理前綴"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://www.reddit.com/r/PathOfExile2/comments/1uaweh1/how_to_craft_a_maji_talisman/",
+        "label": [
+          "Maji Talisman community proposal",
+          "聖賢魔符社群製作提案"
+        ],
+        "version": "0.5"
+      },
+      {
+        "url": "https://poe2db.tw/us/Talismans#ModifiersCalc",
+        "label": [
+          "Talisman modifier pool",
+          "魔符詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen effects",
+          "預兆效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://mobalytics.gg/poe-2/guides/omen-crafting",
+        "label": [
+          "Combining directional and double rolls",
+          "搭配限定前後綴與附加兩條詞綴的預兆"
+        ],
+        "version": "undated"
+      }
+    ],
+    "strategy": [
+      "Protect critical chance and +4 melee skills. With two free prefixes, combine Greater and Sinistral Exaltation with one Perfect Exalted Orb. Seek tier 2 or better flat physical damage plus tier 2 or better hybrid physical damage and accuracy.",
+      "保留暴擊率和近戰技能等級 +4。至少有兩個前綴空位時，同時啟用大幅提升之兆與左旋提升之兆，再用一顆完美崇高石。目標為第二階以上的物理點傷與第二階以上的物理傷害及命中值複合詞綴。"
+    ],
+    "scope": [
+      "This is a proposed method. The test uses two specific target groups, treats the fracture as protected and models consecutive prefix rolls with no decision between them. No annulment loop or Well offers are assumed.",
+      "這是社群提出的做法。測試指定兩組目標，以鎖定代表破裂，並假設連續附加兩個前綴，中途無法操作。未計入反覆使用無效石或靈魂之井的選項。"
+    ],
+    "case": {
+      "base": "Maji Talisman",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "1b547cfce8e393c585b5",
+        "9c7b5aed305a44503a48"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "0274b2488613873a81f8",
+          "6a139454470ac48769ff"
+        ],
+        [
+          "19c31a0e59f3c718aba8",
+          "0bca495beadebf14b874"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Greater Exaltation",
+          "Omen of Sinistral Exaltation",
+          "Perfect Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "inactive-two-hand-axes",
+    "class": "Two_Hand_Axes",
+    "profile": "Two_Hand_Axes",
+    "title": [
+      "Two-hand axes excluded from crafting",
+      "雙手斧暫不納入製作"
+    ],
+    "evidence": "unavailable",
+    "sources": [
+      {
+        "url": "https://poe2db.tw/us/Two_Hand_Axes",
+        "label": [
+          "Two-hand axes catalogue",
+          "雙手斧資料表"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://pathofexile2guide.com/weapons/",
+        "label": [
+          "Weapon availability in 1.0",
+          "1.0 版可用武器類別"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "The database lists Splitting Greataxe and other bases. The planner disables this class. Do not buy a base or spend currency based on an internal modifier list.",
+      "資料庫列出「分裂巨斧」等基底，但規劃器已停用此類別。請勿只依內部詞綴表購買基底或投入通貨。"
+    ],
+    "scope": [
+      "No playable 1.0 craft was verified for this class. There is no executable case or cost estimate. Recheck availability and weights if the class is enabled.",
+      "尚未查證此類別在 1.0 版有可實作的製作流程，因此不執行測試或估算成本。開放後須重新確認基底取得方式與權重。"
+    ]
+  },
+  {
+    "id": "maul-greater-abrasion",
+    "class": "Two_Hand_Maces",
+    "profile": "Two_Hand_Maces",
+    "title": [
+      "Greater Abrasion on a physical maul",
+      "雙手錘用高階磨礪精髓補物理點傷"
+    ],
+    "evidence": "guide",
+    "sources": [
+      {
+        "url": "https://mobalytics.gg/poe-2/profile/perra/guides/craft-two-handed-mace-for-herald-chaining",
+        "label": [
+          "Perra’s physical mace guide",
+          "雙手物理錘製作指南"
+        ],
+        "version": "0.4"
+      },
+      {
+        "url": "https://poe2db.tw/us/Two_Hand_Maces#ModifiersCalc",
+        "label": [
+          "Two-hand mace modifiers",
+          "雙手錘詞綴"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects",
+          "精髓效果"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Start with a magic Massive Greathammer with increased physical damage. Keep that prefix and use Greater Essence of Abrasion to add flat physical damage on upgrade.",
+      "從帶有物理傷害百分比前綴的魔法巨型巨錘起手。保留該前綴，用高階磨礪精髓升級為稀有物品並附加物理點傷。"
+    ],
+    "scope": [
+      "Test only the upgrade. The crafted range matches an ordinary row, below the top tier. The older guide’s later chain of Perfect Essences conflicts with the single crafted slot in the pinned rules.",
+      "只測試升級步驟。工藝詞綴的數值範圍與一個一般詞綴相同，未達最高階。舊版指南後續連用完美精髓的做法與本版只能有一個工藝詞綴的規則衝突。"
+    ],
+    "case": {
+      "base": "Massive Greathammer",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "1da8d1d3a990d63c2d55"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "635a8738598defa8b3b4"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Abrasion"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "maul-abrasion-hybrid",
+    "class": "Two_Hand_Maces",
+    "profile": "Two_Hand_Maces",
+    "title": [
+      "Follow Abrasion with a targeted third prefix",
+      "雙手錘先用磨礪精髓，再限定附加第三條前綴"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-attack/",
+        "label": [
+          "Physical attack weapon recipe",
+          "物理攻擊武器製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Two_Hand_Maces#ModifiersCalc",
+        "label": [
+          "Two-hand mace modifier pool",
+          "雙手錘詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects",
+          "精髓效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen effects",
+          "預兆效果"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Stackable_Currency",
+        "label": [
+          "Currency grade rules",
+          "通貨階級說明"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Keep increased physical damage on a magic maul. Use Greater Essence of Abrasion to add flat damage, then Sinistral Exaltation and a Greater Exalted Orb to try for tier 2 or better hybrid physical damage and accuracy. Stop on a miss.",
+      "保留魔法雙手錘上的物理傷害百分比，以高階磨礪精髓附加物理點傷。接著使用左旋提升之兆與高階崇高石，追求第二階以上的物理傷害與命中值複合前綴。未命中就停止。"
+    ],
+    "scope": [
+      "Tests the first two paid steps after buying a magic base. The target is stricter than the guide’s general damage requirement. A guaranteed second prefix leaves the final prefix random.",
+      "測試取得魔法基底後的兩次付費操作。此處的目標比指南的一般傷害條件嚴格。第二條前綴有保障，最後一條前綴仍為隨機。"
+    ],
+    "case": {
+      "base": "Massive Greathammer",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "1da8d1d3a990d63c2d55"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "635a8738598defa8b3b4"
+        ],
+        [
+          "78e35e2b4f7150d48070",
+          "db4d7da159b294c399cb"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Abrasion"
+        ],
+        [
+          "Omen of Sinistral Exaltation",
+          "Greater Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "greatsword-two-suffixes",
+    "class": "Two_Hand_Swords",
+    "profile": "Two_Hand_Swords",
+    "title": [
+      "Preserve reduced requirements and add two suffixes",
+      "雙手劍保留降低能力需求並附加兩條後綴"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://poexile.com/news/2026-12-14-arkk-700-dps-two-hand-sword-craft/",
+        "label": [
+          "Two-handed sword demonstration summary",
+          "雙手劍實作影片摘要"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Two_Hand_Swords#ModifiersCalc",
+        "label": [
+          "Two-hand sword modifier pool",
+          "雙手劍詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Omen",
+        "label": [
+          "Omen effects",
+          "預兆效果"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "After completing all three prefixes, keep the reduced attribute requirements suffix. With both remaining suffixes open, activate Greater Exaltation and use an Exalted Orb. Check for +5 to melee skill levels.",
+      "完成三條前綴後，保留降低能力值需求的後綴。剩餘兩個後綴空位時，啟用大幅提升之兆並用崇高石，檢查是否獲得近戰技能等級 +5。"
+    ],
+    "scope": [
+      "The recap confirms the two-suffix operation but leaves the final skill roll unclear. The test uses ordinary physical prefixes in place of the earlier Well offer. All weights are 1. No odds, later Essence swap or reported damage total are validated.",
+      "影片摘要記載一次附加兩條後綴，但未確認最終技能等級。測試以一般物理前綴替代先前靈魂之井的選項。權重均為 1，無法驗證機率、後續精髓替換或成品總傷害。"
+    ],
+    "case": {
+      "base": "Tyrant Blade",
+      "level": 82,
+      "rarity": "Rare",
+      "keep": [
+        "df654aaff40e5a6c0e3a",
+        "18fef0eb3a09fe18fc69",
+        "aa541375fa5824711369",
+        "7d47ca65aca0376b9391"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "a7405ae23fe715b88cda"
+        ]
+      ],
+      "actions": [
+        [
+          "Omen of Greater Exaltation",
+          "Exalted Orb"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "greatsword-speed-upgrade",
+    "class": "Two_Hand_Swords",
+    "profile": "Two_Hand_Swords",
+    "title": [
+      "Keep a physical prefix and add 23–25% attack speed",
+      "雙手劍保留物理前綴並附加 23% 至 25% 攻擊速度"
+    ],
+    "evidence": "adapted",
+    "sources": [
+      {
+        "url": "https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/weapon-attack/",
+        "label": [
+          "Physical attack weapon recipe",
+          "物理攻擊武器製作指南"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Two_Hand_Swords#ModifiersCalc",
+        "label": [
+          "Two-hand sword modifier pool",
+          "雙手劍詞綴池"
+        ],
+        "version": "1.0"
+      },
+      {
+        "url": "https://poe2db.tw/us/Essence",
+        "label": [
+          "Essence effects",
+          "精髓效果"
+        ],
+        "version": "1.0"
+      }
+    ],
+    "strategy": [
+      "Start with a magic Tyrant Blade with top-tier flat physical damage. Leave the attack speed family open. Use Greater Essence of Haste to upgrade the sword and secure the speed suffix.",
+      "從帶有最高階物理點傷的魔法暴君重劍起手，確認攻擊速度詞綴群組尚未占用。以高階迅捷精髓升級並取得攻速後綴。"
+    ],
+    "scope": [
+      "Tests the Haste alternative on a two-handed sword. The essence fixes the range, one tier below the 26–28% maximum tier. It provides no evidence for the weights of subsequent random additions.",
+      "測試指南中的攻速精髓方案。保證附加的數值範圍比 26% 至 28% 的最高階低一階，無法據此推算後續隨機附加詞綴的權重。"
+    ],
+    "case": {
+      "base": "Tyrant Blade",
+      "level": 82,
+      "rarity": "Magic",
+      "keep": [
+        "df654aaff40e5a6c0e3a"
+      ],
+      "mods": [],
+      "goals": [
+        [
+          "6e2f74441849109b2ba9"
+        ]
+      ],
+      "actions": [
+        [
+          "Greater Essence of Haste"
+        ]
+      ]
+    }
+  }
+]

@@ -193,6 +193,26 @@ class MiniatureTests(unittest.TestCase):
         return [dict(id=key,side="S",families=[key],level=40,name=key,text=key,
                      source="normal",weight=w,tags=[]) for key,w in zip("abc",weights)]
 
+    def test_two_click_floor_against_every_continue_or_stop_policy(self):
+        # The floor applies across the whole tree, including early success.
+        for weights in product([2,3,5],repeat=3):
+            a,b,c = weights
+            total = sum(weights)
+            policies = [(a/total + take_b*b/total*a/(a+c) + take_c*c/total*a/(a+b),
+                         1+(take_b*b+take_c*c)/total)
+                        for take_b,take_c in product([0,1],repeat=2)]
+            for floor in [0.15,0.35,0.52,0.72,0.9]:
+                eligible = [(cost,-chance) for chance,cost in policies if chance+1e-12>=floor]
+                out = solve(self.category,self.item,self.state,self.rows(weights),[["a"]],{EX:1},2,
+                            steps=2,objective="cheapest",minimum=str(floor))
+                self.assertFalse(out["truncated"])
+                if not eligible:
+                    self.assertIsNone(out["best"])
+                    continue
+                cost,negative = min(eligible)
+                self.assertAlmostEqual(float(out["best"]["expected"]),cost)
+                self.assertAlmostEqual(out["best"]["success"],-negative)
+
     def test_small_exact_enumeration_and_unknown_rates(self):
         prices = {EX:1}
         for weights in [(1,1,1),(0,2,3)]:
