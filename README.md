@@ -8,6 +8,14 @@ A Codex skill for planning a Path of Exile 2 craft from an advanced item tooltip
 
 **[繁體中文範本](poe2-crafting/references/inputs-zh-TW.md)** · [English prompts](poe2-crafting/references/inputs.md) · [Lunar Amulet example](poe2-crafting/references/lunar.md)
 
+## Web app specifications
+
+These documents define the proposed first release across all item categories. The current skill evaluates supplied plans. The web app and automatic search remain design work.
+
+1. [Product requirements](docs/product-requirements.md) define the player journeys, English and Traditional Chinese interface, privacy and release criteria.
+2. [Crafting mechanics](docs/crafting-mechanics.md) specify item profiles and action rules. The [coverage register](docs/crafting-mechanics.md#coverage-register) tracks the first catalogue audit, including incomplete data.
+3. [Optimization engine](docs/optimization-engine.md) defines route search, spending limits, failure recovery, uncertainty and acceptance tests.
+
 ## Install or update
 
 Copy the entire [poe2-crafting](poe2-crafting/) folder into `~/.agents/skills/` or `%USERPROFILE%\.agents\skills\` on Windows. The installed path should end in `poe2-crafting/SKILL.md`. Keep any local customizations separate. Start a fresh Codex chat and mention `$poe2-crafting`. See [OpenAI's skill guide](https://learn.chatgpt.com/docs/build-skills).
