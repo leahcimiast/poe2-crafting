@@ -1,8 +1,14 @@
 # PoE 2 Crafting
 
-**v1.1.1** · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
+**[Craft Atlas](docs/local-app.md)** · [Plan a complete craft](poe2-crafting/references/planning.md) · [Six example routes](poe2-crafting/references/amulet-plan.json)
 
-This documentation update adds [base-specific exceptions](poe2-crafting/references/method.md) for Grasping Mail and changes to affix limits. The calculator is unchanged.
+## Run Craft Atlas
+
+Double-click **Start Craft Atlas.cmd** on Windows or run `python -B -m planner --open` from the repository root with Python 3.10 or newer. No package installation is needed. The local app includes a searchable item catalogue, tooltip import, an editable workbench and class-specific crafting checks. See the [local app guide](docs/local-app.md) for limits, data updates and API examples.
+
+The catalogue and calculations work offline. The browser loads matching in-game artwork from PoE2DB or the Path of Exile CDN. Choose **Hide online images** in the footer for text-only use.
+
+## Codex skill v1.1.1
 
 The planner compares alternative orders, stop and repair paths, maximum spend, salvage and matching trade offers. It can run 10,000 seeded trials on a specified tree. Unknown reveal chances remain ranges. The evidence tools compare saved modifier tables, inspect removal risks and optionally record private observations. No background jobs, trade automation or personal data are included.
 
@@ -12,13 +18,13 @@ A Codex skill for planning a Path of Exile 2 craft from an advanced item tooltip
 
 ## Web app specifications
 
-These documents define the proposed first release across all item categories. The current skill evaluates supplied plans. The web app and automatic search remain design work.
+The [implementation guide](docs/local-app.md) records what works today. The following documents describe the broader product, including future automatic route discovery, pricing and decision support.
 
 1. [Product requirements](docs/product-requirements.md) define the player journeys, English and Traditional Chinese interface, privacy and release criteria.
 2. [Crafting mechanics](docs/crafting-mechanics.md) specify item profiles and action rules. The [coverage register](docs/crafting-mechanics.md#coverage-register) tracks the first catalogue audit, including incomplete data.
 3. [Optimization engine](docs/optimization-engine.md) defines route search, spending limits, failure recovery, uncertainty and acceptance tests.
 
-## Install or update
+## Install or update the skill
 
 Copy the entire [poe2-crafting](poe2-crafting/) folder into `~/.agents/skills/` or `%USERPROFILE%\.agents\skills\` on Windows. The installed path should end in `poe2-crafting/SKILL.md`. Keep any local customizations separate. Start a fresh Codex chat and mention `$poe2-crafting`. See [OpenAI's skill guide](https://learn.chatgpt.com/docs/build-skills).
 

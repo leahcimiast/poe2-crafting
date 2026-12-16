@@ -7,6 +7,7 @@ Thumbs.db
 .env
 .env.*
 *.html
+!planner/web/index.html
 *.png
 *.jpg
 *.jpeg

@@ -1,0 +1,135 @@
+"""Run locally with python -m planner. Only the browser requests optional item art."""
+import argparse
+from http.client import HTTPConnection, HTTPException
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import sys
+from urllib.parse import parse_qs, urlsplit
+import webbrowser
+
+from .service import Planner, require
+
+ROOT = Path(__file__).with_name("web")
+FILES = {"/":("index.html","text/html"),"/app.js":("app.js","text/javascript"),
+         "/app.css":("app.css","text/css")}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        # Neither clipboard data nor query terms should be logged.
+        pass
+
+    def reply(self, status, payload, mime="application/json"):
+        data = payload if isinstance(payload,bytes) else json.dumps(
+            payload,ensure_ascii=True,allow_nan=False,separators=(",",":")).encode()
+        self.send_response(status)
+        self.send_header("Content-Type",mime+"; charset=utf-8")
+        self.send_header("Content-Length",str(len(data)))
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("Cache-Control","no-store")
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' https://cdn.poe2db.tw/image/ https://web.poecdn.com/gen/image/; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def dispatch(self):
+        hosts = {f"{h}:{self.server.server_port}" for h in ("127.0.0.1","localhost")}
+        if self.headers.get("Host") not in hosts or self.headers.get("Origin") not in {None,*("http://"+h for h in hosts)}:
+            return self.reply(403,{"error":"Use the local app address."})
+        planner = self.server.planner
+        parsed = urlsplit(self.path)
+        if self.command == "GET":
+            if parsed.path == "/favicon.ico":
+                return self.reply(204,b"","image/x-icon")
+            if parsed.path in FILES:
+                file,mime=FILES[parsed.path]
+                return self.reply(200,(ROOT/file).read_bytes(),mime)
+            query={k:v[0] for k,v in parse_qs(parsed.query,max_num_fields=12).items()}
+            if parsed.path=="/api/catalog":
+                return self.reply(200,planner.summary)
+            if parsed.path=="/api/search":
+                return self.reply(200,planner.search(query.get("q",""),query.get("category",""),
+                                  query.get("role",""),int(query.get("page",1))))
+            if parsed.path=="/api/item":
+                return self.reply(200,planner.item(query.get("id","")))
+        elif parsed.path in ("/api/check","/api/parse"):
+            require(self.headers.get_content_type()=="application/json","Expected JSON.")
+            n=int(self.headers.get("Content-Length","0"))
+            require(0<n<=128*1024,"Invalid request size.")
+            payload=json.loads(self.rfile.read(n).decode("utf-8"))
+            return self.reply(200,planner.check(payload) if parsed.path=="/api/check" else planner.parse(payload))
+        self.reply(404,{"error":"Unknown route."})
+
+    def do_GET(self):
+        self.connection.settimeout(15)
+        try:
+            self.dispatch()
+        except (BrokenPipeError, ConnectionError, TimeoutError):
+            pass
+        except (ValueError, RecursionError, OverflowError) as exc:
+            self.reply(400,{"error":str(exc)[:180]})
+        except Exception as exc:
+            print("Local request failed",type(exc).__name__,file=sys.stderr)
+            self.reply(500,{"error":"Could not evaluate this input."})
+
+    do_POST = do_GET
+
+
+def make_server(planner,port):
+    srv=ThreadingHTTPServer(("127.0.0.1",port),Handler)
+    srv.planner=planner
+    return srv
+
+
+def same_snapshot(port,app):
+    client=HTTPConnection("127.0.0.1",port,timeout=1)
+    try:
+        client.request("GET","/api/catalog")
+        response=client.getresponse()
+        return response.status==200 and json.loads(response.read(131072)) == app.summary
+    except (ValueError, OSError, HTTPException, RecursionError):
+        return False
+    finally:
+        client.close()
+
+
+def main():
+    arg=argparse.ArgumentParser(description=__doc__)
+    arg.add_argument("--port",type=int,default=8876)
+    arg.add_argument("--open",action="store_true",help="Open the local app after starting it.")
+    arg.add_argument("--query",choices=["catalog","search","item","check","parse"],
+                     help="Read one UTF-8 JSON request on stdin and exit.")
+    args=arg.parse_args()
+    app=Planner()
+    if args.query:
+        try:
+            data=json.loads(sys.stdin.buffer.read(131073).decode("utf-8-sig") or "{}")
+            result={"catalog":lambda _:app.summary,"search":lambda d:app.search(**d),
+                    "item":lambda d:app.item(d["id"]),"check":app.check,"parse":app.parse}[args.query](data)
+            print(json.dumps(result,ensure_ascii=True,allow_nan=False))
+        except (ValueError,TypeError,KeyError) as exc:
+            arg.error(str(exc))
+        return
+    try:
+        srv=make_server(app,args.port)
+    except OSError:
+        if not args.open or not args.port:
+            raise
+        if same_snapshot(args.port,app):
+            webbrowser.open(f"http://127.0.0.1:{args.port}/")
+            return
+        srv=make_server(app,0)
+    with srv:
+        url=f"http://127.0.0.1:{srv.server_port}/"
+        print("Craft Atlas",url,"  Stop with Ctrl+C",flush=True)
+        if args.open:
+            webbrowser.open(url)
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()
