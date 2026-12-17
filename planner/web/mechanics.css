@@ -1,0 +1,43 @@
+.mx-launch{width:100%;min-height:40px;margin-top:9px;color:var(--gold)}
+.mx-card{min-width:0;overflow-wrap:anywhere}
+.mx-card h3{margin:18px 0 9px}
+.mx-card p.risk{color:var(--warn)}
+.mx-card p b,.mx-expense summary b{font-weight:500;color:var(--aqua)}
+.mx-card .risk,.mx-card summary b.risk{color:var(--warn)}
+.mx-card .vb-table{margin:0 0 13px}
+.mx-card .vb-table tbody tr:last-child{color:var(--text)}
+.mx-card .vb-table td{white-space:normal}
+.mx-scroll{max-width:100%;overflow:auto}
+.mx-tabs,.mx-fields,.mx-bill,.mx-links,.mx-threshold{display:flex;flex-wrap:wrap;gap:10px}
+.mx-tabs{margin:12px 0 20px;border-bottom:1px solid var(--stroke);gap:7px}
+.mx-tabs button{border:1px solid transparent;border-radius:7px 7px 0 0;padding:9px 13px;color:var(--soft);font-size:13px;font-weight:500}
+.mx-tabs button:hover{color:var(--gold-light)}
+.mx-tabs [aria-pressed=true]{background:#312b21;border-color:#6d573a;color:var(--gold-light);border-bottom:2px solid var(--gold)}
+.mx-fields,.mx-threshold{align-items:end;background:var(--dark);padding:14px;border-radius:10px;border:1px solid var(--stroke)}
+.mx-card label{display:flex;flex:1 1 110px;min-width:0;flex-direction:column;gap:6px;font-size:12px;color:var(--soft)}
+.mx-card label:has(select){flex-basis:165px}
+.mx-card select,.mx-card input{font-size:13px;padding:8px;width:100%;color:var(--text);background:var(--card)}
+.mx-expense{padding:10px 0;border-bottom:1px solid var(--stroke);font-size:13px}
+.mx-expense summary,.mx-observe summary{cursor:pointer}
+.mx-expense summary b{float:right;margin-left:8px}
+.mx-expense summary:after{content:"";clear:both;display:block}
+.mx-bill{gap:7px;margin:10px 0}
+.mx-bill span{background:var(--bg2);border-radius:6px;padding:4px 8px;color:var(--soft);font-size:12px}
+.mx-links{margin:17px 0;font-size:12px;gap:15px}
+.mx-links a{color:var(--gold)}
+.mx-pool{padding:0;list-style:none;color:var(--soft);font-size:13px}
+.mx-pool li{border-left:2px solid #416861;padding:5px 13px;margin-bottom:4px}
+.mx-threshold label,.mx-threshold div{flex:1 1 240px}
+.mx-threshold div{font-size:13px;color:var(--aqua)}
+.mx-threshold div:empty{display:none}
+.mx-observe{border:1px solid var(--stroke);padding:12px 14px;border-radius:9px}
+.mx-observe summary{font-size:13px;font-weight:500;color:var(--aqua)}
+.mx-observe .mx-fields{padding:0;border:0;background:transparent}
+.mx-observe .mx-links{margin-bottom:5px}
+.mx-card p.mx-foot{font-size:12px;color:var(--muted);margin:18px 0 0;padding-top:12px;border-top:1px solid var(--stroke)}
+@media(max-width:700px){
+ .mx-tabs{gap:0}.mx-tabs button{font-size:12px;padding:8px}
+ .mx-card .vb-table{font-size:12px}.mx-fields{gap:8px;padding:10px}
+ .mx-expense summary b{margin:0 0 0 4px}.mx-card p{margin-bottom:11px}
+ .mx-card label:has(select){flex-basis:140px}
+}

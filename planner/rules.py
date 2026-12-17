@@ -43,6 +43,39 @@ GRADES = ("", "Greater ", "Perfect ")
 OPEN = (0, 44, 70)
 UPGRADE = (0, 35, 50)
 BLOCKED, REVIEW, YES = "blocked", "review", "eligible"
+MARK_MATERIALS = {
+    "Iron": ("Crimson Iron", "Sanguine Iron", "Sovereign Iron"),
+    "Hide": ("Scarlet Hide", "Incurable Hide", "Undying Hide"),
+    "Gold": ("Vermilion Gold", "Auric Gold", "Eternal Gold"),
+    "Raw Bloodstone": ("Raw Bloodstone",),
+}
+MARK_UPGRADES = {"Iron":"Sanguar Resin", "Hide":"Sanguar Thread", "Gold":"Sanguar Oil"}
+# Vial metadata identifies its conqueror. Two groups overlap on amulets.
+# https://poe2db.tw/us/Bloodvial_of_Rithva and /us/Bloodvial_of_Sevira
+BLOODVIALS = (
+    ("Komaki", WEAPON, "conquerors_karui_mod"),
+    ("Eldra", ARMOUR, "conquerors_ezomyte_mod"),
+    ("Rithva", {"Amulets","Rings"}, "conquerors_maraketh_mod"),
+    ("Sevira", {"Amulets","Belts"}, "conquerors_vampire_mod"),
+)
+
+
+def _upgrade_targets(pool, choices, level):
+    """Only show unambiguous next tiers within the item's ordinary level cap."""
+    def signature(r):
+        text = re.sub(r"\(\d+(?:\.\d+)?[—–-]\d+(?:\.\d+)?\)|\d+(?:\.\d+)?", "#", r["text"])
+        return r["side"], frozenset(r["families"]), text
+    ordinary = {r["id"]:r for r in pool if r["source"]=="normal" and r.get("text")}
+    targets = []
+    for m in choices:
+        row = ordinary.get(m["id"])
+        if row:
+            key = signature(row)
+            tiers = [r["level"] for r in ordinary.values() if row["level"]<r["level"]<=level
+                     and signature(r)==key]
+            if tiers and tiers.count(min(tiers))==1:
+                targets.append(m["id"])
+    return targets
 
 
 def _is(mod, key):
@@ -487,25 +520,58 @@ class _Plan:
                               len(eligible) < 4 and f"Needs four fracturable lines. At most {len(eligible)} available."),
                  review=f"Check all {len(eligible)} potential targets. A random permanent lock prevents later marks.",
                  source="Fractured_Modifiers")
+        self._marks(jewel)
+
+    def _marks(self, jewel):
+        # A mark replaces the selected affix now. Only the bench creates
+        # the result. No speculative restoration of special crafting slots.
         mark = ("Raw Bloodstone" if jewel else "Gold" if self.c in ("Amulets", "Rings")
                 else "Hide" if self.c in ARMOUR | {"Belts"} else "Iron")
-        choices = [m for m in self.removable if not m.get("keep")]
-        self.add("forgemark", "Forgemark · " + mark, "Locking", "",
-                 block=_first(self.fractured and "An existing fracture prevents a new mark.",
-                              not choices and "No unprotected line to sacrifice."),
-                 review="Confirm grade, item level and the chosen unprotected target. Place all intended marks "
-                        "before reforging. New fractured outcomes are random.", source="Forgemarks")
-        if not jewel and _within(self.level, 1, 35):
-            material = "Silver" if mark == "Gold" else "Leather" if mark == "Hide" else "Copper"
-            self.add("upgrade_mark", "Crimson " + material, "Locking", "",
-                     block=_first(self.fractured and "Existing fracture.", not choices and "No expendable line."),
-                     review="Check the low-level upgrading mark's target and cap at the bench.",
-                     source="Upgrading_Forgemarks")
+        stop = _first(self.fractured and "An existing fracture prevents a new mark.",
+                      self.has("bloodmark") and "This item already has a Bloodforged modifier.",
+                      self.uncertain, self.frozen)
+        choices = [] if stop else [m for m in self.removable if not m.get("keep")
+                    and m.get("source")=="normal" and not _is(m,"crafted") and not _is(m,"desecrated")]
         if not jewel:
-            suffixes = [m for m in choices if m.get("side") == "S"]
-            self.add("bloodmark", "Bloodmark", "Locking", "",
-                     block=not suffixes and "No unprotected suffix.",
-                     review="Verify Bloodvial class, availability and chosen suffix. Resolution odds are unknown.")
+            self.sources.add("https://poexile.com/factions/guide/reforging/")
+        # The ordinary grade's ilvl 64 cap is community-reported. The two
+        # higher grades set modifier floors, not guarantees of a specific tier.
+        materials = [dict(name=name, floor=floor)
+                     for name,floor in zip(MARK_MATERIALS[mark],UPGRADE)
+                     if choices and (jewel or (floor<=self.level and (floor>0 or self.level<=64)))]
+        self.add("forgemark", "Forgemark · " + mark, "Locking", "",
+                 block=_first(stop, not choices and "No unprotected ordinary modifier to replace."),
+                 review="Sacrifice only the chosen ordinary modifier. Place all marks before reforging. "
+                        "A random fractured result is permanent. Check grade and level first.",
+                 source="Forgemarks", target_ids=[m["id"] for m in choices], mark_materials=materials)
+        if jewel:
+            return
+        if _within(self.level, 1, 35):
+            targets = _upgrade_targets(self.pool,choices,self.level)
+            self.add("upgrade_mark", MARK_UPGRADES[mark], "Locking", "",
+                     block=_first(stop, not targets and "No unprotected ordinary modifier with a verified higher tier at this item level."),
+                     review="At item level 35 or lower, confirm the next tier at the bench. An upgrading mark raises the selected modifier by one tier.",
+                     source="Upgrading_Forgemarks", target_ids=targets)
+        # A vial can be accepted even where no outcome exists (reported on
+        # sceptres). Require an actual Bloodforged row for this exact profile.
+        suffixes = [m["id"] for m in choices if m.get("side")=="S"]
+        pool = [r for r in self.pool if r.get("source")=="bloodmark" and r.get("side")=="S"]
+        vials = []
+        if not stop:
+            for name, classes, tag in BLOODVIALS:
+                if self.c not in classes:
+                    continue
+                outcomes = [r for r in pool if tag in r.get("tags",()) and _within(r.get("level"),1,self.level)]
+                if outcomes:
+                    vials.append(dict(name="Bloodvial of "+name, floor=min(r["level"] for r in outcomes),
+                                      outcome_ids=[r["id"] for r in outcomes]))
+        stop = _first(stop, not pool and "No Bloodforged suffixes in this profile. A mark may fail to resolve.",
+                      not vials and "No Bloodforged suffix is available at this item level.",
+                      not suffixes and "No unprotected ordinary suffix to replace.")
+        self.add("bloodmark", "Bloodmark", "Locking", "", block=stop,
+                 review="Only one Bloodmark. Verify the vial and the suffix to sacrifice. Bloodforged outcomes use a separate pool with unknown odds.",
+                 source="Bloodmarks", target_ids=[] if stop else suffixes,
+                 mark_materials=[] if stop else vials)
 
     def _flux(self):
         elements = {"Fire": "Blazing", "Cold": "Chilling", "Lightning": "Crackling", "Chaos": "Void"}
@@ -523,6 +589,12 @@ class _Plan:
                                          "eligible lines, including hybrids.", source="Resistance")
 
     def desecration(self):
+        if any(m.get("source")=="breach_otherworldly" or "EssenceAbyss" in m.get("families",[])
+               for m in self.mods):
+            self.review("well", "Compare Well offers",
+                        "Special desecration rules apply. Check the actual item before risking a loss.",
+                        "Desecrated_Modifiers","Well of Souls")
+            return
         if self.pending:
             if "revealed" in self.flags:
                 self.review("well", "Compare Well offers", "Compare the visible choices before confirming. "

@@ -33,6 +33,10 @@ The [saved report](../planner/data/validation_report.json) uses the 17 December 
 
 [PoE2DB explains its weight estimates](https://poe2db.tw/us/weightings). Both calculations share the same game data and assumptions. A common error in those inputs can survive a perfect replay. Test cases are selected examples and include related variants. They cannot be converted into a player win rate. Acquisition, perfect within-tier values, the economic value of unused slots, Well offers, Echoes, Forgemarks and catalyst interactions are outside these comparisons. See [other checks and missing evidence](validation.md).
 
+## Separate decision checks
+
+The [special crafting checks](special-crafts.md) test conditions and hypothetical decisions outside the scored set. They include catalyst sensitivity, price comparisons for the Well and Echoes, mark eligibility, and repeated directional Chaos attempts. These use separate regression tests and leave the original scoring population unchanged.
+
 ## Findings that changed the planner
 
 - **Boots**. The [published recovery](https://brandon-van-zyl.github.io/poe2-crafting-guide/recipes/boots/) exposed an omitted [Essence of Hysteria](https://poe2db.tw/us/Essence_of_Hysteria) option. With mana as the only removable prefix, three protected resistance suffixes and a free crafted slot, Sinistral Crystallisation plus Hysteria gives 30% movement speed for 230.07545 ex. Before the fix the best modeled chance was 12.10% for 21.030037 ex. This repair cannot give 35% movement speed. A second removable prefix voids the safety guarantee.

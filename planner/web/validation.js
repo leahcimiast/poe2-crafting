@@ -105,7 +105,8 @@ const validation=(()=>{
    ${r.sources.some(s=>s.version.startsWith('0.'))?`<p class="risk">${t('An older guide informed this case. Only the listed stage was checked against the current snapshot.','本案例參考舊版攻略，僅依目前資料快照核對列出的步驟。')}</p>`:''}
    <div class="vb-sources">${r.sources.map(s=>`<span>${link(s.url,pick(s.label))} <small>${dated(s.version)}</small></span>`).join('')}</div>
    ${f?`<div class="vb-line vb-open"><a class="outline" href="#trial-${r.id}" target="_blank" rel="noopener">${t('Try in planner','在規劃器試算')} ${icon('external',14)}</a>
-   <small>${t('New tab with the starting item and goals. Recheck live prices and authorize any removals separately.','另開分頁載入起始物品與目標。請再次核對即時價格，並另行授權移除詞綴。')}</small></div>`:''}`;
+   <small>${t('New tab with the starting item and goals. Recheck prices and authorize removals separately.','另開分頁載入起始物品與目標。請核對價格，並另行授權移除詞綴。')}
+   ${r.case.rarity==='Rare'?t('Use Check special crafts to inspect additional options.','按「特殊製作試算」查看其他做法。'):''}</small></div>`:''}`;
  }
  async function render(){
   if(!archive){

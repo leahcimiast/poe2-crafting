@@ -17,6 +17,7 @@ const routes=(()=>{
    'Perfect Orb of Transmutation','Orb of Augmentation','Greater Orb of Augmentation','Perfect Orb of Augmentation',
    'Orb of Annulment','Omen of Sinistral Annulment','Omen of Dextral Annulment','Chaos Orb','Greater Chaos Orb','Perfect Chaos Orb','Omen of Whittling','Omen of Abyssal Echoes'];
  function loadItem(base,demo){
+  mechanics.reset();
   invalidate();
   settings.essences=false;
   if(profile!==base.profile||demo||sample)goals=[];
@@ -213,6 +214,7 @@ const routes=(()=>{
  function runArea(){
   const ready=(goals.length||deals.canValue(mode))&&report.rolls.length&&!calculating&&(mode!=='live'||(fresh()&&!busy));
   $('runArea').innerHTML=action('solve',icon('route')+(calculating?t('Comparing routes…','正在比較路線…'):!goals.length&&deals.canValue(mode)?t('Value current rare','評估目前稀有物品'):t('Compare routes','比較路線'))+icon('arrow'),'primary',!ready);
+  if(category.role==='equipment'&&state.rarity==='Rare')$('runArea').innerHTML+=action('mechanics',icon('tune',15)+t('Check special crafts','特殊製作試算'),'outline mx-launch',calculating||mode==='live'&&(!fresh()||busy));
  }
  function render(){
   if(!Object.keys(materials).length)api('materials').then(data=>{materials=data;if(modal.open&&$('priceRows'))drawPrices()}).catch(notice);
@@ -264,6 +266,7 @@ const routes=(()=>{
   const out=$('routeOutput');
   runArea();
   if(message){out.innerHTML=noteList([message]);return}
+  if(result?.preview){out.innerHTML=mechanics.render(result.preview);return}
   if(!result){
    const supported=Boolean(report.rolls.length);
    const title=!supported?t('Inspection only','僅供查閱'):calculating?t('Comparing funded branches…','比較預算內的路線…'):t('Compare before spending','先比較再製作');
@@ -284,23 +287,24 @@ const routes=(()=>{
     ${r.market.as_of?` · ${esc(tc.league(r.market.league))} · ${time(r.market.as_of)}`:''} · ${link('https://poe2db.tw/us/weightings',t('Weight source','權重來源'))}
     ${action('export',icon('save',14)+t('Save comparison','下載比較結果'),'text')}</div>`;
  }
- async function solve(){
-  const inputs=goals.length?[...document.querySelectorAll('.route-inputs input')]:[];
+ async function solve(preview=false,settingsOverride=null){
+  const inputs=goals.length||preview?[...document.querySelectorAll('.route-inputs input')]:[];
   if(inputs.some(e=>!e.reportValidity()))return;
   if(mode==='live'&&!fresh())throw Error(t('Refresh market prices first.','請先更新價格。'));
   const payload={id:item.id,state:cleanInput(state),goals,budget:mode==='ssf'?'0':settings.budget,reserve:mode==='ssf'?'0':settings.reserve,
    unit:mode==='ssf'?'ex':settings.unit,prices,inventory:stock,mode:mode==='live'?'live':'manual',ssf:mode==='ssf',
    objective:settings.objective,minimum:(Number(settings.minimum)/100).toFixed(12),equal_sides:settings.sides,double:settings.double,essences:Boolean($('f-essences')?.checked),steps:Number(settings.steps)};
-  if(!goals.length)Object.assign(payload,{unit:'ex',budget:'0',reserve:'0',minimum:'0'});
+  if(!goals.length&&!preview)Object.assign(payload,{unit:'ex',budget:'0',reserve:'0',minimum:'0'});
   Object.assign(payload,deals.payload(mode,league,goals));
+  if(preview){delete payload.comparison;payload.settings=settingsOverride||mechanics.options()}
   if(new TextEncoder().encode(JSON.stringify(payload)).length>131072)throw Error(t('Too much listing text. Remove some quotes and try again.','報價文字過長，請移除幾筆再試。'));
   if(mode==='live'){payload.league=league;payload.snapshot=book.id}
   invalidate();const task=generation;
   calculating=true;drawResult();
   try{
-   const r=await api('optimize',payload);
+   const r=await api(preview?'mechanics':'optimize',payload);
    if(task!==generation)return;
-   result=r;
+   result=preview?{preview:r}:r;
   }catch(e){if(task===generation)message=e.message}
   finally{if(task===generation){
    calculating=false;
@@ -371,6 +375,8 @@ const routes=(()=>{
     goals[editing<0?goals.length:editing]=groupDraft;modal.close();sample=false;break;
    case 'remove':goals.splice(Number(param),1);sample=false;break;
    case 'solve':return solve();
+   case 'mechanics':return solve(true);
+   case 'tuning':return solve(true,mechanics.readSettings());
    case 'export':{
     if(!result)return;
     const link=document.createElement('a');

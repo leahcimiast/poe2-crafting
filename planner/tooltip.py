@@ -16,6 +16,7 @@ _QUALITY = re.compile(r'^(?:Quality|品質)\s*(?:\(([^)]*)\))?\s*:\s*\+?(\d+)%',
 _SOCKETS = re.compile(r'^(?:Sockets|插槽|鑲孔)\s*:\s*(.*)', re.I)
 _DASH = re.compile(r'^-{3,}$')
 _CJK = re.compile(r'[\u3400-\u9fff]')
+_MARK = re.compile(r'\b(?:forge|blood)[ -]?mark(?:s|ed)?\b|熔爐標記|鍛造印記|鮮血(?:標記|印記)', re.I)
 _TIER = re.compile(r'(?:Tier|階級|階層|等級|階)\s*:?\s*(\d+)', re.I)
 _NAME = re.compile(r'["“「『]([^"”」』]+)["”」』]')
 _RANGE = re.compile(r'(\d+(?:\.\d+)?)?\(\s*([+-]?\d+(?:\.\d+)?)\s*[-~]\s*([+-]?\d+(?:\.\d+)?)\s*\)|(\d+(?:\.\d+)?)')
@@ -254,14 +255,17 @@ def _parse_blocks(lines, state, pool, unresolved):
         if re.search(r'^(?:\{\s*)?(?:enchant|rune|socket|附魔|符文|插槽)', label, re.I):
             state['enchant'].extend(values)
             return
-        if re.search('unrevealed|未揭露|未揭示', ' '.join([label, *values]), re.I):
+        block = ' '.join([label, *values])
+        # Unrevealed Forgemarks resolve at the bench, never at the Well.
+        if _MARK.search(block):
+            state['flags'].append('marked')
+            return
+        if re.search('unrevealed|未揭露|未揭示', block, re.I):
             state['flags'].append('pending')
             side = _meta(label)['side']
             if side:
                 state['pending_side'] = side
             return
-        if re.search('forgemark|bloodmark|鍛造印記|鮮血印記', label, re.I):
-            state['flags'].append('marked')
         if not values:
             unresolved.append(label)
             return
@@ -295,6 +299,8 @@ def _parse_blocks(lines, state, pool, unresolved):
         elif m := _SUFFIX.search(line):
             if m[1].casefold() != 'augmented':
                 record(m[1], [line[:m.start()].strip()])
+        elif in_body and state['rarity'] in ('Rare', 'Magic') and _MARK.search(line):
+            record('', [line])
         elif in_body and not re.match(r'^(?:[a-zA-Z ]{1,24}|[\u3400-\u9fff]{1,12})\s*:', line):
             if re.search('unrevealed|未揭露|未揭示', line, re.I):
                 record('', [line])
@@ -302,7 +308,7 @@ def _parse_blocks(lines, state, pool, unresolved):
                 effects.append(line)
     flush()
     if (state['rarity'] in ('Rare', 'Magic') and not state['mods'] and not header_seen
-            and not set(state['flags']).intersection(('pending', 'unidentified')) and not unresolved):
+            and not set(state['flags']).intersection(('pending', 'unidentified', 'marked')) and not unresolved):
         unresolved.append('No advanced explicit modifier headers detected.')
 
 
@@ -342,7 +348,8 @@ def parse_tooltip(text, catalog, item_id=None):
         elif m := _SOCKETS.match(line):
             sockets = m[1]
         elif flag := next((flag for flag, labels in _FLAGS.items() if line.casefold() in labels), None):
-            flags.append(flag)
+            if not (flag == 'pending' and visible and _MARK.search(visible[-1])):
+                flags.append(flag)
             if flag == 'pending' and visible and visible[-1].startswith('{'):
                 visible.append(line)
         elif first and not (_DASH.match(line) or line.startswith('{') or ':' in line):

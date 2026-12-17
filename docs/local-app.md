@@ -72,6 +72,7 @@ The [browser](../planner/web/app.js) and CLI call the same [service](../planner/
 | POST /api/check | check | id and state return capacity, open slots, warnings, actions, rolls, highest eligible IDs and evidence links |
 | GET /api/zh | — | Local Traditional Chinese categories, tags, base names, materials and unambiguous terms |
 | GET /api/validation | — | Saved [equipment benchmarks](benchmarks.md) with goals, sources, rates and independent replay fractions |
+| POST /api/mechanics | mechanics | [Special crafts](special-crafts.md) on one item. Use the ordinary optimization inputs with optional settings for catalyst tag, factor, applications and floor. Omit replacement listings. An empty goal list permits browsing open Well sides. |
 | POST /api/benchmark | — | Known case id and league only. Reprice both strategies on the same fresh quote set without saving anything |
 | GET /api/materials | — | Catalogue material names and optional icon URLs |
 | POST /api/leagues | leagues | Empty object returns current PoE 2 economy league IDs |

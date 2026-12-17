@@ -141,7 +141,15 @@ class Advisor:
             finally:
                 self.comparisons.release()
 
-    def _optimize(self, payload, inspect_only=False):
+    def mechanics(self, payload):
+        """Review one current item with the same validated budget and quote set."""
+        request = dict(mapping(payload))
+        options = mapping(request.pop("settings",{}))
+        with localcontext() as ctx:
+            ctx.prec = 96
+            return self._optimize(request,inspect_only=True,tuning=options)
+
+    def _optimize(self, payload, inspect_only=False, tuning=None):
         from .optimizer import solve
         from .alternatives import alternatives
         from .pair import pair_routes
@@ -151,7 +159,7 @@ class Advisor:
         item, rows = data["item"],data["rows"]
         category = self.app.categories[item["category"]]
         state = checked_state(request.get("state"),item,category,rows)
-        goals = [] if inspect_only else check_goals(request.get("goals"), rows)
+        goals = [] if inspect_only and request.get("goals")==[] else check_goals(request.get("goals"), rows)
         expendable = request.get("expendable", [])
         removable = {m["id"] for m in state["mods"] if not m["keep"] and not m["fractured"]
                      and m["source"]!="unknown" and not any(m["id"] in g for g in goals)}
@@ -211,6 +219,15 @@ class Advisor:
             budget = reserve = ZERO
         require(self.capacity.acquire(blocking=False),"Two searches are running. Try again shortly.")
         try:
+            if tuning is not None:
+                from .mechanics import inspect
+                preview = inspect(category,item,state,rows,goals,prices,inventory,budget-reserve,
+                                  ssf,expendable,steps,minimum,tuning)
+                if mode=="live":
+                    validate_snapshot(book,league)
+                return dict(preview,spendable=money(budget-reserve),reserve=money(reserve),
+                            market=dict(meta,mode=mode,ssf=ssf),item_id=item["id"],
+                            patch=self.app.summary["patch"],profile=item["profile"])
             result = (dict(status="inspect", best=None, states=0, warnings=[], rejected=[],
                            alternatives=[], truncated=False, reserve=money(reserve)) if inspect_only else
                       solve(category,item,state,rows,goals,prices,money(budget),

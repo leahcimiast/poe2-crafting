@@ -16,8 +16,9 @@ FILES = {"/":("index.html","text/html"),"/app.js":("app.js","text/javascript"),
          "/app.css":("app.css","text/css"),"/routes.js":("routes.js","text/javascript"),
          "/routes.css":("routes.css","text/css"), "/deals.css":("deals.css","text/css"),
          "/validation.css":("validation.css","text/css"),
+         "/mechanics.css":("mechanics.css","text/css"),
          **{"/"+key+".js":(key+".js","text/javascript")
-            for key in ("locale","tw-rules","tw-optimizer","tw-messages","deals","validation")}}
+            for key in ("locale","tw-rules","tw-optimizer","tw-messages","deals","validation","mechanics")}}
 
 
 def read_request(data):
@@ -78,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
                                   query.get("role",""),int(query.get("page",1))))
             if parsed.path=="/api/item":
                 return self.reply(200,planner.item(query.get("id","")))
-        elif parsed.path in ("/api/check","/api/parse","/api/leagues","/api/market","/api/optimize","/api/benchmark"):
+        elif parsed.path in ("/api/check","/api/parse","/api/leagues","/api/market","/api/optimize","/api/benchmark","/api/mechanics"):
             require(self.headers.get_content_type()=="application/json","Expected JSON.")
             n=int(self.headers.get("Content-Length","0"))
             require(0<n<=128*1024,"Invalid request size.")
@@ -89,7 +90,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200,live(advisor,payload))
             fn={"/api/check":planner.check,"/api/parse":planner.parse,
                 "/api/leagues":lambda _:advisor.leagues(),"/api/market":advisor.quote,
-                "/api/optimize":advisor.optimize}[parsed.path]
+                "/api/optimize":advisor.optimize,"/api/mechanics":advisor.mechanics}[parsed.path]
             return self.reply(200,fn(payload))
         self.reply(404,{"error":"Unknown route."})
 
@@ -131,7 +132,7 @@ def main():
     arg=argparse.ArgumentParser(description=__doc__)
     arg.add_argument("--port",type=int,default=8876)
     arg.add_argument("--open",action="store_true",help="Open the local app after starting it.")
-    arg.add_argument("--query",choices=["catalog","search","item","check","parse","optimize","leagues","market"],
+    arg.add_argument("--query",choices=["catalog","search","item","check","parse","optimize","leagues","market","mechanics"],
                      help="Read one UTF-8 JSON request on stdin and exit.")
     args=arg.parse_args()
     app=Planner()
@@ -142,7 +143,7 @@ def main():
             result={"catalog":lambda _:app.summary,"search":lambda d:app.search(**d),
                     "item":lambda d:app.item(d["id"]),"check":app.check,"parse":app.parse,
                     "market":advisor.quote,"leagues":lambda _:advisor.leagues(),
-                    "optimize":advisor.optimize}[args.query](data)
+                    "optimize":advisor.optimize,"mechanics":advisor.mechanics}[args.query](data)
             print(json.dumps(result,ensure_ascii=True,allow_nan=False))
         except (ValueError,TypeError,KeyError) as exc:
             arg.error(str(exc))

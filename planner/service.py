@@ -15,6 +15,25 @@ RARITIES = ("Normal", "Magic", "Rare", "Unique")
 BIAS = {"life", "mana", "defences", "physical", "fire", "cold", "lightning", "chaos",
         "attack", "caster", "speed", "attribute"}
 
+# 1.0.0c renamed only the upgrading materials and replaced their artwork.
+# The /tw/ item pages still use the in-game 腥紅 names. Keep the translated
+# patch-note names searchable too. https://poe2db.tw/tw/Version_1.0.0C
+UPGRADING_MARKS = {"Crimson Copper": ("Sanguar Resin", "血壤樹脂"),
+                   "Crimson Leather": ("Sanguar Thread", "血壤絲線"),
+                   "Crimson Silver": ("Sanguar Oil", "血壤聖油")}
+
+
+def _project_mark(item):
+    if item["category"] != "Stackable_Currency" or item["name"] not in UPGRADING_MARKS:
+        return
+    previous = item["name"]
+    name, alias = UPGRADING_MARKS[previous]
+    # Matched against the individual PoE2DB item pages, Dec 18 2026.
+    path = "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/"
+    item.update(name=name, base=name, aliases=[*item.get("aliases", []), previous, alias],
+                source="https://poe2db.tw/us/" + name.replace(" ", "_"),
+                icon=path + name.replace(" ", "") + ".webp")
+
 
 def norm(value):
     return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", value).casefold().replace("_", " ")))
@@ -158,6 +177,12 @@ class Planner:
             for number,row in enumerate(rows,1):
                 local = tw["rows"].get(row["id"],{})
                 row.update(no=number, name_zh=local.get("name",""), text_zh=local.get("text",""))
+                # Existing 1% items are legacy. Project the new roll only on
+                # this specific Bloodforged line. https://poe2db.tw/us/Bloodmarks
+                if (row["source"]=="bloodmark" and
+                        row["text"]=="Opening Blows Leech 1% of Physical Attack Damage as Life"):
+                    row["text"] = row["text"].replace("1%", "30%")
+                    row["text_zh"] = row["text_zh"].replace("1%", "30%")
                 if not row["text_zh"]:
                     row["note_zh"] = note_for(row)
                 if row["id"] in gaps["row_partial"]:
@@ -176,6 +201,7 @@ class Planner:
             local = tw["items"].get(item["id"],{})
             item.update(no=number, name_zh=local.get("name",""), base_zh=local.get("base",""),
                         detail_zh=local.get("detail",""))
+            _project_mark(item)
             self.locale["names"][item["id"]] = item["name_zh"]
             self.locale["classes"][item["id"]] = item["category"]
             if item["id"] in gaps["item_detail"]:
@@ -194,7 +220,12 @@ class Planner:
             if category["role"] == "currency":
                 materials.setdefault(item["name"],set()).add(item.get("icon",""))
                 self.locale["materials"][item["name"]] = item["name_zh"] or f"通貨編號 {number}"
+                for alias in item.get("aliases", []):
+                    if alias in UPGRADING_MARKS:
+                        self.locale["materials"][alias] = self.locale["materials"][item["name"]]
             fields = " ".join(str(item.get(k) or "") for k in ("base","variant","profile","rarity","name_zh","base_zh"))
+            if item.get("aliases"):
+                fields += " " + " ".join(item["aliases"])
             self.index.append((name, name+" "+norm(fields+" "+category["label"]+" "+category["label_zh"]), item))
         self.index.sort(key=lambda r:(r[0],r[2]["id"]))
         # An action may name a family of currencies. Only exact, unambiguous
@@ -212,7 +243,7 @@ class Planner:
             profiles.append(dict(id=key,ordinary=len(weights),special=len(rows)-len(weights),status=status))
         demo = next((i["id"] for i in self.items.values() if i["name"]=="Lunar Amulet"
                      and i["category"]=="Amulets" and i.get("rarity")!="Unique"),None)
-        return dict(apiVersion=4,categories=[dict(c,count=counts[c["id"]]) for c in self.categories.values()],
+        return dict(apiVersion=5,categories=[dict(c,count=counts[c["id"]]) for c in self.categories.values()],
                     itemCount=len(self.items), profiles=profiles, demo=demo,
                     iconCount=sum(bool(i.get("icon")) for i in self.items.values()),
                     patch=self.data["meta"]["patch"],date=self.data["meta"]["date"],

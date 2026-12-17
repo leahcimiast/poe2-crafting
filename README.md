@@ -10,11 +10,13 @@ The catalogue and calculations work offline. The browser loads matching in-game 
 
 Open **Routes** to compare an item with owned or listed alternatives. **Allow removals** permits one precisely targeted sacrifice. **Bases & resale** compares purchase-inclusive routes and estimates rare asking prices from matching observations. Select your league, verify the goals, lock the modifiers you want to preserve and set a budget. Choose **Best chance** or **Lowest mean spend**, then **Compare routes**. The sample starts at 3 Divine Orbs. Live mode uses [poe.ninja exchange prices](https://poe.ninja/docs/api). Manual and SSF modes can run without the market. See [search limits, timing and examples](docs/route-planner.md).
 
+On rare equipment, open **Routes → Check special crafts** for [conditional catalyst steps, Well costs, repeated Chaos repairs and mark checks](docs/special-crafts.md). Use the optional local counters to check actual results against modeled assumptions.
+
 Open **Benchmarks** to compare 73 sourced and synthetic cases across 31 equipment classes. Filter by evidence and outcome, inspect the calculation, reprice a case for your league or try the starting item in a separate planner tab. The [benchmark guide](docs/benchmarks.md) explains which stages have usable odds and how to rerun them offline.
 
 Use **繁中** for Traditional Chinese. The choice persists on this browser. The app uses [Traditional Chinese item data](https://poe2db.tw/tw/Items) and flags source gaps. Read [how the probabilities were checked](docs/validation.md) before relying on a route.
 
-## Codex skill v1.1.1
+## Codex skill v1.1.2
 
 The planner compares alternative orders, stop and repair paths, maximum spend, salvage and matching trade offers. It can run 10,000 seeded trials on a specified tree. Unknown reveal chances remain ranges. The evidence tools compare saved modifier tables, inspect removal risks and optionally record private observations. No background jobs, trade automation or personal data are included.
 
