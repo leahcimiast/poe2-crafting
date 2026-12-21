@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 FILES = {
     "SKILL.md", "VERSION", "agents/openai.yaml",
     "references/amulet-plan.json", "references/evidence.md", "references/inputs-zh-TW.md",
-    "references/inputs.md", "references/interactions.md", "references/lunar.md",
+    "references/greatsword.md", "references/inputs.md", "references/interactions.md", "references/lunar.md",
     "references/method.md", "references/planning.md",
     "scripts/affixes.py", "scripts/evidence.py", "scripts/market.py", "scripts/routes.py",
 }

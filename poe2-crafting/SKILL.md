@@ -9,6 +9,8 @@ Optimize for the player's goals and budget. Default to the best eligible tiers a
 
 ## Before the first click
 
+For physical two-handed swords or a second Essence craft, check [Diztoh’s Greatsword route](references/greatsword.md). Compare the socket-bound Astrid’s Creativity exception, sole expendable suffix and both orders of prefix desecration and double suffix addition. Verify eligibility before transferring the method to another base.
+
 For multi-step crafts, recovery, market comparisons, probability questions and patch changes, use [route planning and verification](references/planning.md). Compare complete routes before the first consequential click. Prepare the inputs yourself and run [the route calculator](scripts/routes.py) when possible. Compare stop-on-miss with a justified repair, alternate orders, buying finished, and replacing or selling the base. Include optional safety costs before their activation window. Distinguish average spend, worst funded path, keeper risk, and unknown probabilities. Do not rank a scenario with unsupported odds as a proven cheapest route. Preserve the player's decisions between steps. Keep records in chat unless private storage is requested.
 
 For Traditional Chinese requests, use [繁體中文範本](references/inputs-zh-TW.md).

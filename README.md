@@ -16,7 +16,9 @@ Open **Benchmarks** to compare 73 sourced and synthetic cases across 31 equipmen
 
 Use **繁中** for Traditional Chinese. The choice persists on this browser. The app uses [Traditional Chinese item data](https://poe2db.tw/tw/Items) and flags source gaps. Read [how the probabilities were checked](docs/validation.md) before relying on a route.
 
-## Codex skill v1.1.2
+## Codex skill v1.1.3
+
+This version covers [Diztoh’s two-Essence Greatsword craft (繁體中文)](poe2-crafting/references/greatsword.md) and [directional desecration on a full rare](poe2-crafting/references/method.md#directional-desecration-on-a-full-rare).
 
 The planner compares alternative orders, stop and repair paths, maximum spend, salvage and matching trade offers. It can run 10,000 seeded trials on a specified tree. Unknown reveal chances remain ranges. The evidence tools compare saved modifier tables, inspect removal risks and optionally record private observations. No background jobs, trade automation or personal data are included.
 
